@@ -340,14 +340,19 @@ export function ProductPage() {
                   />
                 </div>
               ) : (
-                <Button
-                  variant="solid"
-                  className="mt-10 w-full justify-center"
-                  disabled={!size}
-                  onClick={addToBag}
-                >
-                  {justAdded ? 'Added ✓' : size ? 'Add to bag' : 'Choose a size'}
-                </Button>
+                // On lg+ this column is its own scroll box capped at the viewport, and the
+                // hero + colour + size rows push the button below its fold on laptop
+                // heights. Pin it to the bottom of that box so it is always in reach.
+                <div className="mt-10 lg:sticky lg:bottom-0 lg:z-10 lg:-mb-4 lg:bg-ivory lg:pt-4 lg:pb-4">
+                  <Button
+                    variant="solid"
+                    className="w-full justify-center"
+                    disabled={!size}
+                    onClick={addToBag}
+                  >
+                    {justAdded ? 'Added ✓' : size ? 'Add to bag' : 'Choose a size'}
+                  </Button>
+                </div>
               )}
 
               {product.proof ? (
