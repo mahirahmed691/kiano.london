@@ -173,7 +173,7 @@ export async function GET(request: Request) {
     await recordNotice({
       audience: 'admin',
       kind: 'list',
-      title: 'The list has a name',
+      title: 'New mailing list subscriber',
       body: `${email} confirmed.`,
       href: '/admin/list',
     })

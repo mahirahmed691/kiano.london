@@ -6,6 +6,8 @@ import { withDb } from './_lib/db.js'
 import { recordNotice } from './_lib/notices.js'
 import { activeList, sendCampaign } from './_lib/list.js'
 import {
+  escapeHtml,
+  orderAlertAddress,
   returnAgreedLetterHtml,
   returnAgreedLetterText,
   returnRefusedLetterHtml,
@@ -33,6 +35,9 @@ import { ensureInvoiceForOrder, invoicePublicView, loadInvoice } from './_lib/in
 import { asLetterKind, asLetterReply, asLetterStatus, asNamedDay, formatNamedDay, isLetterStatus, storedNamedFor } from '../src/lib/letters.js'
 import { asCarrier, asNamedWeek, asTrackingCode, asTrackingHref, asWorkReason, asWorkStage, dispatchLine, formatNamedWeek, isFullyReturned, isWorkBackwards, isWorkStage, trackingLinkFor, workCopy } from '../src/lib/work.js'
 import { writeWhenSizeReturns } from './_lib/wait.js'
+import { cronAuthorized } from './_lib/week-plate.js'
+import { dueDay, formatDay, londonDay, stageName, workingDaysUntil } from '../src/lib/admin-today.js'
+import { formatGbpExact } from '../src/lib/money.js'
 
 type Method = 'GET' | 'POST'
 type Section =
@@ -306,6 +311,101 @@ async function getToday(): Promise<Response> {
   } catch (caught) {
     console.error(caught)
     return Response.json({ error: 'Today could not be read.' }, { status: 503 })
+  }
+}
+
+type TodayJson = {
+  openOrders: {
+    id: string
+    stage: string
+    amountPence: number
+    createdAt: string
+    invoiceNumber: string | null
+    customerName: string
+  }[]
+  takings: { weekPence: number; weekOrders: number; monthPence: number; monthOrders: number }
+  lowStock: { productId: string; size: number; quantity: number }[]
+  newMessages: number
+}
+
+/** The week ahead, by email. Built from the same figures as the Today page. */
+async function sendDigest(): Promise<Response> {
+  try {
+    const todayResponse = await getToday()
+    if (!todayResponse.ok) return Response.json({ error: 'The summary could not be built.' }, { status: 503 })
+    const today = (await todayResponse.json()) as TodayJson
+    const open = today.openOrders
+      .map((order) => {
+        const due = dueDay(new Date(order.createdAt))
+        return { ...order, due, left: workingDaysUntil(due) }
+      })
+      .sort((a, b) => a.left - b.left)
+    const late = open.filter((order) => order.left < 0)
+    const soon = open.filter((order) => order.left >= 0 && order.left <= 2)
+    const packed = open.filter((order) => order.stage === 'packed')
+    const orderLine = (order: (typeof open)[number]) =>
+      `${order.invoiceNumber ? `#${order.invoiceNumber} ` : ''}${order.customerName || 'Customer'} · ${
+        stageName[asWorkStage(order.stage)]
+      } · send by ${formatDay(order.due)}`
+    const stockLine = (row: TodayJson['lowStock'][number]) => {
+      const piece = getProduct(row.productId)
+      return `${piece ? productLineName(piece) : row.productId}, size ${row.size}: ${
+        row.quantity <= 0 ? 'sold out' : `${row.quantity} left`
+      }`
+    }
+
+    const sections: { title: string; lines: string[] }[] = [
+      {
+        title: 'Needs doing',
+        lines: [
+          late.length ? `${late.length} late (past the 10-day promise)` : 'Nothing late',
+          `${soon.length} due in the next 2 working days`,
+          `${packed.length} packed, waiting to be sent`,
+          `${open.length} open in total`,
+          `${today.newMessages} new ${today.newMessages === 1 ? 'message' : 'messages'}`,
+        ],
+      },
+      ...(late.length ? [{ title: 'Late', lines: late.map(orderLine) }] : []),
+      ...(soon.length ? [{ title: 'Due soon', lines: soon.map(orderLine) }] : []),
+      {
+        title: 'Takings',
+        lines: [
+          `Last 7 days: ${formatGbpExact(today.takings.weekPence)} from ${today.takings.weekOrders} ${today.takings.weekOrders === 1 ? 'order' : 'orders'}`,
+          `Last 30 days: ${formatGbpExact(today.takings.monthPence)} from ${today.takings.monthOrders} ${today.takings.monthOrders === 1 ? 'order' : 'orders'}`,
+        ],
+      },
+      ...(today.lowStock.length ? [{ title: 'Stock running low', lines: today.lowStock.map(stockLine) }] : []),
+    ]
+    const adminUrl = housePath('/admin')
+    const subject = `Week ahead · ${late.length ? `${late.length} late · ` : ''}${open.length} open ${
+      open.length === 1 ? 'order' : 'orders'
+    } · ${formatGbpExact(today.takings.weekPence)} last week`
+    const text = [
+      ...sections.map((section) => [section.title, ...section.lines.map((line) => `· ${line}`)].join('\n')),
+      `Open the admin: ${adminUrl}`,
+    ].join('\n\n')
+    const html = `<div style="font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#1B1714;">${sections
+      .map(
+        (section) =>
+          `<p style="margin:0 0 4px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a8170;">${escapeHtml(
+            section.title,
+          )}</p><ul style="margin:0 0 18px;padding:0 0 0 18px;">${section.lines
+            .map((line) => `<li>${escapeHtml(line)}</li>`)
+            .join('')}</ul>`,
+      )
+      .join('')}<p style="margin:0;"><a href="${escapeHtml(adminUrl)}" style="color:#1B1714;">Open the admin</a></p></div>`
+
+    await sendMail({
+      to: orderAlertAddress(),
+      subject,
+      text,
+      html,
+      idempotencyKey: `digest/${londonDay(new Date())}`,
+    })
+    return Response.json({ ok: true, open: open.length, late: late.length })
+  } catch (caught) {
+    console.error(caught)
+    return Response.json({ error: 'The summary could not be sent.' }, { status: 503 })
   }
 }
 
@@ -789,8 +889,8 @@ async function postInventory(request: Request, email: string): Promise<Response>
         await recordNotice({
           audience: 'admin',
           kind: 'cut',
-          title: 'A size is held at none',
-          body: `${cutName}, size ${size} is no longer on the line.`,
+          title: 'Size sold out',
+          body: `${cutName}, size ${size} is now sold out.`,
           href: '/admin/cuts',
           productIds: [productId],
         })
@@ -798,7 +898,7 @@ async function postInventory(request: Request, email: string): Promise<Response>
         await recordNotice({
           audience: 'admin',
           kind: 'cut',
-          title: 'A size is back on the line',
+          title: 'Size back in stock',
           body: `${cutName}, size ${size} · ${row.quantity} remaining.`,
           href: '/admin/cuts',
           productIds: [productId],
@@ -1953,6 +2053,12 @@ async function postPlates(request: Request, email: string): Promise<Response> {
 }
 
 async function handle(request: Request, method: Method): Promise<Response> {
+  // Monday summary: called by the Vercel scheduler (vercel.json crons), never by a person.
+  if (method === 'GET' && new URL(request.url).searchParams.get('section') === 'digest') {
+    if (!cronAuthorized(request)) return Response.json({ error: 'Not the house.' }, { status: 401 })
+    return sendDigest()
+  }
+
   const section = sectionOf(request)
   if (!section) {
     return Response.json({ error: 'This page of the ledger is not kept.' }, { status: 404 })

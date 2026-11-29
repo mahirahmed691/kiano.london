@@ -67,7 +67,7 @@ export async function POST(request: Request) {
           await recordNotice({
             audience: 'admin',
             kind: 'member',
-            title: 'A member has an account',
+            title: 'New customer account',
             body: name ? `${name} · ${email}` : email,
             href: '/admin/members',
           })

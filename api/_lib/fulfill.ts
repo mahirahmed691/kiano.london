@@ -164,8 +164,8 @@ export async function fulfillPaidSession(session: Stripe.Checkout.Session) {
       await recordNotice({
         audience: 'admin',
         kind: 'cut',
-        title: 'A size is held at none',
-        body: `${name}, size ${line.size} is no longer on the line.`,
+        title: 'Size sold out',
+        body: `${name}, size ${line.size} is now sold out.`,
         href: '/admin/cuts',
         productIds: [line.productId],
       })
@@ -229,9 +229,9 @@ export async function fulfillPaidSession(session: Stripe.Checkout.Session) {
   await recordNotice({
     audience: 'admin',
     kind: 'order',
-    title: 'A cut is reserved',
+    title: 'New order',
     body: `${reservedLine} · ${email}`,
-    href: '/admin/invoices',
+    href: `/admin/work?order=${encodeURIComponent(session.id)}`,
     productIds,
   })
 

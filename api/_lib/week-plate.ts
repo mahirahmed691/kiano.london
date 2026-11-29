@@ -4,11 +4,18 @@ import { housePath, sendMail, weekPlateLetterHtml, weekPlateLetterText } from '.
 import { activeList, unsubscribeHeaders, unsubscribeUrl } from './list.js'
 import { pushPlateToDevices } from './notices.js'
 
+/**
+ * Scheduled jobs only. With CRON_SECRET set (Vercel then sends it as a Bearer token on
+ * every cron call), nothing else gets in. The x-vercel-cron header can be sent by anyone,
+ * so it is only trusted while no secret is configured, to keep existing crons running.
+ */
 export function cronAuthorized(request: Request) {
   const secret = process.env.CRON_SECRET?.trim()
-  const header = request.headers.get('authorization')
-  if (secret && header === `Bearer ${secret}`) return true
-  if (request.headers.get('x-vercel-cron') === '1') return true
+  if (secret) return request.headers.get('authorization') === `Bearer ${secret}`
+  if (request.headers.get('x-vercel-cron') === '1') {
+    console.warn('Cron accepted on x-vercel-cron alone. Set CRON_SECRET in Vercel to lock this down.')
+    return true
+  }
   return false
 }
 
