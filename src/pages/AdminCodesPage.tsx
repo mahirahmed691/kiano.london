@@ -127,8 +127,7 @@ export function AdminCodesPage() {
       </Display>
       <AdminHelp>
         Codes are created in Stripe and work straight away: customers enter them on the Stripe
-        payment page. Each code takes money off the order once (not delivery, unless the amount
-        is larger than the pieces). Totals, invoices and Sales all use the price after the
+        payment page, once per order. Totals, invoices and Sales all use the price after the
         discount. Switching a code off stops new use; past orders are unchanged.
       </AdminHelp>
 
