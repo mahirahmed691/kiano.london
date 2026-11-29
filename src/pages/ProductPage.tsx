@@ -240,7 +240,7 @@ export function ProductPage() {
             </Reveal>
           </div>
 
-          <div className="order-1 px-6 py-12 max-lg:pt-10 md:px-12 lg:order-2 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-28 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:py-16 lg:pl-10 lg:pr-12 xl:order-3 xl:col-start-3 xl:sticky xl:top-28 xl:max-h-[calc(100svh-7rem)] xl:overflow-y-auto xl:py-16 xl:pr-16 xl:pl-10">
+          <div className="order-1 px-6 py-12 max-lg:pt-10 md:px-12 lg:order-2 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-28 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:py-10 lg:pl-10 lg:pr-12 xl:order-3 xl:col-start-3 xl:sticky xl:top-28 xl:max-h-[calc(100svh-7rem)] xl:overflow-y-auto xl:py-16 xl:pr-16 xl:pl-10">
             <Reveal>
               <div className="mb-10 xl:hidden">
                 <PieceHeading product={product} />
@@ -250,7 +250,8 @@ export function ProductPage() {
               <p className="mt-3 text-[14px] font-light text-ink-soft">
                 {product.colour} · {product.cloth}
               </p>
-              <Body className="mt-6 xl:hidden">{product.description}</Body>
+              {/* lg–xl: the description goes under the button (below), so sizes clear the pinned CTA. */}
+              <Body className="mt-6 lg:hidden">{product.description}</Body>
 
               <div className="mt-10" ref={buyRef}>
                 {clerkEnabled ? (
@@ -363,6 +364,8 @@ export function ProductPage() {
                   </Button>
                 </div>
               )}
+
+              <Body className="mt-8 hidden lg:block xl:hidden">{product.description}</Body>
 
               {product.proof ? (
                 <p className="mt-8 border-t border-rule pt-6 text-[13px] font-light leading-relaxed text-stone">
