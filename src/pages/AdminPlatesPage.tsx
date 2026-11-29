@@ -8,9 +8,8 @@ export function AdminPlatesPage() {
     <>
       <Display as="h1" className="mt-8 text-5xl md:text-6xl">Instagram plan</Display>
       <AdminHelp>
-        One still a week, in this order. London stone, the column, a quiet line. Reels wait
-        until a real walk exists. The same book is public at /stills. The house posts from
-        this book; it does not invent a second look.
+        One post a week, in this order, with captions already written. The same images are
+        public on the site’s lookbook (/stills). Post from here so the feed and the site match.
       </AdminHelp>
       <p className="mt-4 text-[13px] font-light text-ink-soft">
         Cadence: every {plateIntervalDays} days. Captions are already written.

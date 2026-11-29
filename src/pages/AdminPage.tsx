@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AdminActivity } from '@/components/admin/AdminActivity'
+import { AdminHealth } from '@/components/admin/AdminHealth'
 import { useLedger } from '@/components/admin/ledger-state'
 import { useToday, type Today, type TodayOrder } from '@/components/admin/useToday'
 import { Display } from '@/components/ui/Heading'
@@ -283,6 +284,10 @@ export function AdminPage() {
               </ul>
             </Section>
           ) : null}
+
+          <Section title="Setup">
+            <AdminHealth />
+          </Section>
 
           {ledger ? (
             <Section title="At a glance">
