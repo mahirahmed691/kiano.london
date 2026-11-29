@@ -8,8 +8,8 @@ export function AdminMembersPage() {
       <div className="no-print">
         <Display as="h1" className="mt-8 text-5xl md:text-6xl">Customers</Display>
         <AdminHelp>
-          Clerk members, with paid cuts beside them. The account page is theirs; this room is
-          the house count.
+          Everyone who has an account or has paid for an order, including guest checkouts,
+          matched by email. Spend is after refunds. “Orders” opens their orders.
         </AdminHelp>
         <p className="mt-8">
           <button
@@ -21,7 +21,7 @@ export function AdminMembersPage() {
           </button>
         </p>
       </div>
-      <p className="mb-8 hidden font-display text-5xl font-light print:block">Those who keep an account.</p>
+      <p className="mb-8 hidden font-display text-5xl font-light print:block">Customers</p>
       <LedgerMembers />
     </>
   )

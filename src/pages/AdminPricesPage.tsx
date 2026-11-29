@@ -1,3 +1,4 @@
+import { VAT_REGISTERED } from '@/lib/vat'
 import { LedgerPrices } from '@/components/admin/LedgerPrices'
 import { Display } from '@/components/ui/Heading'
 import { AdminHelp } from '@/components/admin/AdminHelp'
@@ -8,8 +9,9 @@ export function AdminPricesPage() {
       <div className="no-print">
         <Display as="h1" className="mt-8 text-5xl md:text-6xl">Prices</Display>
         <AdminHelp>
-          VAT-inclusive. The shop and Stripe read the catalogue. This page does not overwrite
-          them.
+          The price a customer pays{VAT_REGISTERED ? ', VAT included' : ' (no VAT: the seller is not VAT-registered)'}.
+          Prices are set in the site’s code (src/data/products.ts); this page shows them and
+          can’t change them.
         </AdminHelp>
         <p className="mt-8">
           <button
