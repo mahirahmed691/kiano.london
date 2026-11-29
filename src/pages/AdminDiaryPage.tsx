@@ -10,9 +10,16 @@ export function AdminDiaryPage() {
     <>
       <Display as="h1" className="mt-8 text-5xl md:text-6xl">Messages</Display>
       <AdminHelp>
-        Requests are copied here when the atelier can keep them. A visit is held until the house
-        names a morning. A return is held until the house asks it back. There is no public
-        calendar. It is not a refund. Print the open letters for the morning.
+        <p>
+          Three kinds of message arrive from the site: <strong>fitting visits</strong> (book a
+          date), <strong>size alerts</strong> (tell them when a sold-out size is back) and
+          <strong> return requests</strong> (approve or decline; approving is not a refund, refund
+          in Stripe once the piece is back).
+        </p>
+        <p className="mt-2">
+          Each one shows what the customer currently sees on their account. A note you add is shown
+          to them too.
+        </p>
       </AdminHelp>
       {error ? (
         <p className="mt-6 text-[15px] font-light text-ink" role="alert">
