@@ -1,3 +1,4 @@
+import Stripe from 'stripe'
 import { getProduct, productLineName, productPath, products, thobeSizes } from '../src/data/products.js'
 import { instagramPlates } from '../src/data/instagram-plates.js'
 import { vatMethodNote, splitVat } from '../src/lib/vat.js'
@@ -42,6 +43,7 @@ import { formatGbpExact } from '../src/lib/money.js'
 type Method = 'GET' | 'POST'
 type Section =
   | 'summary'
+  | 'refund'
   | 'history'
   | 'note'
   | 'health'
@@ -62,6 +64,7 @@ type Section =
 
 const sections = new Set<Section>([
   'summary',
+  'refund',
   'history',
   'note',
   'health',
@@ -1958,6 +1961,79 @@ async function getOrderHistory(request: Request): Promise<Response> {
   }
 }
 
+/**
+ * Refund from the admin. Asks Stripe to refund; the charge.refunded webhook then does
+ * everything else as it already does for refunds made in Stripe (records the amount,
+ * restocks on a full refund, emails the customer). One source of truth.
+ */
+async function postRefund(request: Request, adminEmail: string): Promise<Response> {
+  let body: { orderId?: unknown; amountPence?: unknown }
+  try {
+    body = (await request.json()) as { orderId?: unknown; amountPence?: unknown }
+  } catch {
+    return Response.json({ error: 'The refund could not be read.' }, { status: 400 })
+  }
+  const orderId = typeof body.orderId === 'string' ? body.orderId.trim().slice(0, 200) : ''
+  const amount = typeof body.amountPence === 'number' ? body.amountPence : Number.NaN
+  if (!orderId || !Number.isInteger(amount) || amount < 1) {
+    return Response.json({ error: 'Enter an amount to refund.' }, { status: 400 })
+  }
+  const secret = process.env.STRIPE_SECRET_KEY?.trim()
+  if (!secret) return Response.json({ error: 'Stripe is not configured.' }, { status: 503 })
+
+  try {
+    const sql = await withDb()
+    const rows = (await sql`
+      SELECT amount_pence, refunded_pence FROM orders WHERE id = ${orderId} AND status = 'paid'
+    `) as { amount_pence: number; refunded_pence: number }[]
+    const order = rows[0]
+    if (!order) return Response.json({ error: 'That order is not here.' }, { status: 404 })
+    const remaining = order.amount_pence - (order.refunded_pence ?? 0)
+    if (amount > remaining) {
+      return Response.json(
+        { error: `At most ${formatGbpExact(remaining)} can still be refunded on this order.` },
+        { status: 400 },
+      )
+    }
+
+    const stripe = new Stripe(secret)
+    const session = await stripe.checkout.sessions.retrieve(orderId)
+    const paymentIntent =
+      typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id
+    if (!paymentIntent) {
+      return Response.json({ error: 'Stripe has no payment for this order.' }, { status: 409 })
+    }
+    const refund = await stripe.refunds.create(
+      {
+        payment_intent: paymentIntent,
+        amount,
+        reason: 'requested_by_customer',
+        metadata: { order_id: orderId, requested_by: adminEmail },
+      },
+      // Same order state + same amount = same refund, so a double click can't refund twice.
+      { idempotencyKey: `admin-refund/${orderId}/${order.refunded_pence ?? 0}/${amount}` },
+    )
+    await logOrderEvent(
+      sql,
+      orderId,
+      'refund',
+      `Refund of ${formatGbpExact(amount)} requested from the admin (Stripe: ${refund.status})`,
+      adminEmail,
+    )
+    return Response.json({ ok: true, status: refund.status })
+  } catch (caught) {
+    console.error(caught)
+    const message =
+      caught && typeof caught === 'object' && 'message' in caught && typeof caught.message === 'string'
+        ? caught.message
+        : ''
+    return Response.json(
+      { error: message ? `Stripe refused the refund: ${message}` : 'The refund could not be made.' },
+      { status: 502 },
+    )
+  }
+}
+
 async function postOrderNote(request: Request, adminEmail: string): Promise<Response> {
   let body: { orderId?: unknown; text?: unknown }
   try {
@@ -2323,6 +2399,7 @@ async function handle(request: Request, method: Method): Promise<Response> {
   if (section === 'diary') return postDiary(request)
   if (section === 'work') return postWork(request, gate.email)
   if (section === 'note') return postOrderNote(request, gate.email)
+  if (section === 'refund') return postRefund(request, gate.email)
   if (section === 'plates') return postPlates(request, gate.email)
   if (section === 'campaigns') return postCampaign(request, gate.email)
   return Response.json({ error: 'This page of the ledger is read only.' }, { status: 405 })
