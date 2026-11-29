@@ -25,6 +25,7 @@ import { regionForCountry } from '@/lib/eid'
 import { getShareMeta } from '@/lib/share'
 import { usePageMeta } from '@/lib/usePageMeta'
 import { tillProofOpen } from '@/lib/till-proof'
+import { track } from '@/lib/analytics'
 
 const fieldClass =
   'w-full border-0 border-b border-rule bg-transparent py-3 text-[15px] font-light text-ink outline-none transition-colors duration-300 placeholder:text-stone/70 focus:border-ink'
@@ -148,6 +149,12 @@ export function CheckoutPage() {
       }
       if (!response.ok || !data.url) {
         throw new Error(asPaymentError(data.error))
+      }
+      if (!items.every((item) => item.product.proof)) {
+        track('Begin checkout', {
+          pieces: items.reduce((sum, item) => sum + item.quantity, 0),
+          delivery: deliveryChoice ?? 'default',
+        })
       }
       window.location.href = data.url
     } catch (caught) {

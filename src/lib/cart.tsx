@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { getProduct, type Product, type ThobeSize } from '@/data/products'
+import { track } from '@/lib/analytics'
 
 export type BagLine = {
   productId: string
@@ -109,6 +110,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       update(next)
       setLastAdded(`${productId}-${size}`)
       setOpen(true)
+      // The £1 till proof is a payments test, not demand: keep it out of the funnel.
+      if (!product.proof) {
+        track('Add to bag', { product: product.id, colour: product.colour, size, value: product.pricePence / 100 })
+      }
     },
     [lines, update],
   )
