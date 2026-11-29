@@ -1,6 +1,7 @@
 import { Show, useUser } from '@clerk/react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
+import { AdminCommand, openAdminSearch } from '@/components/admin/AdminCommand'
 import { AdminSubnav } from '@/components/admin/AdminSubnav'
 import { Button, TextLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Container'
@@ -30,7 +31,7 @@ export function AdminLayout() {
 
   if (printSheet) {
     return (
-      <Section className="bg-ivory text-ink pt-10 print:py-8">
+      <Section className="bg-ivory text-ink pt-10 print:py-8 [font-variant-numeric:lining-nums_tabular-nums]">
         <Container>
           {clerkEnabled ? <AdminGate printSheet /> : null}
         </Container>
@@ -39,7 +40,8 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="min-h-svh bg-ivory text-ink">
+    // lining-nums: the display face draws old-style figures (0 like "o", 1 like "I").
+    <div className="min-h-svh bg-ivory text-ink [font-variant-numeric:lining-nums_tabular-nums]">
       <AdminBar />
       {clerkEnabled ? (
         <AdminGate printSheet={false} />
@@ -62,13 +64,37 @@ function AdminBar() {
         <span className="font-display text-xl tracking-[0.12em]">KIANO</span>
         <span className="text-[10px] uppercase tracking-[0.28em] text-stone">Admin</span>
       </Link>
-      <Link
-        to="/"
-        className="text-[11px] uppercase tracking-[0.22em] text-ink-soft transition-opacity hover:opacity-70"
-      >
-        View shop →
-      </Link>
+      <div className="flex items-center gap-5">
+        {clerkEnabled ? <SearchButton /> : null}
+        <Link
+          to="/"
+          className="text-[11px] uppercase tracking-[0.22em] text-ink-soft transition-opacity hover:opacity-70"
+        >
+          View shop →
+        </Link>
+      </div>
     </header>
+  )
+}
+
+/** Opens the ⌘K search. Admins only; rendered only when Clerk is configured (useUser needs it). */
+function SearchButton() {
+  const { user } = useUser()
+  if (!isAdminUser(user)) return null
+  const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new Event(openAdminSearch))}
+      className="flex items-center gap-2 border border-rule px-2.5 py-1 text-[12px] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+    >
+      <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4.5 4.5" />
+      </svg>
+      Search
+      <kbd className="hidden text-[10px] text-stone sm:inline">{mac ? '⌘K' : 'Ctrl K'}</kbd>
+    </button>
   )
 }
 
@@ -162,6 +188,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
     >
       <AdminSubnav collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
       {children}
+      <AdminCommand />
     </div>
   )
 }

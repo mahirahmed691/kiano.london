@@ -51,7 +51,7 @@ export function RestockLedger() {
         }
         if (cancelled) return
         if (!response.ok) {
-          setError(data.error || 'Remaining cuts could not be read.')
+          setError(data.error || 'Stock could not be loaded.')
           return
         }
 
@@ -68,7 +68,7 @@ export function RestockLedger() {
         setMovements(data.movements ?? [])
         setReady(true)
       } catch {
-        if (!cancelled) setError('Remaining cuts could not be read.')
+        if (!cancelled) setError('Stock could not be loaded.')
       }
     }
 
@@ -85,8 +85,10 @@ export function RestockLedger() {
     document.getElementById(id)?.scrollIntoView({ block: 'start' })
   }, [ready])
 
-  async function keepCut(productId: string, size: number) {
-    const raw = book[productId]?.[size] ?? '0'
+  const [justSaved, setJustSaved] = useState('')
+
+  async function keepCut(productId: string, size: number, override?: string) {
+    const raw = override ?? book[productId]?.[size] ?? '0'
     if (raw.trim() === '') {
       setBook((current) => ({
         ...current,
@@ -96,7 +98,7 @@ export function RestockLedger() {
     }
     const quantity = Number(raw)
     if (!Number.isInteger(quantity) || quantity < 0 || quantity > 999) {
-      setError('A whole number of remaining cuts is needed.')
+      setError('Enter a whole number from 0 to 999.')
       return
     }
     if (saved[productId]?.[size] === quantity) return
@@ -113,7 +115,7 @@ export function RestockLedger() {
       })
       const data = (await response.json()) as { error?: string }
       if (!response.ok) {
-        setError(data.error || 'The cut could not be kept.')
+        setError(data.error || 'That change could not be saved.')
         return
       }
       setSaved((current) => ({
@@ -121,15 +123,26 @@ export function RestockLedger() {
         [productId]: { ...current[productId], [size]: quantity },
       }))
       setError('')
-      setNotice(`Kept ${quantity} in ${size}.`)
+      const product = getProduct(productId)
+      setNotice(`Saved: ${product ? productLineName(product) : productId}, size ${size} → ${quantity}.`)
+      const key = `${productId}-${size}`
+      setJustSaved(key)
+      window.setTimeout(() => setJustSaved((current) => (current === key ? '' : current)), 1800)
       const bookResponse = await fetch('/api/admin-inventory', {
         headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       })
       const bookData = (await bookResponse.json()) as { movements?: StockMovement[] }
       if (bookResponse.ok) setMovements(bookData.movements ?? [])
     } catch {
-      setError('The cut could not be kept.')
+      setError('That change could not be saved.')
     }
+  }
+
+  function step(productId: string, size: number, delta: number) {
+    const current = Number(book[productId]?.[size] ?? '0')
+    const next = String(Math.max(0, Math.min(999, (Number.isFinite(current) ? current : 0) + delta)))
+    setBook((value) => ({ ...value, [productId]: { ...value[productId], [size]: next } }))
+    void keepCut(productId, size, next)
   }
 
   if (error && !ready) {
@@ -141,147 +154,196 @@ export function RestockLedger() {
   }
 
   if (!ready) {
-    return <p className="mt-8 text-[15px] font-light text-ink-soft">Reading remaining cuts.</p>
+    return <p className="mt-8 text-[15px] font-light text-ink-soft">Loading stock…</p>
   }
 
-  const held = products.flatMap((product) =>
-    thobeSizes
-      .filter((size) => (saved[product.id]?.[size] ?? 0) <= 0)
-      .map((size) => ({ product, size })),
+  const left = (productId: string, size: number) => saved[productId]?.[size] ?? 0
+  const rowTotal = (productId: string) => thobeSizes.reduce((sum, size) => sum + left(productId, size), 0)
+  const sizeTotal = (size: number) => products.reduce((sum, product) => sum + left(product.id, size), 0)
+  const grandTotal = products.reduce((sum, product) => sum + rowTotal(product.id), 0)
+  const soldOut = products.flatMap((product) =>
+    thobeSizes.filter((size) => left(product.id, size) <= 0).map((size) => ({ product, size })),
   )
+  const movementName: Record<string, string> = { sale: 'Sold', restock: 'Added', adjust: 'Adjusted' }
 
   return (
-    <div className="mt-16">
+    <div className="mt-6">
       {error ? (
-        <p className="mb-8 text-[15px] font-light text-ink" role="alert">
+        <p className="mb-4 border-l-2 border-[#9b2c2c] pl-3 text-[14px] text-ink" role="alert">
           {error}
         </p>
       ) : null}
       {notice && !error ? (
-        <p className="mb-8 text-[15px] font-light text-ink-soft" role="status">
+        <p className="mb-4 border-l-2 border-ink pl-3 text-[14px] text-ink" role="status">
           {notice}
         </p>
       ) : null}
-      <p className="no-print mb-8">
-        <Link
-          to="/admin/cuts/book"
-          className="text-[11px] uppercase tracking-[0.22em] text-stone transition-opacity hover:opacity-70"
-        >
-          Print the line
+
+      <div className="no-print flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <p className="text-[14px] font-light text-ink-soft">
+          <span className="font-display text-3xl text-ink">{grandTotal}</span> pieces left in the run
+          {soldOut.length ? (
+            <span className="ml-2 text-[#9b2c2c]">
+              · sold out: {soldOut.map(({ product, size }) => `${product.colour} ${size}`).join(', ')}
+            </span>
+          ) : null}
+        </p>
+        <Link to="/admin/cuts/book" className="text-[12px] text-ink-soft underline underline-offset-4 hover:text-ink">
+          Print stock sheet
         </Link>
-      </p>
-      <LedgerFold title="Cuts on the line">
-      {held.length > 0 ? (
-        <div className="mb-12 border-b border-rule pb-10">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-stone">At none</p>
-          <ul className="mt-6 divide-y divide-rule border-y border-rule">
-            {held.map(({ product, size }) => (
-              <li key={`${product.id}-${size}`}>
-                <a
-                  href={`#cut-${product.id}`}
-                  className="flex items-baseline justify-between gap-6 py-4 transition-opacity hover:opacity-70"
-                >
-                  <p className="text-[15px] font-light">{productLineName(product)}</p>
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-stone">{size}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      <label className="block max-w-xl">
-        <span className="text-[11px] uppercase tracking-[0.22em] text-stone">
-          A line for the book
-        </span>
-        <input
-          type="text"
-          value={note}
-          onChange={(event) => setNote(event.target.value)}
-          className="mt-2 block w-full border-0 border-b border-rule bg-transparent py-2 text-[15px] font-light text-ink outline-none transition-colors duration-300 focus:border-ink"
-          placeholder="Cloth returned, or a size taken to none."
-        />
-      </label>
-      <ul className="mt-12 divide-y divide-rule border-y border-ink">
-        {products.map((product) => (
-          <li
-            key={product.id}
-            id={`cut-${product.id}`}
-            className="grid scroll-mt-36 gap-6 py-8 lg:grid-cols-12 lg:items-baseline"
-          >
-            <div className="lg:col-span-4">
-              <p className="font-display text-2xl font-light">{productLineName(product)}</p>
-              <p className="mt-2 text-[11px] uppercase tracking-[0.22em] text-stone">
-                {product.cut}
-              </p>
-            </div>
-            <ul className="flex flex-wrap gap-x-8 gap-y-5 lg:col-span-8">
-              {thobeSizes.map((size) => (
-                <li key={size}>
-                  <label className="block">
-                    <span className="text-[11px] uppercase tracking-[0.22em] text-stone">{size}</span>
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      min={0}
-                      max={999}
-                      step={1}
-                      value={book[product.id]?.[size] ?? '0'}
-                      onChange={(event) => {
-                        const value = event.target.value
-                        setBook((current) => ({
-                          ...current,
-                          [product.id]: { ...current[product.id], [size]: value },
-                        }))
-                      }}
-                      onBlur={() => void keepCut(product.id, size)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter') (event.target as HTMLInputElement).blur()
-                      }}
-                      className={cn(
-                        'mt-1 block w-16 border-0 border-b border-rule bg-transparent py-1 font-display text-2xl font-light outline-none transition-colors duration-300 focus:border-ink',
-                        Number(book[product.id]?.[size] ?? '0') === 0
-                          ? 'text-stone'
-                          : 'text-ink',
-                      )}
-                      aria-label={`${productLineName(product)}, size ${size}`}
-                    />
-                  </label>
-                </li>
+      </div>
+
+      <LedgerFold title="Stock by size">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[40rem] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-ink text-[10px] uppercase tracking-[0.22em] text-stone">
+                <th className="py-2 pr-4 font-normal">Colour</th>
+                {thobeSizes.map((size) => (
+                  <th key={size} className="px-1 py-2 text-center font-normal">
+                    {size}
+                  </th>
+                ))}
+                <th className="py-2 pl-4 text-right font-normal">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.map((product) => (
+                <tr key={product.id} id={`cut-${product.id}`} className="scroll-mt-24 border-b border-rule">
+                  <th scope="row" className="py-3 pr-4 font-normal">
+                    <span className="flex items-center gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block size-3.5 border border-rule"
+                        style={{ backgroundColor: product.swatch }}
+                      />
+                      <span className="text-[15px] font-light">{product.colour}</span>
+                    </span>
+                  </th>
+                  {thobeSizes.map((size) => {
+                    const value = book[product.id]?.[size] ?? '0'
+                    const count = left(product.id, size)
+                    const key = `${product.id}-${size}`
+                    return (
+                      <td key={size} className="px-1 py-2">
+                        <div
+                          className={cn(
+                            'mx-auto flex w-[6.5rem] items-center justify-between border px-1 transition-colors',
+                            count <= 0
+                              ? 'border-[#9b2c2c]/40 bg-[#9b2c2c]/[0.05]'
+                              : count <= 2
+                                ? 'border-[#7a5c2e]/40 bg-[#7a5c2e]/[0.06]'
+                                : 'border-rule',
+                            justSaved === key && 'border-ink',
+                          )}
+                        >
+                          <button
+                            type="button"
+                            className="no-print size-7 text-[16px] text-stone transition-colors hover:text-ink disabled:opacity-30"
+                            onClick={() => step(product.id, size, -1)}
+                            disabled={count <= 0}
+                            aria-label={`One fewer: ${productLineName(product)}, size ${size}`}
+                          >
+                            −
+                          </button>
+                          <input
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            max={999}
+                            step={1}
+                            value={value}
+                            onChange={(event) => {
+                              const next = event.target.value
+                              setBook((current) => ({
+                                ...current,
+                                [product.id]: { ...current[product.id], [size]: next },
+                              }))
+                            }}
+                            onBlur={() => void keepCut(product.id, size)}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter') (event.target as HTMLInputElement).blur()
+                            }}
+                            className="w-9 appearance-none bg-transparent py-1 text-center font-display text-xl outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                            aria-label={`${productLineName(product)}, size ${size}`}
+                          />
+                          <button
+                            type="button"
+                            className="no-print size-7 text-[16px] text-stone transition-colors hover:text-ink"
+                            onClick={() => step(product.id, size, 1)}
+                            aria-label={`One more: ${productLineName(product)}, size ${size}`}
+                          >
+                            +
+                          </button>
+                        </div>
+                        <p className="mt-0.5 h-3 text-center text-[10px] text-ink-soft" aria-live="polite">
+                          {justSaved === key ? 'Saved ✓' : ''}
+                        </p>
+                      </td>
+                    )
+                  })}
+                  <td className="py-3 pl-4 text-right font-display text-xl">{rowTotal(product.id)}</td>
+                </tr>
               ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+            </tbody>
+            <tfoot>
+              <tr className="text-[13px] text-ink-soft">
+                <th className="py-2 pr-4 text-[10px] font-normal uppercase tracking-[0.22em] text-stone">All</th>
+                {thobeSizes.map((size) => (
+                  <td key={size} className="px-1 py-2 text-center">
+                    {sizeTotal(size)}
+                  </td>
+                ))}
+                <td className="py-2 pl-4 text-right text-ink">{grandTotal}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <label className="no-print mt-6 block max-w-xl">
+          <span className="text-[10px] uppercase tracking-[0.22em] text-stone">
+            Note for the stock log (optional)
+          </span>
+          <input
+            type="text"
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            className="mt-1 block w-full border-0 border-b border-rule bg-transparent py-1.5 text-[14px] font-light text-ink outline-none transition-colors duration-300 placeholder:text-stone/70 focus:border-ink"
+            placeholder="e.g. New batch arrived, or damaged piece removed"
+          />
+        </label>
+        <p className="no-print mt-2 text-[12px] text-stone">
+          Type a number and press Enter, or use − and +. Each change saves straight away and the shop
+          updates.
+        </p>
       </LedgerFold>
-      <LedgerFold title="Recent movements" defaultOpen={false}>
-          {movements.length > 0 ? (
+
+      <LedgerFold title="Stock history" defaultOpen={false}>
+        {movements.length > 0 ? (
           <ul className="divide-y divide-rule border-y border-rule">
             {movements.map((row) => {
               const product = getProduct(row.productId)
               const name = product ? productLineName(product) : row.productId
               return (
-                <li key={row.id} className="grid gap-2 py-5 sm:grid-cols-12">
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-stone sm:col-span-3">
-                    {formatLedgerDate(row.createdAt)}
+                <li key={row.id} className="grid gap-1 py-3 text-[14px] font-light sm:grid-cols-[9rem_1fr_auto] sm:gap-4">
+                  <p className="text-[12px] text-stone">{formatLedgerDate(row.createdAt)}</p>
+                  <p>
+                    {movementName[row.kind] ?? row.kind}: {name}, size {row.size}
+                    {row.note ? <span className="text-ink-soft"> · {row.note}</span> : null}
                   </p>
-                  <p className="text-[15px] font-light sm:col-span-5">
-                    {name} · {row.size} · {row.kind}
-                    {row.note ? ` · ${row.note}` : ''}
-                  </p>
-                  <p className="text-[15px] font-light sm:col-span-4 sm:text-right">
+                  <p className="sm:text-right">
                     {row.quantityDelta > 0 ? '+' : ''}
-                    {row.quantityDelta} → {row.quantityAfter}
+                    {row.quantityDelta} → {row.quantityAfter} left
                     {row.adminEmail ? (
-                      <span className="mt-1 block text-[13px] text-ink-soft">{row.adminEmail}</span>
+                      <span className="block text-[12px] text-ink-soft">{row.adminEmail}</span>
                     ) : null}
                   </p>
                 </li>
               )
             })}
           </ul>
-          ) : (
-            <p className="text-[15px] font-light text-ink-soft">No movements kept yet.</p>
-          )}
+        ) : (
+          <p className="text-[14px] font-light text-ink-soft">No stock changes yet.</p>
+        )}
       </LedgerFold>
     </div>
   )

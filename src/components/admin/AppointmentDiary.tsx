@@ -10,10 +10,17 @@ import { cn } from '@/lib/cn'
 const fieldClass =
   'w-full border-0 border-b border-rule bg-transparent py-2 text-[15px] font-light text-ink outline-none transition-colors duration-300 placeholder:text-stone/70 focus:border-ink'
 
+/** Plain names for the three kinds of message. */
+const kindName: Record<LetterKind, string> = {
+  visit: 'Fitting visit',
+  wait: 'Size alert',
+  return: 'Return request',
+}
+
 function appointmentPiece(row: AppointmentRow) {
   const product = getProduct(row.productId)
   if (product) return productLineName(product)
-  return row.kind === 'return' ? 'A cut' : row.kind === 'wait' ? 'A size' : 'Not sure yet'
+  return row.kind === 'visit' ? 'Piece not chosen yet' : 'Piece not given'
 }
 
 function formatDiaryDate(value: string) {
@@ -28,13 +35,13 @@ function formatDiaryDate(value: string) {
 
 function letterStatusLabel(row: AppointmentRow) {
   if (row.status === 'named' && row.namedFor) {
-    return `Named · ${formatNamedDay(row.namedFor)}`
+    return `Booked · ${formatNamedDay(row.namedFor)}`
   }
-  if (row.status === 'agreed') return row.kind === 'wait' ? 'On the line' : 'Send it back'
+  if (row.status === 'agreed') return row.kind === 'wait' ? 'Told: back in stock' : 'Return approved'
   if (row.status === 'refused') {
-    if (row.kind === 'return') return 'Cannot be taken'
-    if (row.kind === 'wait') return 'Cannot write'
-    return 'Cannot be kept'
+    if (row.kind === 'return') return 'Return declined'
+    if (row.kind === 'wait') return 'Declined'
+    return 'Visit declined'
   }
   if (row.status === 'seen') return 'Seen'
   return 'New'
@@ -86,10 +93,10 @@ function DiaryLetter({
       </div>
       <div className="lg:col-span-6">
         <p className="text-[15px] font-light leading-relaxed text-ink-soft">
-          {row.kind === 'return' ? 'A return' : row.kind === 'wait' ? 'A wait' : 'A visit'}
+          {kindName[asLetterKind(row.kind)]}
           {' · '}
           {appointmentPiece(row)}
-          {row.size ? ` · ${row.size}` : row.kind === 'return' ? '' : ' · to be fitted'}
+          {row.size ? ` · size ${row.size}` : row.kind === 'return' ? '' : ' · size to be fitted'}
           {row.reference ? ` · ${row.reference}` : ''}
         </p>
         {row.note ? (
@@ -98,7 +105,8 @@ function DiaryLetter({
         <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-stone">
           {letterStatusLabel(row)}
         </p>
-        <p className="mt-3 text-[15px] font-light leading-relaxed text-ink-soft">
+        <p className="mt-3 text-[14px] font-light leading-relaxed text-ink-soft">
+          <span className="text-[10px] uppercase tracking-[0.22em] text-stone">What the customer sees: </span>
           {letterLine({
             kind: row.kind,
             status: asLetterStatus(row.status),
@@ -120,7 +128,7 @@ function DiaryLetter({
                   htmlFor={`named-${row.id}`}
                   className="text-[11px] uppercase tracking-[0.22em] text-stone"
                 >
-                  Morning
+                  Visit date
                 </label>
                 <input
                   id={`named-${row.id}`}
@@ -136,7 +144,7 @@ function DiaryLetter({
                 htmlFor={`reply-${row.id}`}
                 className="text-[11px] uppercase tracking-[0.22em] text-stone"
               >
-                A note (optional)
+                Note to the customer (optional, they see it)
               </label>
               <input
                 id={`reply-${row.id}`}
@@ -153,7 +161,7 @@ function DiaryLetter({
                   onClick={() => void keep('named')}
                   className="text-[11px] uppercase tracking-[0.22em] transition-opacity hover:opacity-70 disabled:opacity-35"
                 >
-                  Name the morning
+                  Book this date
                 </button>
               ) : (
                 <button
@@ -162,7 +170,7 @@ function DiaryLetter({
                   onClick={() => void keep('agreed')}
                   className="text-[11px] uppercase tracking-[0.22em] transition-opacity hover:opacity-70 disabled:opacity-35"
                 >
-                  {row.kind === 'wait' ? 'It is on the line' : 'Send it back'}
+                  {row.kind === 'wait' ? 'Tell them it’s back in stock' : 'Approve return'}
                 </button>
               )}
               <button
@@ -172,10 +180,10 @@ function DiaryLetter({
                 className="text-[11px] uppercase tracking-[0.22em] transition-opacity hover:opacity-70 disabled:opacity-35"
               >
                 {row.kind === 'return'
-                  ? 'Cannot be taken'
+                  ? 'Decline return'
                   : row.kind === 'wait'
-                    ? 'Cannot write'
-                    : 'Cannot be kept'}
+                    ? 'Decline'
+                    : 'Decline visit'}
               </button>
               {row.status === 'new' ? (
                 <button
@@ -206,7 +214,7 @@ export function AppointmentDiary({
   const [kindView, setKindView] = useState<'all' | LetterKind>('all')
 
   if (!appointments) {
-    return <p className="mt-12 text-[15px] font-light text-ink-soft">Reading the diary.</p>
+    return <p className="mt-12 text-[15px] font-light text-ink-soft">Loading…</p>
   }
 
   const closedOf = (row: AppointmentRow) => row.status === 'refused' || row.status === 'agreed'
@@ -219,10 +227,10 @@ export function AppointmentDiary({
   const visible = byStatus.filter((row) => kindView === 'all' || asLetterKind(row.kind) === kindView)
 
   return (
-    <LedgerFold title="The letters" className="mt-16">
+    <LedgerFold title="Inbox" className="mt-6">
       <div className="space-y-8">
         <LedgerFilter
-          label="Held"
+          label="Status"
           value={statusView}
           onChange={setStatusView}
           options={[
@@ -245,14 +253,14 @@ export function AppointmentDiary({
           ]}
         />
         <LedgerFilter
-          label="Kind"
+          label="Type"
           value={kindView}
           onChange={setKindView}
           options={[
             { id: 'all', label: 'All' },
-            { id: 'visit', label: 'Visit' },
-            { id: 'wait', label: 'Wait' },
-            { id: 'return', label: 'Return' },
+            { id: 'visit', label: kindName.visit },
+            { id: 'wait', label: kindName.wait },
+            { id: 'return', label: kindName.return },
           ]}
         />
       </div>
@@ -261,15 +269,15 @@ export function AppointmentDiary({
           to="/admin/diary/book"
           className="text-[11px] uppercase tracking-[0.22em] text-stone transition-opacity hover:opacity-70"
         >
-          Print the diary
+          Print open messages
         </Link>
       </p>
       {appointments.length === 0 ? (
         <p className="mt-10 text-[15px] font-light leading-relaxed text-ink-soft">
-          No letters held yet. They still arrive by mail.
+          No messages yet. New ones also appear on Today.
         </p>
       ) : visible.length === 0 ? (
-        <p className="mt-10 text-[15px] font-light text-ink-soft">Nothing in this column.</p>
+        <p className="mt-10 text-[15px] font-light text-ink-soft">Nothing here.</p>
       ) : (
         <ul className="mt-10 divide-y divide-rule border-y border-ink">
           {visible.map((row) => (
