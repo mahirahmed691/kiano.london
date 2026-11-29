@@ -1,3 +1,4 @@
+import { AdminHelp } from '@/components/admin/AdminHelp'
 import { LedgerFold } from '@/components/admin/LedgerFold'
 import { Body, Display } from '@/components/ui/Heading'
 import {
@@ -19,13 +20,11 @@ export function AdminLinePage() {
 
   return (
     <>
-      <Display as="h1" className="mt-8 text-5xl md:text-6xl">
-        Ranked by how finished it is.
-      </Display>
-      <Body className="mt-6">
+      <Display as="h1" className="mt-8 text-5xl md:text-6xl">Roadmap</Display>
+      <AdminHelp>
         The line of work, the hooks, what the numbers can say, and what still belongs
         to the house.
-      </Body>
+      </AdminHelp>
 
       <LedgerFold eyebrow="01 · The line of work" title="Features" className="mt-16">
         <ol className="divide-y divide-rule border-y border-ink">

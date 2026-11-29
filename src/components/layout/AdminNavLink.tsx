@@ -20,7 +20,7 @@ function AdminNavLinkInner({ className, onClick }: Props) {
       onClick={onClick}
       className={({ isActive }) => cn(className, isActive ? 'opacity-100' : undefined)}
     >
-      The ledger
+      Admin
     </NavLink>
   )
 }

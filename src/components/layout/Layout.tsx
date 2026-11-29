@@ -38,19 +38,21 @@ export function Layout() {
     pathname === '/admin/work/box' ||
     pathname === '/admin/diary/book' ||
     pathname === '/admin/cuts/book'
-  const quiet = pathname === '/checkout' || pathname === '/order/confirmed' || invoicePrint
+  // The admin draws its own bar and menu (AdminLayout); the shop chrome stays out of it.
+  const admin = pathname === '/admin' || pathname.startsWith('/admin/')
+  const quiet = pathname === '/checkout' || pathname === '/order/confirmed' || invoicePrint || admin
 
   return (
     <>
       <ScrollToTop />
       <HouseSchema />
       <HouseAppBridge />
-      {app || invoicePrint ? null : (
+      {app || invoicePrint || admin ? null : (
         <div className="print:hidden">
           <Header />
         </div>
       )}
-      {invoicePrint ? null : (
+      {invoicePrint || admin ? null : (
         <div className="print:hidden">
           <LineHeld />
         </div>

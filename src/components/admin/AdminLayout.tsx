@@ -1,5 +1,6 @@
 import { Show, useUser } from '@clerk/react'
-import { Outlet, useLocation } from 'react-router-dom'
+import type { ReactNode } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AdminSubnav } from '@/components/admin/AdminSubnav'
 import { Button, TextLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Container'
@@ -10,36 +11,64 @@ import { cn } from '@/lib/cn'
 import { getShareMeta } from '@/lib/share'
 import { usePageMeta } from '@/lib/usePageMeta'
 
-export function AdminLayout() {
-  const { pathname } = useLocation()
-  const printSheet =
+/** Sheets laid out for paper: no admin chrome at all. */
+export function isAdminPrintSheet(pathname: string) {
+  return (
     /^\/admin\/invoices\/.+/.test(pathname) ||
     pathname === '/admin/work/card' ||
     pathname === '/admin/work/table' ||
     pathname === '/admin/work/box' ||
-    pathname === '/admin/figures' ||
     pathname === '/admin/diary/book' ||
     pathname === '/admin/cuts/book'
+  )
+}
+
+export function AdminLayout() {
+  const { pathname } = useLocation()
+  const printSheet = isAdminPrintSheet(pathname)
   usePageMeta(getShareMeta('/admin'))
 
+  if (printSheet) {
+    return (
+      <Section className="bg-ivory text-ink pt-10 print:py-8">
+        <Container>
+          {clerkEnabled ? <AdminGate printSheet /> : null}
+        </Container>
+      </Section>
+    )
+  }
+
   return (
-    <Section className={cn('bg-ivory text-ink pt-32 md:pt-40', printSheet && 'print:py-8')}>
-      <Container>
-        {printSheet ? null : <Eyebrow className="print:hidden">The ledger</Eyebrow>}
-        {clerkEnabled ? (
-          <AdminGate printSheet={printSheet} />
-        ) : (
-          <Body className="mt-6">
-            Account is not configured. Set Clerk, then list the house emails.
-          </Body>
-        )}
-        {printSheet ? null : (
-          <div className="mt-16 print:hidden">
-            <TextLink to="/">Return to the house</TextLink>
-          </div>
-        )}
-      </Container>
-    </Section>
+    <div className="min-h-svh bg-ivory text-ink">
+      <AdminBar />
+      {clerkEnabled ? (
+        <AdminGate printSheet={false} />
+      ) : (
+        <div className="px-6 py-10 md:px-10">
+          <Body>Account is not configured. Set Clerk, then list the house emails.</Body>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function AdminBar() {
+  return (
+    <header
+      className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-rule bg-ivory/95 px-5 backdrop-blur print:hidden md:px-8"
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+    >
+      <Link to="/admin" className="flex items-baseline gap-3">
+        <span className="font-display text-xl tracking-[0.12em]">KIANO</span>
+        <span className="text-[10px] uppercase tracking-[0.28em] text-stone">Admin</span>
+      </Link>
+      <Link
+        to="/"
+        className="text-[11px] uppercase tracking-[0.22em] text-ink-soft transition-opacity hover:opacity-70"
+      >
+        View shop →
+      </Link>
+    </header>
   )
 }
 
@@ -48,37 +77,57 @@ function AdminGate({ printSheet }: { printSheet: boolean }) {
   const { pathname } = useLocation()
 
   if (!isLoaded) {
-    return <p className="mt-8 text-[15px] font-light text-ink-soft">Reading the house.</p>
+    return <p className="px-6 py-10 text-[15px] font-light text-ink-soft md:px-10">Loading…</p>
   }
 
   return (
     <>
       <Show when="signed-out">
-        <SignedOutBoard redirect={pathname} />
+        <Gatehouse>
+          <SignedOutBoard redirect={pathname} />
+        </Gatehouse>
       </Show>
       <Show when="signed-in">
         {isAdminUser(user) ? (
-          <>
-            {printSheet ? null : <AdminSubnav />}
+          printSheet ? (
             <Outlet />
-          </>
+          ) : (
+            <div className="md:grid md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)]">
+              <AdminSubnav />
+              <div
+                className={cn(
+                  'min-w-0 px-5 pt-6 pb-24 md:px-10 md:pt-10 lg:px-14',
+                  // Working headings: the editorial display sizes are for the shop.
+                  '[&_h1]:!text-3xl md:[&_h1]:!text-4xl [&_h1]:!mt-0',
+                )}
+              >
+                <Outlet />
+              </div>
+            </div>
+          )
         ) : (
-          <ClosedBoard />
+          <Gatehouse>
+            <ClosedBoard />
+          </Gatehouse>
         )}
       </Show>
     </>
   )
 }
 
+function Gatehouse({ children }: { children: ReactNode }) {
+  return <div className="mx-auto max-w-2xl px-6 py-16 md:py-24">{children}</div>
+}
+
 function SignedOutBoard({ redirect }: { redirect: string }) {
   return (
     <>
-      <Display as="h1" className="mt-4 text-5xl md:text-6xl lg:text-7xl">
-        The house board.
+      <Eyebrow>Admin</Eyebrow>
+      <Display as="h1" className="mt-4 text-4xl md:text-5xl">
+        Sign in to the admin.
       </Display>
       <Body className="mt-6">
-        The ledger is for the house. Sign in with atelier@kiano.london or the address
-        that keeps the house.
+        Use atelier@kiano.london or the address that runs the shop.
       </Body>
       <div className="mt-10">
         <Button to={`/sign-in?redirect_url=${encodeURIComponent(redirect)}`} variant="solid">
@@ -92,15 +141,16 @@ function SignedOutBoard({ redirect }: { redirect: string }) {
 function ClosedBoard() {
   return (
     <>
-      <Display as="h1" className="mt-4 text-5xl md:text-6xl lg:text-7xl">
-        The house board.
+      <Eyebrow>Admin</Eyebrow>
+      <Display as="h1" className="mt-4 text-4xl md:text-5xl">
+        This account isn’t an admin.
       </Display>
       <Body className="mt-6">
-        This account can shop. It cannot open the ledger. Sign in with
-        atelier@kiano.london, or the Gmail that keeps the house.
+        It can shop, but it can’t open the admin. Sign in with atelier@kiano.london, or the
+        Gmail that runs the shop.
       </Body>
       <div className="mt-10">
-        <TextLink to="/account">Your cuts</TextLink>
+        <TextLink to="/account">Your orders</TextLink>
       </div>
     </>
   )

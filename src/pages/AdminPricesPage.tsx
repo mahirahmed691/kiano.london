@@ -1,17 +1,16 @@
 import { LedgerPrices } from '@/components/admin/LedgerPrices'
-import { Body, Display } from '@/components/ui/Heading'
+import { Display } from '@/components/ui/Heading'
+import { AdminHelp } from '@/components/admin/AdminHelp'
 
 export function AdminPricesPage() {
   return (
     <>
       <div className="no-print">
-        <Display as="h1" className="mt-8 text-5xl md:text-6xl">
-          The line in sterling.
-        </Display>
-        <Body className="mt-6">
+        <Display as="h1" className="mt-8 text-5xl md:text-6xl">Prices</Display>
+        <AdminHelp>
           VAT-inclusive. The shop and Stripe read the catalogue. This page does not overwrite
           them.
-        </Body>
+        </AdminHelp>
         <p className="mt-8">
           <button
             type="button"
