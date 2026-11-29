@@ -31,7 +31,7 @@ import {
 } from './_lib/mail.js'
 import { ensureInvoiceForOrder, invoicePublicView, loadInvoice } from './_lib/invoice.js'
 import { asLetterKind, asLetterReply, asLetterStatus, asNamedDay, formatNamedDay, isLetterStatus, storedNamedFor } from '../src/lib/letters.js'
-import { asCarrier, asNamedWeek, asTrackingCode, asTrackingHref, asWorkReason, asWorkStage, dispatchLine, formatNamedWeek, isFullyReturned, isWorkBackwards, isWorkStage, workCopy } from '../src/lib/work.js'
+import { asCarrier, asNamedWeek, asTrackingCode, asTrackingHref, asWorkReason, asWorkStage, dispatchLine, formatNamedWeek, isFullyReturned, isWorkBackwards, isWorkStage, trackingLinkFor, workCopy } from '../src/lib/work.js'
 import { writeWhenSizeReturns } from './_lib/wait.js'
 
 type Method = 'GET' | 'POST'
@@ -1693,8 +1693,10 @@ async function postWork(request: Request): Promise<Response> {
 
   const carrier = stage === 'sent' ? asCarrier(typeof body.carrier === 'string' ? body.carrier : '') : ''
   const tracking = stage === 'sent' ? asTrackingCode(typeof body.tracking === 'string' ? body.tracking : '') : ''
-  const trackingHref =
+  const givenHref =
     stage === 'sent' ? asTrackingHref(typeof body.trackingHref === 'string' ? body.trackingHref : '') : ''
+  // No link pasted: build one for Royal Mail / Parcelforce from the number.
+  const trackingHref = givenHref || (stage === 'sent' ? asTrackingHref(trackingLinkFor(carrier, tracking)) : '')
   const namedWeek = asNamedWeek(body.readyWeek)
   const reason = asWorkReason(body.reason)
 
@@ -1858,8 +1860,8 @@ async function postWork(request: Request): Promise<Response> {
           await sendMail({
             to: row.email,
             subject: 'Your order has been sent — Kiano London',
-            text: sentLetterText({ how, cuts: cutsText, cardUrl }),
-            html: sentLetterHtml({ how, cuts: cutsText, cardUrl }),
+            text: sentLetterText({ how, cuts: cutsText, cardUrl, trackingHref }),
+            html: sentLetterHtml({ how, cuts: cutsText, cardUrl, trackingHref }),
             idempotencyKey: `work-sent/${row.id}/${carrier}/${tracking}`,
           })
         }

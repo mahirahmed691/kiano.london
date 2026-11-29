@@ -15,6 +15,7 @@ import {
 } from '@/lib/admin-today'
 import { formatOrderAddress, orderReference } from '@/lib/checkout'
 import { cn } from '@/lib/cn'
+import { downloadCsv, poundsCell } from '@/lib/csv'
 import type { LedgerOrder } from '@/lib/ledger'
 import { formatLedgerDate } from '@/lib/ledger'
 import { formatGbpExact } from '@/lib/money'
@@ -25,6 +26,7 @@ import {
   isFullyReturned,
   isPartReturned,
   isWorkBackwards,
+  trackingLinkFor,
   workCopy,
   workStages,
   type WorkStage,
@@ -337,6 +339,35 @@ export function LedgerWork() {
     (order) => !(drafts[order.id]?.tracking ?? '').trim(),
   ).length
 
+  /** The orders on screen (current filter and search), for a spreadsheet. */
+  function exportCsv() {
+    const rows = visible.map((order) => {
+      const stage = stageOf(order)
+      const due = dueOf(order)
+      const address = order.shipping ? formatOrderAddress(order.shipping).join(', ') : ''
+      return [
+        order.createdAt.slice(0, 10),
+        order.invoiceNumber ?? '',
+        orderReference(order.id),
+        order.customerName,
+        order.email,
+        order.lines.map((line) => `${line.description} size ${line.size}${line.quantity > 1 ? ` x${line.quantity}` : ''}`).join('; '),
+        poundsCell(order.amountPence),
+        poundsCell(order.refundedPence ?? 0),
+        isReturned(order) ? 'Returned' : stageName[stage],
+        due ? due.day : '',
+        order.carrier ?? '',
+        order.tracking ?? '',
+        address,
+        order.note ?? '',
+      ]
+    })
+    downloadCsv(`kiano-orders-${new Date().toISOString().slice(0, 10)}.csv`, [
+      ['Date', 'Invoice', 'Reference', 'Customer', 'Email', 'Pieces', 'Total £', 'Refunded £', 'Stage', 'Send by', 'Carrier', 'Tracking', 'Address', 'Note'],
+      ...rows,
+    ])
+  }
+
   function toggle(id: string) {
     setSelected((current) => {
       const next = new Set(current)
@@ -376,6 +407,9 @@ export function LedgerWork() {
         >
           Print the table
         </Link>
+        <button type="button" className={quietButton} onClick={exportCsv} disabled={visible.length === 0}>
+          Download CSV
+        </button>
       </div>
 
       <div className="mt-5">
@@ -698,7 +732,11 @@ function OrderRow({
                   className={fieldClass}
                   value={draft.trackingHref}
                   onChange={(event) => onDraft({ trackingHref: event.target.value })}
-                  placeholder="https://"
+                  placeholder={
+                    trackingLinkFor(draft.carrier, draft.tracking)
+                      ? 'Added for you from the number'
+                      : 'https:// (Royal Mail & Parcelforce: automatic)'
+                  }
                   inputMode="url"
                 />
               </label>
