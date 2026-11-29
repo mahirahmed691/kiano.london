@@ -283,15 +283,15 @@ export function cuttingLetterHtml(input: { cuts: string; accountUrl?: string }) 
     ? `<p style="margin:16px 0 0;"><a href="${escapeHtml(input.accountUrl)}" style="color:#1B1714;">Follow it in your account</a></p>`
     : ''
   return letterFrame(
-    'We are preparing your order.',
-    `<p style="margin:0;">Your piece is being pressed and packed. We will email you tracking when it is sent.</p>${cutsMarkup(input.cuts)}${account}`,
+    'Your piece is being made.',
+    `<p style="margin:0;">Your piece is being cut, sewn and pressed. We will email you tracking when it is sent.</p>${cutsMarkup(input.cuts)}${account}`,
     `Questions: ${site.email}.`,
   )
 }
 
 export function cuttingLetterText(input: { cuts: string; accountUrl?: string }) {
   return [
-    'Your piece is being pressed and packed. We will email you tracking when it is sent.',
+    'Your piece is being cut, sewn and pressed. We will email you tracking when it is sent.',
     input.cuts.trim() || null,
     input.accountUrl ? `Follow it in your account: ${input.accountUrl}` : null,
     `Questions: ${site.email}.`,
@@ -329,20 +329,34 @@ export function packedLetterText(input: { cuts: string; note?: string; cardUrl?:
     .join('\n\n')
 }
 
-export function sentLetterHtml(input: { how: string; cuts: string; cardUrl?: string }) {
+export function sentLetterHtml(input: {
+  how: string
+  cuts: string
+  cardUrl?: string
+  trackingHref?: string
+}) {
+  const track = input.trackingHref
+    ? `<p style="margin:16px 0 0;"><a href="${escapeHtml(input.trackingHref)}" style="color:#1B1714;">Track your parcel</a></p>`
+    : ''
   const card = input.cardUrl
     ? `<p style="margin:16px 0 0;"><a href="${escapeHtml(input.cardUrl)}" style="color:#1B1714;">Gift card</a></p>`
     : ''
   return letterFrame(
     'It has left the house.',
-    `<p style="margin:0;">${escapeHtml(input.how)}</p>${cutsMarkup(input.cuts)}<p style="margin:16px 0 0;">Hang it. ${escapeHtml(careLine)}</p>${card}`,
+    `<p style="margin:0;">${escapeHtml(input.how)}</p>${track}${cutsMarkup(input.cuts)}<p style="margin:16px 0 0;">Hang it. ${escapeHtml(careLine)}</p>${card}`,
     `Questions: ${site.email}.`,
   )
 }
 
-export function sentLetterText(input: { how: string; cuts: string; cardUrl?: string }) {
+export function sentLetterText(input: {
+  how: string
+  cuts: string
+  cardUrl?: string
+  trackingHref?: string
+}) {
   return [
     input.how,
+    input.trackingHref ? `Track your parcel: ${input.trackingHref}` : null,
     input.cuts.trim() || null,
     `Hang it. ${careLine}`,
     input.cardUrl ? `Gift card: ${input.cardUrl}` : null,

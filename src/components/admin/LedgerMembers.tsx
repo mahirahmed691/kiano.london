@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { isAdminUser } from '@/lib/admin'
 import { cn } from '@/lib/cn'
+import { downloadCsv, poundsCell } from '@/lib/csv'
 import type { LedgerMember } from '@/lib/ledger'
 import { formatLedgerDate } from '@/lib/ledger'
 import { formatGbp } from '@/lib/money'
@@ -110,6 +111,26 @@ export function LedgerMembers() {
             className="w-full border-0 border-b border-rule bg-transparent py-1.5 text-[14px] font-light outline-none placeholder:text-stone/70 focus:border-ink"
           />
         </label>
+        <button
+          type="button"
+          onClick={() =>
+            downloadCsv(`kiano-customers-${new Date().toISOString().slice(0, 10)}.csv`, [
+              ['Name', 'Email', 'Account', 'Orders', 'Spent £', 'Last order', 'First seen'],
+              ...rows.map((row) => [
+                row.name,
+                row.email,
+                row.hasAccount === false ? 'Guest' : 'Yes',
+                row.orders,
+                poundsCell(row.spentPence ?? 0),
+                row.lastPaidAt.slice(0, 10),
+                row.createdAt.slice(0, 10),
+              ]),
+            ])
+          }
+          className="text-[12px] text-ink-soft underline underline-offset-4 hover:text-ink"
+        >
+          Download CSV
+        </button>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
           <span className="text-stone">Sort:</span>
           {(Object.keys(sortLabel) as Sort[]).map((key) => (
