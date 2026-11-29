@@ -7,11 +7,19 @@ export function AdminWorkPage() {
     <>
       <Display as="h1" className="mt-8 text-5xl md:text-6xl">Orders</Display>
       <AdminHelp>
-        A paid cut moves from reserved, to held for cloth if the mill is late, to the table, to
-        the house box, then leaves. The box address sits on the reservation. Name a week so the
-        account is not blank. A reason is needed if a cut is held back. Print the house card for
-        inside the box, the face for the address, or the table for every cut still here. Packed,
-        and when it leaves, a letter is written. Name how it left when it goes.
+        <p>
+          Each paid order moves <strong>To make → Being made → Packed, to send → Sent</strong>.
+          “Waiting on cloth” is for when the fabric is late. The badge counts down the 10 working
+          days we promise from payment; red means late.
+        </p>
+        <p className="mt-2">
+          The customer is told automatically when an order is packed and when it is sent (with
+          the tracking number). Moving an order back needs a reason, which the customer sees.
+        </p>
+        <p className="mt-2">
+          Tick several orders to move them together or mark them sent in one go. Each customer
+          still gets their own update.
+        </p>
       </AdminHelp>
       <LedgerWork />
     </>
