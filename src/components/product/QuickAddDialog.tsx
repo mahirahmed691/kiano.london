@@ -123,10 +123,10 @@ export function QuickAddDialog() {
                           aria-label={variant.colour}
                           aria-current={variant.id === current.id ? 'true' : undefined}
                           className={cn(
-                            'block h-7 w-7 border transition-opacity',
+                            'block h-7 w-7 border transition-shadow',
                             variant.id === current.id
-                              ? 'border-ink'
-                              : 'border-rule opacity-70 hover:opacity-100',
+                              ? 'border-ink ring-1 ring-ink ring-offset-2 ring-offset-ivory'
+                              : 'border-rule hover:border-ink',
                           )}
                           style={{ backgroundColor: variant.swatch ?? clothSwatch[variant.colour] }}
                           onClick={() => {
@@ -198,7 +198,7 @@ export function QuickAddDialog() {
                     <SizeGuide className="pb-2" compact chosen={size} onChoose={chooseSize} />
                   ) : null}
                   <p className="border-t border-rule pt-4 text-[13px] font-light leading-relaxed text-stone">
-                    Delivery from £3.95. Sent within 3–5 working days. {packingNote}
+                    Delivery from £3.95. Made to order, sent within 10 working days. {packingNote}
                   </p>
                   <TextLink to={productPath(current)}>The piece</TextLink>
                 </div>

@@ -6,7 +6,7 @@ import { EidLine } from '@/components/product/EidLine'
 import { FitFinder } from '@/components/product/FitFinder'
 import { HouseSizePrefill } from '@/components/account/HouseSizePrefill'
 import { WaitForm } from '@/components/visit/WaitForm'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { HowItArrives } from '@/components/editorial/HowItArrives'
 import { NightMotto } from '@/components/editorial/NightMotto'
 import { ProductGrid } from '@/components/product/ProductGrid'
@@ -48,6 +48,7 @@ import { tillProofOpen } from '@/lib/till-proof'
 
 export function ProductPage() {
   const { id } = useParams()
+  const { search, hash } = useLocation()
   const found = getProduct(id)
   const product = found?.proof && !tillProofOpen ? undefined : found
   const { add, items, setOpen, open } = useCart()
@@ -153,6 +154,13 @@ export function ProductPage() {
     return <NotFoundPage />
   }
 
+  // Old /shop/<id> links (in-app navigation, the shipped app, shares) move to the slug.
+  // Keep ?size=…&add=1 and any hash, which the app relies on.
+  const canonical = productPath(product)
+  if (canonical.split('/').pop() !== id) {
+    return <Navigate to={`${canonical}${search}${hash}`} replace />
+  }
+
   const enquireTo = size
     ? `/contact?piece=${product.id}&size=${size}`
     : `/contact?piece=${product.id}`
@@ -187,10 +195,10 @@ export function ProductPage() {
               url: `${SITE_URL}${productPath(product)}`,
               priceCurrency: 'GBP',
               price: (product.pricePence / 100).toFixed(2),
-              // In stock while any size has units; otherwise out of stock until the next run.
+              // Made to order while the run has places in any size; otherwise out of stock until the next run.
               availability:
                 stock && Object.values(stock).some((quantity) => quantity > 0)
-                  ? 'https://schema.org/InStock'
+                  ? 'https://schema.org/MadeToOrder'
                   : 'https://schema.org/OutOfStock',
               itemCondition: 'https://schema.org/NewCondition',
             },
@@ -259,10 +267,11 @@ export function ProductPage() {
                           aria-label={variant.colour}
                           aria-current={variant.id === product.id ? 'true' : undefined}
                           className={cn(
-                            'block h-7 w-7 border transition-opacity',
+                            // No opacity on the others: at 70% the black swatch read as grey.
+                            'block h-7 w-7 border transition-shadow',
                             variant.id === product.id
-                              ? 'border-ink'
-                              : 'border-rule opacity-70 hover:opacity-100',
+                              ? 'border-ink ring-1 ring-ink ring-offset-2 ring-offset-ivory'
+                              : 'border-rule hover:border-ink',
                           )}
                           style={{ backgroundColor: variant.swatch ?? clothSwatch[variant.colour] }}
                         />
@@ -340,14 +349,19 @@ export function ProductPage() {
                   />
                 </div>
               ) : (
-                <Button
-                  variant="solid"
-                  className="mt-10 w-full justify-center"
-                  disabled={!size}
-                  onClick={addToBag}
-                >
-                  {justAdded ? 'Added ✓' : size ? 'Add to bag' : 'Choose a size'}
-                </Button>
+                // On lg+ this column is its own scroll box capped at the viewport, and the
+                // hero + colour + size rows push the button below its fold on laptop
+                // heights. Pin it to the bottom of that box so it is always in reach.
+                <div className="mt-10 lg:sticky lg:bottom-0 lg:z-10 lg:-mb-4 lg:bg-ivory lg:pt-4 lg:pb-4">
+                  <Button
+                    variant="solid"
+                    className="w-full justify-center"
+                    disabled={!size}
+                    onClick={addToBag}
+                  >
+                    {justAdded ? 'Added ✓' : size ? 'Add to bag' : 'Choose a size'}
+                  </Button>
+                </div>
               )}
 
               {product.proof ? (

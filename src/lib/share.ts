@@ -114,7 +114,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/delivery': {
     title: 'Delivery — Kiano London',
-    description: 'Tracked delivery from £3.95 in the UK, £12 to Europe, £15 to the Gulf, £25 to the US. Sent from the UK within 3–5 working days, with tracking by email.',
+    description: 'Tracked delivery from £3.95 in the UK, £12 to Europe, £15 to the Gulf, £25 to the US. Made to order and sent from the UK within 10 working days, with tracking by email.',
     path: '/delivery',
   },
   '/letters/confirmed': {
@@ -163,14 +163,14 @@ const pages: Record<string, PageMeta> = {
   },
   '/checkout': {
     title: 'Checkout — Kiano London',
-    description: 'Checkout. Sent within 3–5 working days. Tracked delivery from £3.95.',
+    description: 'Checkout. Made to order, sent within 10 working days. Tracked delivery from £3.95.',
     path: '/checkout',
     image: '/images/cutting-room.jpg',
     imageAlt: 'Paper, shears, and cloth: the work of a thobe.',
   },
   '/order/confirmed': {
     title: 'The cut is reserved — Kiano London',
-    description: 'Your order is confirmed. Sent within 3–5 working days.',
+    description: 'Your order is confirmed. Made for you and sent within 10 working days.',
     path: '/order/confirmed',
     image: '/images/cutting-room.jpg',
     imageAlt: 'Paper, shears, and cloth: the work of a thobe.',

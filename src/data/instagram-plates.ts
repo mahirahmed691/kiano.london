@@ -71,7 +71,7 @@ export const instagramPlates: readonly InstagramPlate[] = [
     caption: 'Urban Emirati in black. Worn alone, or over a thobe.\n\nkiano.london',
     alt: 'Urban Emirati in black, worn at full length.',
     place: '',
-    to: '/shop/jubbah-black',
+    to: '/shop/urban-emirati-black',
     objectPosition: 'center 12%',
   },
   {
@@ -109,7 +109,7 @@ export const instagramPlates: readonly InstagramPlate[] = [
     caption: 'Urban Emirati in cream. More air through the chest than the thobe.\n\nkiano.london',
     alt: 'Urban Emirati in cream, a modest column.',
     place: '',
-    to: '/shop/jubbah-sand',
+    to: '/shop/urban-emirati-cream',
     objectPosition: 'center 8%',
   },
   {
@@ -137,7 +137,7 @@ export const instagramPlates: readonly InstagramPlate[] = [
     caption: 'Urban Emirati in stone grey. Band collar, concealed placket.\n\nkiano.london',
     alt: 'Urban Emirati in stone grey, band collar, concealed placket.',
     place: '',
-    to: '/shop/jubbah-charcoal',
+    to: '/shop/urban-emirati-stone-grey',
     objectPosition: 'center 10%',
   },
 ] as const

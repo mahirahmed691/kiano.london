@@ -89,7 +89,9 @@ export function Header() {
           <div className="relative z-20 flex items-center justify-end gap-4 sm:gap-6 lg:gap-9">
             <AdminNavLink
               className={cn(
-                'house-installed-hide hidden text-[10px] uppercase tracking-[0.28em] transition-opacity hover:opacity-70 md:inline',
+                // Hidden lg–xl: the desktop menu and the centred mark leave no room, and it
+                // ran into the wordmark around 1080px. Phones/tablets reach it via the menu.
+                'house-installed-hide hidden text-[10px] uppercase tracking-[0.28em] transition-opacity hover:opacity-70 md:inline lg:hidden xl:inline',
                 installed && '!hidden',
               )}
             />

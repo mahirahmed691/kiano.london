@@ -76,17 +76,16 @@ export function HomePage() {
             <Reveal delay={120} className="lg:col-span-6 lg:col-start-7 lg:pt-14">
               <Lead>
                 One garment, made properly. Cut and sewn by hand in the UAE in small runs,
-                and sent from the UK within days.
+                made to order and sent from the UK within two weeks.
               </Lead>
               <Body className="mt-8">
-                More air through the chest than the thobe, a band collar, a concealed
-                placket, a hem to the ankle. Worn alone, or over a thobe. The scent of the
-                house is coming.
+                A band collar, a concealed placket, a hem to the ankle, and more room through
+                the chest. Worn alone, or over a thobe.
               </Body>
               <div className="mt-10 flex flex-wrap items-center gap-8">
                 <Button to="/shop">Shop the Urban Emirati</Button>
                 <TextLink to="/stills">Explore the lookbook</TextLink>
-                <TextLink to="/scent">Discover the scent</TextLink>
+                <TextLink to="/scent#letters">The scent is coming: join the list</TextLink>
               </div>
             </Reveal>
           </div>
@@ -134,7 +133,7 @@ export function HomePage() {
             <Display className="mt-4 text-4xl md:text-5xl">Handmade in the UAE</Display>
             <Body className="mt-6">
               Every Urban Emirati is cut and sewn by hand in our workshop in the UAE, in small runs
-              and set sizes. Pieces are held in the UK and sent within 3–5 working days.
+              and set sizes. Each piece is made to order and sent within 10 working days.
             </Body>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <Button to="/craftsmanship">How it is made</Button>
