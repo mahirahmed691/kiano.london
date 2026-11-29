@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { AdminActivity } from '@/components/admin/AdminActivity'
 import { useLedger } from '@/components/admin/ledger-state'
 import { useToday, type Today, type TodayOrder } from '@/components/admin/useToday'
 import { Display } from '@/components/ui/Heading'
@@ -253,6 +254,10 @@ export function AdminPage() {
             }
           >
             <DueList orders={orders} />
+          </Section>
+
+          <Section title="Recent activity">
+            <AdminActivity />
           </Section>
 
           {today.lowStock.length ? (

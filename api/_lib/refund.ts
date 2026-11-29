@@ -112,7 +112,7 @@ export async function applyChargeRefund(stripe: Stripe, charge: Stripe.Charge, e
         await recordNotice({
           audience: 'admin',
           kind: 'cut',
-          title: 'A size is back on the line',
+          title: 'Size back in stock',
           body: `${name}, size ${line.size} · ${after} remaining.`,
           href: '/admin/cuts',
           productIds: [line.product_id],
@@ -152,7 +152,7 @@ export async function applyChargeRefund(stripe: Stripe, charge: Stripe.Charge, e
   await recordNotice({
     audience: 'admin',
     kind: 'return',
-    title: full ? 'A cut has been returned' : 'A part of a cut has been returned',
+    title: full ? 'Order refunded' : 'Order part-refunded',
     body: `${cutName} · ${next.email}`,
     href: '/admin/accounts',
     productIds: cutIds,

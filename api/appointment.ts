@@ -144,10 +144,10 @@ export async function POST(request: Request) {
           kind: kind === 'wait' ? 'wait' : kind === 'return' ? 'return' : 'visit',
           title:
             kind === 'return'
-              ? 'A return is asked'
+              ? 'New return request'
               : kind === 'wait'
-                ? 'A size is waited on'
-                : 'A letter is held',
+                ? 'New size alert'
+                : 'New fitting visit request',
           body:
             kind === 'return'
               ? `${name} · ${piece} · ${reference}.`
