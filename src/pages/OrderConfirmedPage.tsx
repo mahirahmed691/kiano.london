@@ -21,6 +21,7 @@ import type { LedgerInvoice } from '@/lib/ledger'
 import { formatGbp } from '@/lib/money'
 import { getShareMeta } from '@/lib/share'
 import { usePageMeta } from '@/lib/usePageMeta'
+import { trackPurchaseOnce } from '@/lib/analytics'
 
 type View = 'loading' | 'missing' | 'unpaid' | 'paid'
 
@@ -103,6 +104,8 @@ export function OrderConfirmedPage() {
         }
         setOrder(data)
         if (data.paymentStatus === 'paid') {
+          // Keyed on our order id locally; only the amount is sent. £1 till proofs show as value 1.
+          trackPurchaseOnce(String(data.id), { value: data.amountTotal / 100 })
           clear()
           clearCheckoutNote()
           setInvoice(data.record ?? invoiceFromOrder(data))
