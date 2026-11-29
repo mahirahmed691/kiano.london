@@ -360,6 +360,60 @@ export function reservationReference(id: string) {
   return id.slice(-8).toUpperCase()
 }
 
+/** Where new-order alerts go: ORDER_ALERT_EMAIL, else the atelier inbox. */
+export function orderAlertAddress() {
+  return process.env.ORDER_ALERT_EMAIL?.trim() || site.email
+}
+
+export type OrderAlert = {
+  total: string
+  customer: string
+  email: string
+  lines: string[]
+  address: string[]
+  note: string
+  sendBy: string
+  ordersUrl: string
+}
+
+export function orderAlertText(input: OrderAlert) {
+  return [
+    `New order: ${input.total}`,
+    '',
+    `${input.customer}${input.customer !== input.email ? ` <${input.email}>` : ''}`,
+    ...input.lines.map((line) => `· ${line}`),
+    '',
+    input.address.length ? `Deliver to:\n${input.address.join('\n')}` : 'No delivery address.',
+    input.note ? `\nNote from the customer: ${input.note}` : '',
+    '',
+    `Send by ${input.sendBy} (10 working days).`,
+    `Open in the admin: ${input.ordersUrl}`,
+  ]
+    .filter((line, index, all) => !(line === '' && all[index - 1] === ''))
+    .join('\n')
+}
+
+export function orderAlertHtml(input: OrderAlert) {
+  const list = input.lines
+    .map((line) => `<li style="margin:0 0 6px;">${escapeHtml(line)}</li>`)
+    .join('')
+  const address = input.address.length
+    ? input.address.map((line) => escapeHtml(line)).join('<br>')
+    : 'No delivery address.'
+  const customer =
+    input.customer !== input.email
+      ? `${escapeHtml(input.customer)} · <a href="mailto:${escapeHtml(input.email)}" style="color:#1B1714;">${escapeHtml(input.email)}</a>`
+      : `<a href="mailto:${escapeHtml(input.email)}" style="color:#1B1714;">${escapeHtml(input.email)}</a>`
+  const note = input.note
+    ? `<p style="margin:16px 0 0;"><strong>Note from the customer:</strong> ${escapeHtml(input.note)}</p>`
+    : ''
+  return letterFrame(
+    `New order · ${escapeHtml(input.total)}`,
+    `<p style="margin:0;">${customer}</p><ul style="margin:16px 0 0;padding:0;list-style:none;">${list}</ul><p style="margin:16px 0 0;">${address}</p>${note}<p style="margin:16px 0 0;"><strong>Send by ${escapeHtml(input.sendBy)}</strong> (10 working days).</p><p style="margin:16px 0 0;"><a href="${escapeHtml(input.ordersUrl)}" style="color:#1B1714;">Open in the admin</a></p>`,
+    'Sent to the house when an order is paid.',
+  )
+}
+
 export function reservationLetterHtml(input: {
   name: string
   lines: string[]

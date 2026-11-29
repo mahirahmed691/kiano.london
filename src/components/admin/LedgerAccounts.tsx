@@ -55,7 +55,7 @@ export function LedgerAccounts() {
         const data = (await response.json()) as Accounts & { error?: string }
         if (cancelled) return
         if (!response.ok) {
-          setError(data.error || 'The accounts could not be read.')
+          setError(data.error || 'Accounts could not be loaded.')
           return
         }
         setBook({
@@ -67,7 +67,7 @@ export function LedgerAccounts() {
           journal: data.journal ?? [],
         })
       } catch {
-        if (!cancelled) setError('The accounts could not be read.')
+        if (!cancelled) setError('Accounts could not be loaded.')
       }
     }
     void load()
@@ -145,7 +145,7 @@ export function LedgerAccounts() {
           </p>
         ) : null}
       </LedgerFold>
-      <LedgerFold title="The journal" defaultOpen={false}>
+      <LedgerFold title="Journal: every order and refund" defaultOpen={false}>
         <div className="no-print mb-8">
           <div className="flex flex-wrap items-center gap-6">
             <Button type="button" onClick={() => void copyCsv()} disabled={!book?.journal.length}>

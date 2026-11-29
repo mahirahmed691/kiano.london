@@ -2,6 +2,9 @@ import { getProduct, productLineName, thobeSizes } from '../src/data/products.js
 import type { LetterKind } from '../src/lib/letters.js'
 import { databaseUrl, withDb } from './_lib/db.js'
 import {
+  escapeHtml,
+  housePath,
+  orderAlertAddress,
   returnAskLetterHtml,
   returnAskLetterText,
   sendMail,
@@ -154,6 +157,28 @@ export async function POST(request: Request) {
           href: '/admin/diary',
           productIds: productId ? [productId] : undefined,
         })
+        // And to the inbox: the in-app notice alone is easy to miss.
+        const kindName =
+          kind === 'return' ? 'Return request' : kind === 'wait' ? 'Size alert' : 'Fitting visit'
+        const lines = [
+          `${kindName} from ${name} <${email}>${telephone ? ` · ${telephone}` : ''}`,
+          `${piece} · ${sizeLine}${kind === 'return' && reference ? ` · order ${reference}` : ''}`,
+          note ? `Note: ${note}` : '',
+          `Reply in the admin: ${housePath('/admin/diary')}`,
+        ].filter(Boolean)
+        try {
+          await sendMail({
+            to: orderAlertAddress(),
+            subject: `New message · ${kindName} · ${name}`,
+            text: lines.join('\n\n'),
+            html: `<div style="font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#1B1714;">${lines
+              .map((line) => `<p style="margin:0 0 12px;">${escapeHtml(line)}</p>`)
+              .join('')}</div>`,
+            idempotencyKey: `message-alert/${kind}/${email}/${Date.now()}`,
+          })
+        } catch (caught) {
+          console.error(caught)
+        }
       }
     } catch (caught) {
       console.error(caught)

@@ -41,12 +41,12 @@ export function LedgerInvoices() {
         const data = (await response.json()) as { invoices?: Row[]; error?: string }
         if (cancelled) return
         if (!response.ok) {
-          setError(data.error || 'The records could not be read.')
+          setError(data.error || 'Invoices could not be loaded.')
           return
         }
         setInvoices(data.invoices ?? [])
       } catch {
-        if (!cancelled) setError('The records could not be read.')
+        if (!cancelled) setError('Invoices could not be loaded.')
       }
     }
     void load()
@@ -56,7 +56,7 @@ export function LedgerInvoices() {
   }, [getToken, isSignedIn, user])
 
   return (
-    <LedgerFold title="Records" className="mt-16">
+    <LedgerFold title="All invoices" className="mt-6">
       {error ? (
         <p className="text-[15px] font-light text-ink" role="alert">
           {error}

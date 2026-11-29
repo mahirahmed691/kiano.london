@@ -29,12 +29,12 @@ export function LedgerList() {
         }
         if (cancelled) return
         if (!response.ok) {
-          setError(data.error || 'The list could not be read.')
+          setError(data.error || 'The mailing list could not be loaded.')
           return
         }
         setSubscribers(data.subscribers ?? [])
       } catch {
-        if (!cancelled) setError('The list could not be read.')
+        if (!cancelled) setError('The mailing list could not be loaded.')
       }
     }
     void load()
@@ -117,7 +117,7 @@ export function LedgerList() {
           </ul>
         )}
       </LedgerFold>
-      <LedgerFold title="Held, unconfirmed" defaultOpen={false}>
+      <LedgerFold title="Not confirmed yet (never clicked the email link)" defaultOpen={false}>
         {held.length === 0 ? (
           <p className="text-[15px] font-light text-ink-soft">None waiting.</p>
         ) : (

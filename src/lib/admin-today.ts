@@ -1,4 +1,4 @@
-import type { WorkStage } from '@/lib/work'
+import type { WorkStage } from './work.js'
 
 /**
  * The delivery promise: made to order, sent within 10 working days of payment.
