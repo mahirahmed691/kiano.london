@@ -2,6 +2,7 @@ import { useAuth, useUser } from '@clerk/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LedgerFilter } from '@/components/admin/LedgerFilter'
+import { OrderHistory } from '@/components/admin/OrderHistory'
 import { packingSteps } from '@/data/packing'
 import { isAdminUser } from '@/lib/admin'
 import {
@@ -750,6 +751,8 @@ function OrderRow({
               </button>
             </div>
           ) : null}
+
+          <OrderHistory orderId={order.id} />
 
           {returned ? null : (
             <details className="no-print mt-4 text-[13px]">

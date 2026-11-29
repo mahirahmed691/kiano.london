@@ -42,6 +42,8 @@ import { formatGbpExact } from '../src/lib/money.js'
 type Method = 'GET' | 'POST'
 type Section =
   | 'summary'
+  | 'history'
+  | 'note'
   | 'health'
   | 'today'
   | 'inventory'
@@ -60,6 +62,8 @@ type Section =
 
 const sections = new Set<Section>([
   'summary',
+  'history',
+  'note',
   'health',
   'today',
   'inventory',
@@ -1895,7 +1899,88 @@ async function postDiary(request: Request): Promise<Response> {
   }
 }
 
-async function postWork(request: Request): Promise<Response> {
+/** Order history: every admin change, plus notes. Read with ?section=history&order=<id>. */
+async function logOrderEvent(
+  sql: Awaited<ReturnType<typeof withDb>>,
+  orderId: string,
+  kind: 'stage' | 'dispatch' | 'week' | 'note' | 'refund',
+  detail: string,
+  adminEmail: string,
+) {
+  try {
+    await sql`
+      INSERT INTO order_events (order_id, kind, detail, admin_email)
+      VALUES (${orderId}, ${kind}, ${detail.slice(0, 1000)}, ${adminEmail})
+    `
+  } catch (caught) {
+    // History must never block the change it records.
+    console.error(caught)
+  }
+}
+
+async function getOrderHistory(request: Request): Promise<Response> {
+  const orderId = (new URL(request.url).searchParams.get('order') ?? '').trim().slice(0, 200)
+  if (!orderId) return Response.json({ error: 'Which order?' }, { status: 400 })
+  try {
+    const sql = await withDb()
+    const order = (await sql`
+      SELECT created_at, amount_pence, refunded_pence FROM orders WHERE id = ${orderId}
+    `) as { created_at: string | Date; amount_pence: number; refunded_pence: number }[]
+    if (!order[0]) return Response.json({ error: 'That order is not here.' }, { status: 404 })
+    const rows = (await sql`
+      SELECT id, kind, detail, admin_email, created_at
+      FROM order_events
+      WHERE order_id = ${orderId}
+      ORDER BY created_at ASC, id ASC
+      LIMIT 200
+    `) as { id: string; kind: string; detail: string; admin_email: string; created_at: string | Date }[]
+    return Response.json({
+      events: [
+        {
+          id: 'paid',
+          kind: 'paid',
+          detail: `Paid ${formatGbpExact(order[0].amount_pence)}`,
+          adminEmail: '',
+          createdAt: asIso(order[0].created_at),
+        },
+        ...rows.map((row) => ({
+          id: String(row.id),
+          kind: row.kind,
+          detail: row.detail,
+          adminEmail: row.admin_email,
+          createdAt: asIso(row.created_at),
+        })),
+      ],
+    })
+  } catch (caught) {
+    console.error(caught)
+    return Response.json({ error: 'History could not be loaded.' }, { status: 503 })
+  }
+}
+
+async function postOrderNote(request: Request, adminEmail: string): Promise<Response> {
+  let body: { orderId?: unknown; text?: unknown }
+  try {
+    body = (await request.json()) as { orderId?: unknown; text?: unknown }
+  } catch {
+    return Response.json({ error: 'The note could not be read.' }, { status: 400 })
+  }
+  const orderId = typeof body.orderId === 'string' ? body.orderId.trim().slice(0, 200) : ''
+  const text = typeof body.text === 'string' ? body.text.trim().slice(0, 1000) : ''
+  if (!orderId || !text) return Response.json({ error: 'Write a note first.' }, { status: 400 })
+  try {
+    const sql = await withDb()
+    const found = (await sql`SELECT id FROM orders WHERE id = ${orderId}`) as { id: string }[]
+    if (!found[0]) return Response.json({ error: 'That order is not here.' }, { status: 404 })
+    await logOrderEvent(sql, orderId, 'note', text, adminEmail)
+    return Response.json({ ok: true })
+  } catch (caught) {
+    console.error(caught)
+    return Response.json({ error: 'The note could not be saved.' }, { status: 503 })
+  }
+}
+
+async function postWork(request: Request, adminEmail: string): Promise<Response> {
   let body: {
     orderId?: unknown
     stage?: unknown
@@ -1998,6 +2083,22 @@ async function postWork(request: Request): Promise<Response> {
         stage_note = ${backwards ? stageNote : before === stage ? (row.stage_note ?? '') : ''}
       WHERE id = ${orderId} AND status = 'paid'
     `
+
+    if (before !== stage) {
+      await logOrderEvent(
+        sql,
+        orderId,
+        'stage',
+        `${stageName[before]} → ${stageName[stage]}${backwards && reason ? ` (reason: ${reason})` : ''}`,
+        adminEmail,
+      )
+    }
+    if (dispatchChanged) {
+      await logOrderEvent(sql, orderId, 'dispatch', dispatchLine(carrier, tracking), adminEmail)
+    }
+    if (weekChanged) {
+      await logOrderEvent(sql, orderId, 'week', `Ready week of ${formatNamedWeek(storedWeek)}`, adminEmail)
+    }
 
     const held = (await sql`
       SELECT product_id, description, size, quantity FROM order_lines WHERE order_id = ${orderId}
@@ -2200,6 +2301,7 @@ async function handle(request: Request, method: Method): Promise<Response> {
     if (section === 'summary') return getSummary()
     if (section === 'today') return getToday()
     if (section === 'health') return getHealth()
+    if (section === 'history') return getOrderHistory(request)
     if (section === 'inventory') return getInventory()
     if (section === 'competitors') return getCompetitors()
     if (section === 'prices') return getPrices()
@@ -2219,7 +2321,8 @@ async function handle(request: Request, method: Method): Promise<Response> {
   if (section === 'inventory') return postInventory(request, gate.email)
   if (section === 'competitors') return postCompetitors(request, gate.email)
   if (section === 'diary') return postDiary(request)
-  if (section === 'work') return postWork(request)
+  if (section === 'work') return postWork(request, gate.email)
+  if (section === 'note') return postOrderNote(request, gate.email)
   if (section === 'plates') return postPlates(request, gate.email)
   if (section === 'campaigns') return postCampaign(request, gate.email)
   return Response.json({ error: 'This page of the ledger is read only.' }, { status: 405 })

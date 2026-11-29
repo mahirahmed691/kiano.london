@@ -242,6 +242,17 @@ async function migrate(db: Sql) {
     )
   `
   await db`
+    CREATE TABLE IF NOT EXISTS order_events (
+      id BIGSERIAL PRIMARY KEY,
+      order_id TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      detail TEXT NOT NULL DEFAULT '',
+      admin_email TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `
+  await db`CREATE INDEX IF NOT EXISTS order_events_order ON order_events (order_id, created_at)`
+  await db`
     CREATE TABLE IF NOT EXISTS plate_letters (
       week_key TEXT PRIMARY KEY,
       plate_id TEXT NOT NULL,

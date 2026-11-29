@@ -66,6 +66,22 @@ export async function applyChargeRefund(stripe: Stripe, charge: Stripe.Charge, e
     RETURNING id, clerk_user_id, email, amount_pence, refunded_pence
   `) as OrderRow[]
   const next = updated[0]
+  if (next) {
+    // Order history (admin): Stripe is the source, so no admin email.
+    try {
+      await sql`
+        INSERT INTO order_events (order_id, kind, detail, admin_email)
+        VALUES (
+          ${next.id},
+          'refund',
+          ${`Refunded £${((next.refunded_pence - order.refunded_pence) / 100).toFixed(2)} in Stripe (£${(next.refunded_pence / 100).toFixed(2)} of £${(next.amount_pence / 100).toFixed(2)} in total)`},
+          ''
+        )
+      `
+    } catch (caught) {
+      console.error(caught)
+    }
+  }
   if (!next) return
 
   const becameReturned =
