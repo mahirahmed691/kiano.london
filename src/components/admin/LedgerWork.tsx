@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LedgerFilter } from '@/components/admin/LedgerFilter'
 import { OrderHistory } from '@/components/admin/OrderHistory'
+import { RefundControl } from '@/components/admin/RefundControl'
 import { packingSteps } from '@/data/packing'
 import { isAdminUser } from '@/lib/admin'
 import {
@@ -229,6 +230,14 @@ export function LedgerWork() {
     })
     const data = (await response.json().catch(() => ({}))) as { error?: string }
     return response.ok ? '' : data.error || 'Could not be saved.'
+  }
+
+  async function reload() {
+    try {
+      await load(await getToken())
+    } catch {
+      // The next action reloads anyway.
+    }
   }
 
   async function setStage(orderId: string, stage: WorkStage) {
@@ -519,6 +528,7 @@ export function LedgerWork() {
                 onToggle={() => toggle(order.id)}
                 onDraft={(patch) => patchDraft(order.id, patch)}
                 onStage={(stage) => void setStage(order.id, stage)}
+                onReload={() => void reload()}
               />
             ))}
           </ul>
@@ -594,6 +604,7 @@ function OrderRow({
   onToggle,
   onDraft,
   onStage,
+  onReload,
 }: {
   order: LedgerOrder
   draft: DispatchDraft
@@ -602,6 +613,7 @@ function OrderRow({
   onToggle: () => void
   onDraft: (patch: Partial<DispatchDraft>) => void
   onStage: (stage: WorkStage) => void
+  onReload: () => void
 }) {
   const stage = stageOf(order)
   const returned = isReturned(order)
@@ -753,6 +765,13 @@ function OrderRow({
           ) : null}
 
           <OrderHistory orderId={order.id} />
+          <RefundControl
+            orderId={order.id}
+            customer={order.customerName || order.email}
+            amountPence={order.amountPence}
+            refundedPence={order.refundedPence ?? 0}
+            onDone={onReload}
+          />
 
           {returned ? null : (
             <details className="no-print mt-4 text-[13px]">
