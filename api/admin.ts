@@ -37,6 +37,7 @@ import { writeWhenSizeReturns } from './_lib/wait.js'
 type Method = 'GET' | 'POST'
 type Section =
   | 'summary'
+  | 'today'
   | 'inventory'
   | 'competitors'
   | 'prices'
@@ -53,6 +54,7 @@ type Section =
 
 const sections = new Set<Section>([
   'summary',
+  'today',
   'inventory',
   'competitors',
   'prices',
@@ -208,6 +210,95 @@ function asNote(row: NoteRow) {
     priceLowPence: row.price_low_pence,
     priceHighPence: row.price_high_pence,
     createdAt: row.created_at,
+  }
+}
+
+/**
+ * The Today page: what needs doing. Read only.
+ * Due dates are worked out in the browser (src/lib/admin-today.ts) from createdAt,
+ * so the 10-working-day promise lives in one place.
+ */
+async function getToday(): Promise<Response> {
+  try {
+    const sql = await withDb()
+    const openRows = (await sql`
+      SELECT o.id, COALESCE(o.stage, 'reserved') AS stage, o.amount_pence, o.created_at,
+             i.number AS invoice_number, i.customer_name
+      FROM orders o
+      LEFT JOIN invoices i ON i.order_id = o.id
+      WHERE o.status = 'paid'
+        AND COALESCE(o.stage, 'reserved') <> 'sent'
+        AND o.refunded_pence < o.amount_pence
+      ORDER BY o.created_at ASC
+      LIMIT 200
+    `) as {
+      id: string
+      stage: string
+      amount_pence: number
+      created_at: string | Date
+      invoice_number: string | null
+      customer_name: string | null
+    }[]
+    const takings = (await sql`
+      WITH bounds AS (
+        SELECT (date_trunc('day', now() AT TIME ZONE 'Europe/London') AT TIME ZONE 'Europe/London') AS today
+      )
+      SELECT
+        COALESCE(SUM(GREATEST(0, amount_pence - refunded_pence)) FILTER (WHERE created_at >= (SELECT today FROM bounds)), 0)::int AS today_pence,
+        COUNT(*) FILTER (WHERE created_at >= (SELECT today FROM bounds))::int AS today_orders,
+        COALESCE(SUM(GREATEST(0, amount_pence - refunded_pence)) FILTER (WHERE created_at >= (SELECT today FROM bounds) - interval '6 days'), 0)::int AS week_pence,
+        COUNT(*) FILTER (WHERE created_at >= (SELECT today FROM bounds) - interval '6 days')::int AS week_orders,
+        COALESCE(SUM(GREATEST(0, amount_pence - refunded_pence)) FILTER (WHERE created_at >= (SELECT today FROM bounds) - interval '29 days'), 0)::int AS month_pence,
+        COUNT(*) FILTER (WHERE created_at >= (SELECT today FROM bounds) - interval '29 days')::int AS month_orders
+      FROM orders
+      WHERE status = 'paid' AND refunded_pence < amount_pence
+    `) as {
+      today_pence: number
+      today_orders: number
+      week_pence: number
+      week_orders: number
+      month_pence: number
+      month_orders: number
+    }[]
+    const lowRows = (await sql`
+      SELECT product_id, size, quantity
+      FROM inventory
+      WHERE quantity <= 3
+      ORDER BY quantity ASC, product_id, size
+    `) as { product_id: string; size: number; quantity: number }[]
+    const newMessages = asCount(
+      (await sql`SELECT COUNT(*)::int AS n FROM appointments WHERE status = 'new'`) as {
+        n: number
+      }[],
+    )
+    const t = takings[0]
+    return Response.json({
+      openOrders: openRows.map((row) => ({
+        id: row.id,
+        stage: row.stage,
+        amountPence: row.amount_pence,
+        createdAt: asIso(row.created_at),
+        invoiceNumber: row.invoice_number,
+        customerName: row.customer_name ?? '',
+      })),
+      takings: {
+        todayPence: t?.today_pence ?? 0,
+        todayOrders: t?.today_orders ?? 0,
+        weekPence: t?.week_pence ?? 0,
+        weekOrders: t?.week_orders ?? 0,
+        monthPence: t?.month_pence ?? 0,
+        monthOrders: t?.month_orders ?? 0,
+      },
+      lowStock: lowRows.map((row) => ({
+        productId: row.product_id,
+        size: row.size,
+        quantity: row.quantity,
+      })),
+      newMessages,
+    })
+  } catch (caught) {
+    console.error(caught)
+    return Response.json({ error: 'Today could not be read.' }, { status: 503 })
   }
 }
 
@@ -1843,6 +1934,7 @@ async function handle(request: Request, method: Method): Promise<Response> {
 
   if (method === 'GET') {
     if (section === 'summary') return getSummary()
+    if (section === 'today') return getToday()
     if (section === 'inventory') return getInventory()
     if (section === 'competitors') return getCompetitors()
     if (section === 'prices') return getPrices()
