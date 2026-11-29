@@ -23,13 +23,13 @@ export function LedgerPlates() {
         const data = (await response.json()) as { posts?: PlatePost[]; error?: string }
         if (cancelled) return
         if (!response.ok) {
-          setError(data.error || 'The plates could not be read.')
+          setError(data.error || 'The Instagram plan could not be loaded.')
           return
         }
         setPosts(data.posts ?? [])
         setError('')
       } catch {
-        if (!cancelled) setError('The plates could not be read.')
+        if (!cancelled) setError('The Instagram plan could not be loaded.')
       }
     }
 
@@ -55,7 +55,7 @@ export function LedgerPlates() {
   }
 
   if (posts == null) {
-    return <p className="mt-10 text-[15px] font-light text-ink-soft">Reading the plates.</p>
+    return <p className="mt-10 text-[15px] font-light text-ink-soft">Loading…</p>
   }
 
   return (

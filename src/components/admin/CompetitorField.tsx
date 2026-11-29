@@ -126,7 +126,7 @@ export function CompetitorField({ notes = [] }: { notes?: CompetitorLedgerNote[]
 
   return (
     <div className="mt-16">
-      <LedgerFold title="The marks">
+      <LedgerFold title="Brands">
         <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {ranked.map((house) => (
             <li key={house.id} className="border-t border-ink pt-6">
@@ -137,11 +137,11 @@ export function CompetitorField({ notes = [] }: { notes?: CompetitorLedgerNote[]
         </ul>
       </LedgerFold>
 
-      <LedgerFold title="The reading" defaultOpen={false}>
+      <LedgerFold title="Our read" defaultOpen={false}>
         <Body>{fieldReading}</Body>
       </LedgerFold>
 
-      <LedgerFold title="The map" defaultOpen={false}>
+      <LedgerFold title="Price map" defaultOpen={false}>
         <div className="hidden border-t border-ink lg:grid lg:grid-cols-12 lg:gap-4 lg:py-4">
           <p className="text-[11px] uppercase tracking-[0.22em] text-stone lg:col-span-3">House</p>
           <p className="text-[11px] uppercase tracking-[0.22em] text-stone lg:col-span-2">Sterling</p>
@@ -171,7 +171,7 @@ export function CompetitorField({ notes = [] }: { notes?: CompetitorLedgerNote[]
         </p>
       </LedgerFold>
 
-      <LedgerFold title="Each house">
+      <LedgerFold title="Brand by brand">
         {ranked.map((house) => (
           <HouseBlock key={house.id} house={house} max={max} />
         ))}

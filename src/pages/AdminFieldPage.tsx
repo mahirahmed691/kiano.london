@@ -11,8 +11,8 @@ export function AdminFieldPage() {
     <>
       <Display as="h1" className="mt-8 text-5xl md:text-6xl">Competitors</Display>
       <AdminHelp>
-        The field is a reading, not a shop window. Marks sit as lockups; pounds sit beside
-        them.
+        Other modest-menswear brands, their logos and prices next to ours. Add a note at the
+        bottom when you spot something (a new price, a drop, a campaign).
       </AdminHelp>
       <CompetitorField notes={notes} />
       <CompetitorNoteForm onSaved={keepNote} />

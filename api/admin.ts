@@ -1,7 +1,7 @@
 import { getProduct, productLineName, productPath, products, thobeSizes } from '../src/data/products.js'
 import { instagramPlates } from '../src/data/instagram-plates.js'
 import { vatMethodNote, splitVat } from '../src/lib/vat.js'
-import { requireAdmin } from './_lib/admin.js'
+import { adminAllowlist, requireAdmin } from './_lib/admin.js'
 import { withDb } from './_lib/db.js'
 import { recordNotice } from './_lib/notices.js'
 import { activeList, sendCampaign } from './_lib/list.js'
@@ -42,6 +42,7 @@ import { formatGbpExact } from '../src/lib/money.js'
 type Method = 'GET' | 'POST'
 type Section =
   | 'summary'
+  | 'health'
   | 'today'
   | 'inventory'
   | 'competitors'
@@ -59,6 +60,7 @@ type Section =
 
 const sections = new Set<Section>([
   'summary',
+  'health',
   'today',
   'inventory',
   'competitors',
@@ -312,6 +314,133 @@ async function getToday(): Promise<Response> {
     console.error(caught)
     return Response.json({ error: 'Today could not be read.' }, { status: 503 })
   }
+}
+
+type HealthCheck = {
+  area: string
+  name: string
+  status: 'ok' | 'warn' | 'missing'
+  detail: string
+  fix?: string
+}
+
+/**
+ * Setup check for the admin. Reports whether each setting is present, never its value,
+ * except values that are already public (sender address, site URL, Stripe mode).
+ */
+async function getHealth(): Promise<Response> {
+  const env = (name: string) => Boolean(process.env[name]?.trim())
+  const checks: HealthCheck[] = []
+  const add = (check: HealthCheck) => checks.push(check)
+  const vercelEnv = 'Add it in Vercel → Project → Settings → Environment Variables (Production), then redeploy.'
+
+  const stripeKey = process.env.STRIPE_SECRET_KEY?.trim() ?? ''
+  add({
+    area: 'Payments',
+    name: 'Stripe secret key',
+    status: !stripeKey ? 'missing' : stripeKey.startsWith('sk_live_') || stripeKey.startsWith('rk_live_') ? 'ok' : 'warn',
+    detail: !stripeKey
+      ? 'Checkout cannot start without it.'
+      : stripeKey.includes('_live_')
+        ? 'Live mode: real payments are taken.'
+        : 'Test mode: no real money is taken. Switch to the live key before launch.',
+    fix: !stripeKey || !stripeKey.includes('_live_') ? `Set STRIPE_SECRET_KEY to the live key. ${vercelEnv}` : undefined,
+  })
+  add({
+    area: 'Payments',
+    name: 'Stripe webhook secret',
+    status: env('STRIPE_WEBHOOK_SECRET') ? 'ok' : 'missing',
+    detail: 'Without it, paid orders are not recorded, stock is not taken and no emails go out.',
+    fix: env('STRIPE_WEBHOOK_SECRET') ? undefined : `Set STRIPE_WEBHOOK_SECRET from Stripe → Developers → Webhooks. ${vercelEnv}`,
+  })
+
+  let dbOk = false
+  let lastOrder = ''
+  try {
+    const sql = await withDb()
+    const rows = (await sql`SELECT MAX(created_at) AS last FROM orders WHERE status = 'paid'`) as {
+      last: string | Date | null
+    }[]
+    dbOk = true
+    lastOrder = rows[0]?.last ? asIso(rows[0].last) : ''
+  } catch (caught) {
+    console.error(caught)
+  }
+  add({
+    area: 'Data',
+    name: 'Database',
+    status: dbOk ? 'ok' : 'missing',
+    detail: dbOk ? 'Connected.' : 'Could not connect. Orders, stock and messages cannot be saved.',
+    fix: dbOk ? undefined : `Check DATABASE_URL (Neon). ${vercelEnv}`,
+  })
+  add({
+    area: 'Data',
+    name: 'Last paid order recorded',
+    status: 'ok',
+    detail: lastOrder
+      ? `${new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }).format(new Date(lastOrder))}. If a recent payment in Stripe is missing here, the webhook is not reaching the site.`
+      : 'None yet. After the first real order, check it appears on Orders within a minute.',
+  })
+
+  const from = process.env.MAIL_FROM?.trim() || ''
+  add({
+    area: 'Email',
+    name: 'Email sending (Resend)',
+    status: env('RESEND_API_KEY') ? 'ok' : 'missing',
+    detail: env('RESEND_API_KEY')
+      ? `Sending as ${from || 'Kiano London <orders@prolificdigitaltech.co.uk>'}.`
+      : 'No emails are sent: no order confirmations, tracking or alerts.',
+    fix: env('RESEND_API_KEY') ? undefined : `Set RESEND_API_KEY. ${vercelEnv}`,
+  })
+  add({
+    area: 'Email',
+    name: 'Where alerts go',
+    status: 'ok',
+    detail: `New orders, messages and the Monday summary go to ${orderAlertAddress()}.`,
+    fix: env('ORDER_ALERT_EMAIL') ? undefined : 'To use another inbox, set ORDER_ALERT_EMAIL.',
+  })
+
+  add({
+    area: 'Security',
+    name: 'Scheduled jobs locked',
+    status: env('CRON_SECRET') ? 'ok' : 'warn',
+    detail: env('CRON_SECRET')
+      ? 'Only Vercel can run the Monday newsletter and summary.'
+      : 'Anyone could trigger the Monday newsletter early (once a week at most).',
+    fix: env('CRON_SECRET') ? undefined : `Set CRON_SECRET to a long random string. ${vercelEnv}`,
+  })
+  add({
+    area: 'Security',
+    name: 'Admin accounts',
+    status: adminAllowlist().length ? 'ok' : 'warn',
+    detail: `${adminAllowlist().length} admin ${adminAllowlist().length === 1 ? 'email' : 'emails'} allowed.`,
+  })
+  add({
+    area: 'Security',
+    name: 'Sign-in (Clerk)',
+    status: env('CLERK_SECRET_KEY') ? 'ok' : 'missing',
+    detail: env('CLERK_SECRET_KEY') ? 'Configured.' : 'Customers cannot sign in and the admin cannot be opened.',
+  })
+  add({
+    area: 'Security',
+    name: 'Account sync (Clerk webhook)',
+    status: env('CLERK_WEBHOOK_SIGNING_SECRET') ? 'ok' : 'warn',
+    detail: env('CLERK_WEBHOOK_SIGNING_SECRET')
+      ? 'New accounts are recorded.'
+      : 'New accounts may not appear in Customers.',
+    fix: env('CLERK_WEBHOOK_SIGNING_SECRET') ? undefined : `Set CLERK_WEBHOOK_SIGNING_SECRET from Clerk → Webhooks. ${vercelEnv}`,
+  })
+  if (env('TILL_PROOF_OPEN')) {
+    add({
+      area: 'Security',
+      name: 'Old £1 test setting',
+      status: 'warn',
+      detail: 'TILL_PROOF_OPEN is still set. The test product is gone, so it does nothing.',
+      fix: 'Remove TILL_PROOF_OPEN (and VITE_TILL_PROOF_OPEN) from Vercel.',
+    })
+  }
+
+  return Response.json({ checks, checkedAt: new Date().toISOString() })
 }
 
 type TodayJson = {
@@ -2070,6 +2199,7 @@ async function handle(request: Request, method: Method): Promise<Response> {
   if (method === 'GET') {
     if (section === 'summary') return getSummary()
     if (section === 'today') return getToday()
+    if (section === 'health') return getHealth()
     if (section === 'inventory') return getInventory()
     if (section === 'competitors') return getCompetitors()
     if (section === 'prices') return getPrices()
