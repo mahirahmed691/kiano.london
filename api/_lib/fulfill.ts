@@ -5,12 +5,17 @@ import { liveStripeProduct } from './stripe-product.js'
 import { ensureInvoiceForOrder } from './invoice.js'
 import {
   housePath,
+  orderAlertAddress,
+  orderAlertHtml,
+  orderAlertText,
   reservationLetterHtml,
   reservationLetterText,
   reservationReference,
   sendMail,
 } from './mail.js'
 import { recordNotice } from './notices.js'
+import { dueDay, formatDay } from '../../src/lib/admin-today.js'
+import { formatGbpExact } from '../../src/lib/money.js'
 import { keepPaidProfile, upsertMember } from './profile.js'
 import { asThobeSize, profileFromShipping } from '../../src/lib/house-profile.js'
 
@@ -257,4 +262,39 @@ export async function fulfillPaidSession(session: Stripe.Checkout.Session) {
   } catch (caught) {
     console.error(caught)
   }
+
+  // The house hears too: the in-app notice above is easy to miss, and the promise is
+  // 10 working days from now. Sent once per order (this code only runs on first claim).
+  try {
+    const address = shipping
+      ? [
+          shipping.name ?? '',
+          shipping.line1 ?? '',
+          shipping.line2 ?? '',
+          [shipping.city, shipping.postalCode].filter(Boolean).join(' '),
+          shipping.country ?? '',
+        ].filter((line) => line.trim())
+      : []
+    await sendMail({
+      to: orderAlertAddress(),
+      subject: `New order · ${formatGbpExact(session.amount_total ?? 0)} · ${guestName || email}`,
+      ...orderAlertBodies({
+        total: formatGbpExact(session.amount_total ?? 0),
+        customer: guestName || email,
+        email,
+        lines: reserved.length ? reserved : ['A piece'],
+        address,
+        note: session.metadata?.note?.trim() ?? '',
+        sendBy: formatDay(dueDay(new Date())),
+        ordersUrl: housePath(`/admin/work?order=${encodeURIComponent(session.id)}`),
+      }),
+      idempotencyKey: `order-alert/${session.id}`,
+    })
+  } catch (caught) {
+    console.error(caught)
+  }
+}
+
+function orderAlertBodies(input: Parameters<typeof orderAlertText>[0]) {
+  return { text: orderAlertText(input), html: orderAlertHtml(input) }
 }
