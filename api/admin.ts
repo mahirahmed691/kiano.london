@@ -43,6 +43,7 @@ import { formatGbpExact } from '../src/lib/money.js'
 type Method = 'GET' | 'POST'
 type Section =
   | 'summary'
+  | 'codes'
   | 'refund'
   | 'history'
   | 'note'
@@ -64,6 +65,7 @@ type Section =
 
 const sections = new Set<Section>([
   'summary',
+  'codes',
   'refund',
   'history',
   'note',
@@ -2034,6 +2036,127 @@ async function postRefund(request: Request, adminEmail: string): Promise<Respons
   }
 }
 
+/**
+ * Discount codes: Stripe promotion codes over a coupon (Clover API: promotion.coupon).
+ * Checkout already has allow_promotion_codes, and totals/invoices use Stripe's
+ * amount after discount, so nothing else needs to change.
+ */
+function stripeOrNull() {
+  const secret = process.env.STRIPE_SECRET_KEY?.trim()
+  return secret ? new Stripe(secret) : null
+}
+
+async function getCodes(): Promise<Response> {
+  const stripe = stripeOrNull()
+  if (!stripe) return Response.json({ error: 'Stripe is not configured.' }, { status: 503 })
+  try {
+    const list = await stripe.promotionCodes.list({ limit: 100, expand: ['data.promotion.coupon'] })
+    return Response.json({
+      codes: list.data.map((promo) => {
+        const coupon =
+          promo.promotion && typeof promo.promotion.coupon === 'object' && promo.promotion.coupon
+            ? promo.promotion.coupon
+            : null
+        return {
+          id: promo.id,
+          code: promo.code,
+          active: promo.active,
+          percentOff: coupon?.percent_off ?? null,
+          amountOffPence: coupon?.amount_off ?? null,
+          timesRedeemed: promo.times_redeemed,
+          maxRedemptions: promo.max_redemptions ?? null,
+          expiresAt: promo.expires_at ? new Date(promo.expires_at * 1000).toISOString() : '',
+          firstOrderOnly: Boolean(promo.restrictions?.first_time_transaction),
+          createdAt: new Date(promo.created * 1000).toISOString(),
+        }
+      }),
+    })
+  } catch (caught) {
+    console.error(caught)
+    return Response.json({ error: 'Discount codes could not be loaded from Stripe.' }, { status: 502 })
+  }
+}
+
+async function postCodes(request: Request, adminEmail: string): Promise<Response> {
+  const stripe = stripeOrNull()
+  if (!stripe) return Response.json({ error: 'Stripe is not configured.' }, { status: 503 })
+  let body: Record<string, unknown>
+  try {
+    body = (await request.json()) as Record<string, unknown>
+  } catch {
+    return Response.json({ error: 'That could not be read.' }, { status: 400 })
+  }
+
+  try {
+    if (body.action === 'active') {
+      const id = typeof body.id === 'string' ? body.id : ''
+      if (!id.startsWith('promo_')) return Response.json({ error: 'Which code?' }, { status: 400 })
+      await stripe.promotionCodes.update(id, { active: body.active === true })
+      return Response.json({ ok: true })
+    }
+
+    if (body.action !== 'create') return Response.json({ error: 'Unknown action.' }, { status: 400 })
+    const code = typeof body.code === 'string' ? body.code.trim().toUpperCase() : ''
+    if (!/^[A-Z0-9][A-Z0-9-]{2,29}$/.test(code)) {
+      return Response.json(
+        { error: 'Codes are 3–30 letters, numbers or dashes, e.g. LAUNCH10.' },
+        { status: 400 },
+      )
+    }
+    const percent = typeof body.percentOff === 'number' ? body.percentOff : null
+    const amount = typeof body.amountOffPence === 'number' ? body.amountOffPence : null
+    if ((percent === null) === (amount === null)) {
+      return Response.json({ error: 'Choose a percentage or an amount off.' }, { status: 400 })
+    }
+    if (percent !== null && !(Number.isInteger(percent) && percent >= 1 && percent <= 90)) {
+      return Response.json({ error: 'Percentage must be a whole number from 1 to 90.' }, { status: 400 })
+    }
+    if (amount !== null && !(Number.isInteger(amount) && amount >= 100 && amount <= 50000)) {
+      return Response.json({ error: 'Amount off must be from £1 to £500.' }, { status: 400 })
+    }
+    const max = typeof body.maxRedemptions === 'number' ? body.maxRedemptions : null
+    if (max !== null && !(Number.isInteger(max) && max >= 1 && max <= 100000)) {
+      return Response.json({ error: 'Usage limit must be a whole number, 1 or more.' }, { status: 400 })
+    }
+    let expiresAt: number | undefined
+    if (typeof body.expiresOn === 'string' && body.expiresOn) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(body.expiresOn)) {
+        return Response.json({ error: 'Expiry must be a date.' }, { status: 400 })
+      }
+      // End of that day in London (23:59:59; 22:59:59 UTC in summer, 23:59:59 in winter).
+      const endUtc = Date.parse(`${body.expiresOn}T23:59:59Z`)
+      const offset = londonDay(new Date(endUtc)) === body.expiresOn ? 0 : 3600
+      expiresAt = Math.floor(endUtc / 1000) - offset
+      if (expiresAt * 1000 <= Date.now()) {
+        return Response.json({ error: 'Expiry must be in the future.' }, { status: 400 })
+      }
+    }
+
+    const coupon = await stripe.coupons.create({
+      name: code,
+      duration: 'once',
+      ...(percent !== null ? { percent_off: percent } : { amount_off: amount ?? 0, currency: 'gbp' }),
+      metadata: { created_by: adminEmail, source: 'kiano-admin' },
+    })
+    const promo = await stripe.promotionCodes.create({
+      promotion: { type: 'coupon', coupon: coupon.id },
+      code,
+      ...(max !== null ? { max_redemptions: max } : {}),
+      ...(expiresAt ? { expires_at: expiresAt } : {}),
+      ...(body.firstOrderOnly === true ? { restrictions: { first_time_transaction: true } } : {}),
+      metadata: { created_by: adminEmail },
+    })
+    return Response.json({ ok: true, id: promo.id, code: promo.code })
+  } catch (caught) {
+    console.error(caught)
+    const message =
+      caught && typeof caught === 'object' && 'message' in caught && typeof caught.message === 'string'
+        ? caught.message
+        : ''
+    return Response.json({ error: message ? `Stripe: ${message}` : 'That could not be saved.' }, { status: 502 })
+  }
+}
+
 async function postOrderNote(request: Request, adminEmail: string): Promise<Response> {
   let body: { orderId?: unknown; text?: unknown }
   try {
@@ -2378,6 +2501,7 @@ async function handle(request: Request, method: Method): Promise<Response> {
     if (section === 'today') return getToday()
     if (section === 'health') return getHealth()
     if (section === 'history') return getOrderHistory(request)
+    if (section === 'codes') return getCodes()
     if (section === 'inventory') return getInventory()
     if (section === 'competitors') return getCompetitors()
     if (section === 'prices') return getPrices()
@@ -2400,6 +2524,7 @@ async function handle(request: Request, method: Method): Promise<Response> {
   if (section === 'work') return postWork(request, gate.email)
   if (section === 'note') return postOrderNote(request, gate.email)
   if (section === 'refund') return postRefund(request, gate.email)
+  if (section === 'codes') return postCodes(request, gate.email)
   if (section === 'plates') return postPlates(request, gate.email)
   if (section === 'campaigns') return postCampaign(request, gate.email)
   return Response.json({ error: 'This page of the ledger is read only.' }, { status: 405 })

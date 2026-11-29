@@ -63,6 +63,7 @@ export const adminGroups: ReadonlyArray<AdminNavGroup> = [
   {
     label: 'Marketing',
     items: [
+      { label: 'Discount codes', to: '/admin/codes', icon: 'codes', line: 'Create and switch off discount codes.' },
       { label: 'Instagram plan', to: '/admin/plates', icon: 'instagram', line: 'Posts, one a week, in order.' },
       { label: 'Competitors', to: '/admin/field', icon: 'competitors', line: 'Other brands and their prices.' },
     ],
