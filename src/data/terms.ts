@@ -35,7 +35,7 @@ export const termsBlocks = [
   },
   {
     title: 'Dispatch',
-    body: 'Pieces are held in stock in sizes 52 to 60 and sent from the UK within 3 to 5 working days of payment. We email you with tracking when your order is sent. A piece is yours, and at your risk, once it is delivered.',
+    body: 'Pieces are made to order in sizes 52 to 60 and sent from the UK within 10 working days of payment. We email you with tracking when your order is sent. A piece is yours, and at your risk, once it is delivered.',
   },
   {
     title: 'Changing your mind',

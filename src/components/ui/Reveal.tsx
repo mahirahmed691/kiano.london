@@ -29,7 +29,8 @@ export function useInViewOnce() {
           observer.disconnect()
         }
       },
-      { threshold: [0, 0.05, 0.12], rootMargin: '0px 0px -8% 0px' },
+      // Start just before the block enters (was 8% after), so it is mostly in by the time it is seen.
+      { threshold: [0, 0.05, 0.12], rootMargin: '0px 0px 10% 0px' },
     )
 
     observer.observe(node)

@@ -16,7 +16,7 @@ export const workCopy: Record<
     label: 'Ordered',
     line: 'Order received.',
     memberTitle: 'Order confirmed',
-    memberBody: 'We have your order and will send it within 3–5 working days.',
+    memberBody: 'We have your order. It is made for you and sent within 10 working days.',
   },
   cloth: {
     label: 'Restocking',

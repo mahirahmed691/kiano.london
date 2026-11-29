@@ -19,7 +19,7 @@ export const clothSwatch: Record<ProductColour, string> = {
 
 export const clothThread = '#F2EBDC'
 
-export const leadTime = 'In stock. Sent within 3–5 working days.'
+export const leadTime = 'Made to order. Sent within 10 working days.'
 
 export function swatchOf(colour: ProductColour) {
   return clothSwatch[colour]
@@ -32,7 +32,10 @@ export type ProductImage = {
 }
 
 export type Product = {
+  /** Stable key: stock, orders, carts and the app use it. Never change it. */
   id: string
+  /** Public address under /shop. Defaults to the id. Old ids redirect here. */
+  slug?: string
   name: string
   cut: ProductCut
   colour: ProductColour
@@ -61,6 +64,7 @@ const napeFinish =
 export const products: Product[] = [
   {
     id: 'jubbah-black',
+    slug: 'urban-emirati-black',
     name: 'Urban Emirati',
     cut: 'Jubbah',
     colour: 'Black',
@@ -103,6 +107,7 @@ export const products: Product[] = [
   },
   {
     id: 'jubbah-sand',
+    slug: 'urban-emirati-cream',
     name: 'Urban Emirati',
     cut: 'Jubbah',
     colour: 'Cream',
@@ -144,6 +149,7 @@ export const products: Product[] = [
   },
   {
     id: 'jubbah-charcoal',
+    slug: 'urban-emirati-stone-grey',
     name: 'Urban Emirati',
     cut: 'Jubbah',
     colour: 'Stone Grey',
@@ -237,9 +243,10 @@ const stillColour: Record<string, ProductColour> = {
   hajar: 'Bone',
 }
 
+/** Looks up by id, or by public slug (so /shop/<slug> and old /shop/<id> links both resolve). */
 export function getProduct(id: string | undefined) {
   if (!id) return undefined
-  return products.find((item) => item.id === id)
+  return products.find((item) => item.id === id) ?? products.find((item) => item.slug === id)
 }
 
 /** Cloth of a piece or still plate: `jubbah-sand` or `layl` → Cream / Black. */
@@ -264,7 +271,8 @@ export function reservedCutName(
 }
 
 export function productPath(product: Product) {
-  return product.cut === 'Jubbah' ? `/shop/${product.id}` : `/collection/${product.id}`
+  const key = product.slug ?? product.id
+  return product.cut === 'Jubbah' ? `/shop/${key}` : `/collection/${key}`
 }
 
 export function colourVariants(product: Product) {

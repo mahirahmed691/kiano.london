@@ -30,7 +30,7 @@ export const houseCreed = [
   },
   {
     word: 'Purpose',
-    line: 'A modest column, worn with intent. Cloth chosen to last. The stills are the line as it is worn.',
+    line: 'A modest column, worn with intent. Cloth chosen to last, and made to be worn often.',
     image: '/images/look-lanesborough.jpg',
     imageAlt: 'A white thobe worn outside a stone building.',
     objectPosition: 'center 12%',

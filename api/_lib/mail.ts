@@ -380,7 +380,7 @@ export function reservationLetterHtml(input: {
     .join('')
   return letterFrame(
     'Order confirmed.',
-    `<p style="margin:0;">${open}</p><ul style="margin:16px 0 0;padding:0;list-style:none;">${list}</ul><p style="margin:16px 0 0;">Reference ${reference}.</p><p style="margin:16px 0 0;">Your order will be sent from the UK within 3–5 working days. We will email you tracking when it leaves.</p><p style="margin:16px 0 0;"><a href="${invoiceUrl}" style="color:#1B1714;">Invoice</a> · <a href="${cardUrl}" style="color:#1B1714;">Gift card</a> · <a href="${accountUrl}" style="color:#1B1714;">Account</a></p>`,
+    `<p style="margin:0;">${open}</p><ul style="margin:16px 0 0;padding:0;list-style:none;">${list}</ul><p style="margin:16px 0 0;">Reference ${reference}.</p><p style="margin:16px 0 0;">Your order is made for you and sent from the UK within 10 working days. We will email you tracking when it leaves.</p><p style="margin:16px 0 0;"><a href="${invoiceUrl}" style="color:#1B1714;">Invoice</a> · <a href="${cardUrl}" style="color:#1B1714;">Gift card</a> · <a href="${accountUrl}" style="color:#1B1714;">Account</a></p>`,
     `Questions: ${site.email}.`,
   )
 }
@@ -398,7 +398,7 @@ export function reservationLetterText(input: {
     input.name.trim() ? `${input.name.trim()}, thank you for your order.` : 'Thank you for your order.',
     cuts.map((line) => `${line}.`).join('\n'),
     `Reference ${input.reference}.`,
-    'Your order will be sent from the UK within 3–5 working days. We will email you tracking when it leaves.',
+    'Your order is made for you and sent from the UK within 10 working days. We will email you tracking when it leaves.',
     `Invoice: ${input.invoiceUrl}`,
     `Gift card: ${input.cardUrl}`,
     `Account: ${input.accountUrl}`,
