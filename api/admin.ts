@@ -218,6 +218,13 @@ function asNote(row: NoteRow) {
  * Due dates are worked out in the browser (src/lib/admin-today.ts) from createdAt,
  * so the 10-working-day promise lives in one place.
  */
+/**
+ * Pieces on sale: what stock counts mean. Leaves out the £1 till proof and rows left in
+ * `inventory` for retired pieces (ghabar, hadid, hajar, layl, raml), which the shop no
+ * longer reads but which were inflating "places left" (161 against 52 on sale, Nov 2026).
+ */
+const onSaleIds = products.filter((product) => !product.proof).map((product) => product.id)
+
 async function getToday(): Promise<Response> {
   try {
     const sql = await withDb()
@@ -263,7 +270,7 @@ async function getToday(): Promise<Response> {
     const lowRows = (await sql`
       SELECT product_id, size, quantity
       FROM inventory
-      WHERE quantity <= 3
+      WHERE quantity <= 3 AND product_id = ANY(${onSaleIds}::text[])
       ORDER BY quantity ASC, product_id, size
     `) as { product_id: string; size: number; quantity: number }[]
     const newMessages = asCount(
@@ -330,10 +337,10 @@ async function getSummary(): Promise<Response> {
       }[],
     )
     const cutsRemaining = asCount(
-      (await sql`SELECT COALESCE(SUM(quantity), 0)::int AS n FROM inventory`) as { n: number }[],
+      (await sql`SELECT COALESCE(SUM(quantity), 0)::int AS n FROM inventory WHERE product_id = ANY(${onSaleIds}::text[])`) as { n: number }[],
     )
     const sizesHeld = asCount(
-      (await sql`SELECT COUNT(*)::int AS n FROM inventory WHERE quantity <= 0`) as { n: number }[],
+      (await sql`SELECT COUNT(*)::int AS n FROM inventory WHERE quantity <= 0 AND product_id = ANY(${onSaleIds}::text[])`) as { n: number }[],
     )
     const appointmentCount = asCount(
       (await sql`SELECT COUNT(*)::int AS n FROM appointments`) as { n: number }[],
@@ -376,7 +383,7 @@ async function getSummary(): Promise<Response> {
     const heldCutRows = (await sql`
       SELECT product_id, size
       FROM inventory
-      WHERE quantity <= 0
+      WHERE quantity <= 0 AND product_id = ANY(${onSaleIds}::text[])
       ORDER BY product_id, size
     `) as { product_id: string; size: number }[]
     const appointmentRows = (await sql`
