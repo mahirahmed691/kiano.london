@@ -491,7 +491,7 @@ export function LedgerWork() {
       )}
 
       {selected.size > 0 ? (
-        <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-ivory/97 px-5 py-3 backdrop-blur md:left-[13rem] md:px-10 lg:left-[15rem]">
+        <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-ivory/97 px-5 py-3 backdrop-blur md:left-[var(--admin-nav)] md:px-10">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p className="text-[13px]">
               <strong className="font-medium">{selected.size}</strong> selected
