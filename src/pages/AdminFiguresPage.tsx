@@ -1,17 +1,16 @@
 import { LedgerTill } from '@/components/admin/LedgerTill'
-import { Body, Display } from '@/components/ui/Heading'
+import { Display } from '@/components/ui/Heading'
+import { AdminHelp } from '@/components/admin/AdminHelp'
 
 export function AdminFiguresPage() {
   return (
     <>
       <div className="no-print">
-        <Display as="h1" className="mt-8 text-5xl md:text-6xl">
-          The till.
-        </Display>
-        <Body className="mt-6">
+        <Display as="h1" className="mt-8 text-5xl md:text-6xl">Sales</Display>
+        <AdminHelp>
           Paid reservations, after what Stripe has returned. Not sessions, not a funnel. The weeks
           are Mondays. The line is billed sterling, including cuts later returned.
-        </Body>
+        </AdminHelp>
         <p className="mt-8">
           <button
             type="button"
