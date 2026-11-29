@@ -189,37 +189,6 @@ export const products: Product[] = [
       },
     ],
   },
-  {
-    id: 'till-proof',
-    name: 'The proof',
-    cut: 'Jubbah',
-    colour: 'Cream',
-    swatch: clothSwatch.Cream,
-    cloth: 'A one-pound reservation',
-    mill: 'Live till',
-    price: '£1',
-    pricePence: 100,
-    image: '/images/pack-box.jpg',
-    imageAlt: 'A rigid night box, sealed. The proof is a reservation, not a garment.',
-    objectPosition: 'center 55%',
-    proof: true,
-    description:
-      'One pound, to open the live till. Not a cut of Urban Emirati. Choose any size, pay, then refund the charge from Stripe once it has landed.',
-    details: [
-      'Not a garment. Used only to prove live payment.',
-      'One pound. No delivery is charged.',
-      'Refund it from Stripe after the reservation is written.',
-    ],
-    composition: 'Not cloth. A live reservation.',
-    leadTime: 'Refund after the charge is seen.',
-    gallery: [
-      {
-        src: '/images/pack-box.jpg',
-        alt: 'A rigid night box, sealed. The proof is a reservation, not a garment.',
-        objectPosition: 'center 55%',
-      },
-    ],
-  },
 ]
 
 export const productColours: ProductColour[] = ['Black', 'Charcoal', 'Grey', 'Beige', 'Bone']

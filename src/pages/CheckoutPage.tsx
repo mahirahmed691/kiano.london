@@ -24,7 +24,6 @@ import { EidLine } from '@/components/product/EidLine'
 import { regionForCountry } from '@/lib/eid'
 import { getShareMeta } from '@/lib/share'
 import { usePageMeta } from '@/lib/usePageMeta'
-import { tillProofOpen } from '@/lib/till-proof'
 import { track } from '@/lib/analytics'
 
 const fieldClass =
@@ -178,9 +177,6 @@ export function CheckoutPage() {
         <Body className="mt-6">Choose a colour and size to get started.</Body>
         <div className="mt-10 flex flex-wrap items-center gap-6">
           <Button to="/shop">Shop now</Button>
-          {tillProofOpen ? (
-            <TextLink to="/shop/till-proof">The proof, one pound</TextLink>
-          ) : null}
         </div>
       </TillFrame>
     )
