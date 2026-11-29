@@ -1,5 +1,5 @@
 import { Show, useUser } from '@clerk/react'
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AdminSubnav } from '@/components/admin/AdminSubnav'
 import { Button, TextLink } from '@/components/ui/Button'
@@ -92,8 +92,7 @@ function AdminGate({ printSheet }: { printSheet: boolean }) {
           printSheet ? (
             <Outlet />
           ) : (
-            <div className="md:grid md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)]">
-              <AdminSubnav />
+            <AdminFrame>
               <div
                 className={cn(
                   'min-w-0 px-5 pt-6 pb-24 md:px-10 md:pt-10 lg:px-14',
@@ -103,7 +102,7 @@ function AdminGate({ printSheet }: { printSheet: boolean }) {
               >
                 <Outlet />
               </div>
-            </div>
+            </AdminFrame>
           )
         ) : (
           <Gatehouse>
@@ -112,6 +111,58 @@ function AdminGate({ printSheet }: { printSheet: boolean }) {
         )}
       </Show>
     </>
+  )
+}
+
+const railKey = 'kiano-admin-rail'
+
+function readCollapsed() {
+  try {
+    return window.localStorage.getItem(railKey) === 'collapsed'
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Sidebar + page. The menu width lives in --admin-nav so anything pinned beside it
+ * (the bulk bar on Orders) follows when it collapses.
+ */
+function AdminFrame({ children }: { children: ReactNode }) {
+  const [collapsed, setCollapsed] = useState(readCollapsed)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(railKey, collapsed ? 'collapsed' : 'open')
+    } catch {
+      // Private mode: it just will not be remembered.
+    }
+  }, [collapsed])
+
+  useEffect(() => {
+    // "[" toggles the menu, unless typing.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== '[' || event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
+      setCollapsed((value) => !value)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div
+      className={cn(
+        'md:grid md:grid-cols-[var(--admin-nav)_minmax(0,1fr)] md:transition-[grid-template-columns] md:duration-200',
+        collapsed
+          ? '[--admin-nav:3.5rem]'
+          : '[--admin-nav:13rem] lg:[--admin-nav:15rem]',
+      )}
+    >
+      <AdminSubnav collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
+      {children}
+    </div>
   )
 }
 
