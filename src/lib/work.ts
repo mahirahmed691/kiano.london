@@ -18,17 +18,18 @@ export const workCopy: Record<
     memberTitle: 'Order confirmed',
     memberBody: 'We have your order. It is made for you and sent within 10 working days.',
   },
+  // Made to order (Nov 2026): these read as making, not restocking.
   cloth: {
-    label: 'Restocking',
-    line: 'We are waiting for new stock in your size.',
-    memberTitle: 'Waiting for stock',
-    memberBody: 'We are waiting for new stock in your size and will update you.',
+    label: 'Waiting on cloth',
+    line: 'The cloth for your piece is on its way to the workshop.',
+    memberTitle: 'Waiting on cloth',
+    memberBody: 'The cloth for your piece is on its way to the workshop. We will write if this moves your date.',
   },
   cutting: {
-    label: 'Preparing',
-    line: 'Your order is being pressed and prepared.',
-    memberTitle: 'We are preparing your order',
-    memberBody: 'Your piece is being pressed and prepared to send.',
+    label: 'Being made',
+    line: 'Your piece is being cut, sewn and pressed.',
+    memberTitle: 'Your piece is being made',
+    memberBody: 'Your piece is being cut, sewn and pressed, then packed to send.',
   },
   packed: {
     label: 'Packed',

@@ -1249,36 +1249,54 @@ async function getInvoices(request: Request): Promise<Response> {
   }
 }
 
+/**
+ * Customers: everyone with an account or a paid order, matched by email (guest checkouts
+ * included). Spend is net of refunds. Name falls back to the latest invoice name.
+ */
 async function getMembers(): Promise<Response> {
   try {
     const sql = await withDb()
     const rows = (await sql`
+      WITH paid AS (
+        SELECT
+          lower(o.email) AS email,
+          COUNT(*)::int AS orders,
+          COALESCE(SUM(GREATEST(0, o.amount_pence - o.refunded_pence)), 0)::int AS spent_pence,
+          MIN(o.created_at) AS first_paid_at,
+          MAX(o.created_at) AS last_paid_at,
+          (ARRAY_AGG(o.id ORDER BY o.created_at DESC))[1] AS last_order_id
+        FROM orders o
+        WHERE o.status = 'paid'
+        GROUP BY lower(o.email)
+      ),
+      invoice_names AS (
+        SELECT DISTINCT ON (lower(o.email)) lower(o.email) AS email, i.customer_name
+        FROM orders o
+        JOIN invoices i ON i.order_id = o.id
+        WHERE o.status = 'paid' AND COALESCE(i.customer_name, '') <> ''
+        ORDER BY lower(o.email), o.created_at DESC
+      )
       SELECT
-        m.email,
-        m.name,
-        m.created_at,
-        (
-          SELECT COUNT(*)::int FROM orders o
-          WHERE o.clerk_user_id = m.clerk_user_id AND o.status = 'paid'
-        ) AS orders,
-        (
-          SELECT MAX(o.created_at) FROM orders o
-          WHERE o.clerk_user_id = m.clerk_user_id AND o.status = 'paid'
-        ) AS last_paid_at,
-        (
-          SELECT o.id FROM orders o
-          WHERE o.clerk_user_id = m.clerk_user_id AND o.status = 'paid'
-          ORDER BY o.created_at DESC
-          LIMIT 1
-        ) AS last_order_id
+        COALESCE(lower(m.email), p.email) AS email,
+        COALESCE(NULLIF(m.name, ''), n.customer_name, '') AS name,
+        COALESCE(m.created_at, p.first_paid_at) AS created_at,
+        (m.email IS NOT NULL) AS has_account,
+        COALESCE(p.orders, 0) AS orders,
+        COALESCE(p.spent_pence, 0) AS spent_pence,
+        p.last_paid_at,
+        p.last_order_id
       FROM members m
-      ORDER BY m.created_at DESC
-      LIMIT 200
+      FULL OUTER JOIN paid p ON lower(m.email) = p.email
+      LEFT JOIN invoice_names n ON n.email = COALESCE(lower(m.email), p.email)
+      ORDER BY COALESCE(p.last_paid_at, m.created_at) DESC NULLS LAST
+      LIMIT 500
     `) as {
       email: string
       name: string | null
       created_at: string | Date
+      has_account: boolean
       orders: number
+      spent_pence: number
       last_paid_at: string | Date | null
       last_order_id: string | null
     }[]
@@ -1287,7 +1305,9 @@ async function getMembers(): Promise<Response> {
       members: rows.map((row) => ({
         email: row.email,
         name: row.name ?? '',
+        hasAccount: Boolean(row.has_account),
         orders: Number(row.orders) || 0,
+        spentPence: Number(row.spent_pence) || 0,
         lastPaidAt: row.last_paid_at ? asIso(row.last_paid_at) : '',
         lastOrderId: row.last_order_id ?? '',
         createdAt: asIso(row.created_at),
@@ -1295,7 +1315,7 @@ async function getMembers(): Promise<Response> {
     })
   } catch (caught) {
     console.error(caught)
-    return Response.json({ error: 'The members could not be read.' }, { status: 503 })
+    return Response.json({ error: 'Customers could not be loaded.' }, { status: 503 })
   }
 }
 

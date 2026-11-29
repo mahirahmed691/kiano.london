@@ -38,7 +38,7 @@ export const adminGroups: ReadonlyArray<AdminNavGroup> = [
     label: 'Stock',
     items: [
       { label: 'Stock', to: '/admin/cuts', icon: 'stock', line: 'Places left in the run, by colour and size.' },
-      { label: 'Prices', to: '/admin/prices', icon: 'prices', line: 'Prices, VAT included. Print the catalogue.' },
+      { label: 'Prices', to: '/admin/prices', icon: 'prices', line: 'What customers pay. Print the catalogue.' },
     ],
   },
   {

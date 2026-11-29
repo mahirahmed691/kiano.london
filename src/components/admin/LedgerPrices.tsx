@@ -4,6 +4,7 @@ import { LedgerFold } from '@/components/admin/LedgerFold'
 import { isAdminUser } from '@/lib/admin'
 import type { PriceRow } from '@/lib/ledger'
 import { formatGbpExact } from '@/lib/money'
+import { VAT_REGISTERED } from '@/lib/vat'
 
 export function LedgerPrices() {
   const { getToken, isSignedIn } = useAuth()
@@ -57,15 +58,21 @@ export function LedgerPrices() {
             <div className="lg:col-span-5">
               <p className="font-display text-2xl font-light">{row.name}</p>
               <p className="mt-2 text-[11px] uppercase tracking-[0.22em] text-stone">
-                {row.cut} · {row.colour}
+                {row.colour}
               </p>
             </div>
-            <p className="text-[13px] font-light text-ink-soft lg:col-span-2">
-              Net {formatGbpExact(row.netPence)}
-            </p>
-            <p className="text-[13px] font-light text-ink-soft lg:col-span-2">
-              VAT {formatGbpExact(row.vatPence)}
-            </p>
+            {VAT_REGISTERED ? (
+              <>
+                <p className="text-[13px] font-light text-ink-soft lg:col-span-2">
+                  Net {formatGbpExact(row.netPence)}
+                </p>
+                <p className="text-[13px] font-light text-ink-soft lg:col-span-2">
+                  VAT {formatGbpExact(row.vatPence)}
+                </p>
+              </>
+            ) : (
+              <p className="text-[13px] font-light text-ink-soft lg:col-span-4">No VAT charged</p>
+            )}
             <p className="font-display text-2xl font-light lg:col-span-3 lg:text-right">
               {formatGbpExact(row.grossPence)}
             </p>

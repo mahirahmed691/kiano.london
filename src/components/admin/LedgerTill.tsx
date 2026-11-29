@@ -8,6 +8,8 @@ import { isAdminUser } from '@/lib/admin'
 import type { LedgerTill, LedgerTillPeriod } from '@/lib/ledger'
 import { formatLedgerWeek } from '@/lib/ledger'
 import { formatGbpExact } from '@/lib/money'
+import { stageName } from '@/lib/admin-today'
+import { VAT_REGISTERED } from '@/lib/vat'
 import { asWorkStage, workCopy, workStages } from '@/lib/work'
 
 function emptyPeriod(): LedgerTillPeriod {
@@ -48,12 +50,12 @@ function PeriodBlock({ label, period }: { label: string; period: LedgerTillPerio
       </p>
       <p className="mt-2 text-[13px] font-light text-ink-soft">
         {period.count === 0
-          ? 'No paid cuts'
-          : `${String(period.count).padStart(2, '0')} reserved · net ${formatGbpExact(period.netPence)} · VAT ${formatGbpExact(period.vatPence)}`}
+          ? 'No orders'
+          : `${period.count} ${period.count === 1 ? 'order' : 'orders'}${VAT_REGISTERED ? ` · ${formatGbpExact(period.netPence)} before VAT · VAT ${formatGbpExact(period.vatPence)}` : ''}`}
       </p>
       {period.returnedPence > 0 ? (
         <p className="mt-1 text-[13px] font-light text-stone">
-          {formatGbpExact(period.returnedPence)} returned of {formatGbpExact(period.billedPence)} billed
+          {formatGbpExact(period.returnedPence)} refunded of {formatGbpExact(period.billedPence)} taken
         </p>
       ) : null}
     </li>
@@ -93,7 +95,7 @@ export function LedgerTill() {
         const data = (await response.json()) as LedgerTill & { error?: string }
         if (cancelled) return
         if (!response.ok) {
-          setError(data.error || 'The figures could not be read.')
+          setError(data.error || 'Sales could not be loaded.')
           return
         }
         setTill({
@@ -109,7 +111,7 @@ export function LedgerTill() {
           pipeline: data.pipeline ?? [],
         })
       } catch {
-        if (!cancelled) setError('The figures could not be read.')
+        if (!cancelled) setError('Sales could not be loaded.')
       }
     }
     void load()
@@ -127,7 +129,7 @@ export function LedgerTill() {
   }
 
   if (!till) {
-    return <p className="mt-16 text-[15px] font-light text-ink-soft">Reading the till.</p>
+    return <p className="mt-16 text-[15px] font-light text-ink-soft">Loading sales…</p>
   }
 
   const weekMax = Math.max(...till.weeks.map((row) => row.heldPence), 0)
@@ -139,14 +141,14 @@ export function LedgerTill() {
   const pipelineByStage = new Map(till.pipeline.map((row) => [asWorkStage(row.stage), row]))
 
   return (
-    <div className="mt-16">
+    <div className="mt-6">
       {error ? (
         <p className="mb-8 text-[15px] font-light text-ink" role="alert">
           {error}
         </p>
       ) : null}
 
-      <LedgerFold title="The till">
+      <LedgerFold title={VAT_REGISTERED ? 'Takings (after refunds, VAT included)' : 'Takings (after refunds)'}>
         <ul className="grid gap-10 sm:grid-cols-3">
           <PeriodBlock label="This month" period={till.month} />
           <PeriodBlock label="Last month" period={till.lastMonth} />
@@ -154,36 +156,36 @@ export function LedgerTill() {
         </ul>
         <ul className="mt-12 grid gap-10 border-t border-rule pt-10 sm:grid-cols-3">
           <li>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-stone">A typical cut</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Average order</p>
             <p className="mt-3 font-display text-4xl font-light">
               {till.allTime.count === 0 ? '—' : formatGbpExact(average)}
             </p>
-            <p className="mt-2 text-[13px] font-light text-ink-soft">Held, after returns, divided by paid reservations.</p>
+            <p className="mt-2 text-[13px] font-light text-ink-soft">All-time takings after refunds, divided by orders.</p>
           </li>
           <li>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Still in the house</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Not yet sent</p>
             <p className="mt-3 font-display text-4xl font-light">{formatGbpExact(till.openHeldPence)}</p>
             <p className="mt-2 text-[13px] font-light text-ink-soft">
-              {String(till.openCount).padStart(2, '0')} not yet left · not returned
+              {till.openCount} {till.openCount === 1 ? 'order' : 'orders'} paid, still to make or send
             </p>
           </li>
           <li>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Who reserved</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Customers</p>
             <p className="mt-3 font-display text-4xl font-light">
-              {String(till.buyers).padStart(2, '0')}
+              {till.buyers}
             </p>
             <p className="mt-2 text-[13px] font-light text-ink-soft">
               {till.returning === 0
-                ? 'No second cut yet'
-                : `${String(till.returning).padStart(2, '0')} came back`}
+                ? 'No repeat customers yet'
+                : `${till.returning} ordered again`}
             </p>
           </li>
         </ul>
       </LedgerFold>
 
-      <LedgerFold title="The weeks">
+      <LedgerFold title="Last 12 weeks">
         {till.weeks.every((row) => row.count === 0) ? (
-          <p className="text-[15px] font-light text-ink-soft">No paid cuts in these twelve weeks.</p>
+          <p className="text-[15px] font-light text-ink-soft">No orders in the last 12 weeks.</p>
         ) : (
           <ul className="divide-y divide-rule border-y border-ink">
             {till.weeks.map((row) => (
@@ -197,7 +199,7 @@ export function LedgerTill() {
                 <p className="text-[15px] font-light sm:col-span-3 sm:text-right">
                   {formatGbpExact(row.heldPence)}
                   <span className="mt-1 block text-[13px] text-ink-soft">
-                    {String(row.count).padStart(2, '0')} reserved
+                    {row.count} {row.count === 1 ? 'order' : 'orders'}
                   </span>
                 </p>
               </li>
@@ -206,9 +208,9 @@ export function LedgerTill() {
         )}
       </LedgerFold>
 
-      <LedgerFold title="The line">
+      <LedgerFold title="By colour">
         {till.pieces.length === 0 ? (
-          <p className="text-[15px] font-light text-ink-soft">No cuts reserved yet.</p>
+          <p className="text-[15px] font-light text-ink-soft">No sales yet.</p>
         ) : (
           <ul className="divide-y divide-rule border-y border-ink">
             {till.pieces.map((row) => {
@@ -225,7 +227,7 @@ export function LedgerTill() {
                     </Link>
                     {product ? (
                       <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-stone">
-                        {product.cut} · {product.colour}
+                        {product.colour}
                       </p>
                     ) : null}
                   </div>
@@ -235,7 +237,7 @@ export function LedgerTill() {
                   <p className="text-[15px] font-light sm:col-span-3 sm:text-right">
                     {formatGbpExact(row.pence)}
                     <span className="mt-1 block text-[13px] text-ink-soft">
-                      {String(row.units).padStart(2, '0')} cuts
+                      {row.units} sold
                     </span>
                   </p>
                 </li>
@@ -245,9 +247,9 @@ export function LedgerTill() {
         )}
       </LedgerFold>
 
-      <LedgerFold title="Sizes" defaultOpen={false}>
+      <LedgerFold title="By size" defaultOpen={false}>
         {till.sizes.length === 0 ? (
-          <p className="text-[15px] font-light text-ink-soft">No sizes written yet.</p>
+          <p className="text-[15px] font-light text-ink-soft">No sales yet.</p>
         ) : (
           <ul className="divide-y divide-rule border-y border-ink">
             {till.sizes.map((row) => (
@@ -257,7 +259,7 @@ export function LedgerTill() {
                   <Hairline share={sizeMax > 0 ? row.units / sizeMax : 0} />
                 </div>
                 <p className="text-[15px] font-light sm:col-span-3 sm:text-right">
-                  {String(row.units).padStart(2, '0')} cuts
+                  {row.units} sold
                 </p>
               </li>
             ))}
@@ -265,15 +267,15 @@ export function LedgerTill() {
         )}
       </LedgerFold>
 
-      <LedgerFold title="Where it went" defaultOpen={false}>
+      <LedgerFold title="By country" defaultOpen={false}>
         {till.countries.length === 0 ? (
-          <p className="text-[15px] font-light text-ink-soft">No box addresses yet.</p>
+          <p className="text-[15px] font-light text-ink-soft">No delivery addresses yet.</p>
         ) : (
           <ul className="divide-y divide-rule border-y border-ink">
             {till.countries.map((row) => (
               <li key={row.country || 'none'} className="grid gap-3 py-5 sm:grid-cols-12 sm:items-center">
                 <p className="font-display text-2xl font-light sm:col-span-5">
-                  {row.country ? shippingCountryName(row.country) || row.country : 'No country kept'}
+                  {row.country ? shippingCountryName(row.country) || row.country : 'No country given'}
                 </p>
                 <div className="sm:col-span-4">
                   <Hairline share={countryMax > 0 ? row.heldPence / countryMax : 0} />
@@ -281,7 +283,7 @@ export function LedgerTill() {
                 <p className="text-[15px] font-light sm:col-span-3 sm:text-right">
                   {formatGbpExact(row.heldPence)}
                   <span className="mt-1 block text-[13px] text-ink-soft">
-                    {String(row.count).padStart(2, '0')} reserved
+                    {row.count} {row.count === 1 ? 'order' : 'orders'}
                   </span>
                 </p>
               </li>
@@ -290,7 +292,7 @@ export function LedgerTill() {
         )}
       </LedgerFold>
 
-      <LedgerFold title="Still moving">
+      <LedgerFold title="Orders in progress">
         <ul className="divide-y divide-rule border-y border-ink">
           {workStages.map((stage) => {
             const row = pipelineByStage.get(stage)
@@ -302,12 +304,12 @@ export function LedgerTill() {
                   to={`/admin/work?stage=${stage}`}
                   className="grid gap-3 py-6 transition-opacity hover:opacity-70 sm:grid-cols-12 sm:items-baseline"
                 >
-                  <p className="font-display text-2xl font-light sm:col-span-5">{workCopy[stage].label}</p>
-                  <p className="text-[13px] font-light text-ink-soft sm:col-span-4">{workCopy[stage].line}</p>
+                  <p className="font-display text-2xl font-light sm:col-span-5">{stageName[stage]}</p>
+                  <p className="text-[13px] font-light text-ink-soft sm:col-span-4">Customer sees: {workCopy[stage].label}</p>
                   <p className="text-[15px] font-light sm:col-span-3 sm:text-right">
                     {formatGbpExact(held)}
                     <span className="mt-1 block text-[13px] text-ink-soft">
-                      {String(count).padStart(2, '0')}
+                      {count} {count === 1 ? 'order' : 'orders'}
                     </span>
                   </p>
                 </Link>

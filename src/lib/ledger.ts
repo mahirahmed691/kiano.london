@@ -167,7 +167,10 @@ export function formatLedgerWeek(iso: string) {
 export type LedgerMember = {
   email: string
   name: string
+  /** False for guest checkouts. Older responses omit it. */
+  hasAccount?: boolean
   orders: number
+  spentPence?: number
   lastPaidAt: string
   lastOrderId: string
   createdAt: string
