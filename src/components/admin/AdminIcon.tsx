@@ -18,6 +18,7 @@ export type AdminIconName =
   | 'instagram'
   | 'competitors'
   | 'roadmap'
+  | 'codes'
   | 'collapse'
   | 'expand'
   | 'shop'
@@ -94,6 +95,13 @@ const paths: Record<AdminIconName, ReactNode> = {
     <>
       <path d="M5 21V3.5" />
       <path d="M5 4h12l-2.5 4L17 12H5" />
+    </>
+  ),
+  codes: (
+    <>
+      <path d="M19 5 5 19" />
+      <circle cx="7" cy="7" r="2.5" />
+      <circle cx="17" cy="17" r="2.5" />
     </>
   ),
   collapse: <path d="m11 7-5 5 5 5M18 7l-5 5 5 5" />,

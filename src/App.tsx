@@ -11,6 +11,7 @@ import { AdminCutsBookPage } from '@/pages/AdminCutsBookPage'
 import { AdminCutsPage } from '@/pages/AdminCutsPage'
 import { AdminDiaryBookPage } from '@/pages/AdminDiaryBookPage'
 import { AdminDiaryPage } from '@/pages/AdminDiaryPage'
+import { AdminCodesPage } from '@/pages/AdminCodesPage'
 import { AdminFieldPage } from '@/pages/AdminFieldPage'
 import { AdminFiguresPage } from '@/pages/AdminFiguresPage'
 import { AdminInvoicePage } from '@/pages/AdminInvoicePage'
@@ -99,6 +100,7 @@ export default function App() {
                   <Route path="list" element={<AdminListPage />} />
                   <Route path="plates" element={<AdminPlatesPage />} />
                   <Route path="field" element={<AdminFieldPage />} />
+                  <Route path="codes" element={<AdminCodesPage />} />
                   <Route path="diary" element={<AdminDiaryPage />} />
                   <Route path="diary/book" element={<AdminDiaryBookPage />} />
                   <Route path="line" element={<AdminLinePage />} />
