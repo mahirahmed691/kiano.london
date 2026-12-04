@@ -53,13 +53,14 @@ test('the static copy is hidden whenever JavaScript runs', () => {
   assert.ok(indexHtml.indexOf("classList.add('kl-js')") < indexHtml.indexOf('<div id="root">'))
 })
 
-test('titles are 30–60 characters and descriptions 70–160 on every indexable page', async () => {
+test('titles are 30–60 characters and descriptions 70–100 on every indexable page', async () => {
   const { getShareMeta } = await import('../src/lib/share.ts')
   const problems: string[] = []
+  // 100, not Google's desktop 160: mobile results and Kestrel's mobile preview cut off after ~100 characters.
   for (const route of routes) {
     const { title, description } = getShareMeta(route)
     if (title.length < 30 || title.length > 60) problems.push(`${route} title ${title.length}: ${title}`)
-    if (description.length < 70 || description.length > 160)
+    if (description.length < 70 || description.length > 100)
       problems.push(`${route} description ${description.length}`)
   }
   assert.deepEqual(problems, [])
