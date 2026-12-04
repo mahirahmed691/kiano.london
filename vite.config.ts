@@ -195,6 +195,34 @@ function headerValue(value: string | string[] | undefined) {
   return value ?? ''
 }
 
+/**
+ * Writes a crawlable HTML file per indexable route (see src/lib/static-pages.ts).
+ * Runs in generateBundle, after Vite has emitted index.html and before anything is
+ * written, so the PWA precache sees the final files.
+ */
+function staticPages(): Plugin {
+  return {
+    name: 'kiano-static-pages',
+    apply: 'build',
+    enforce: 'post',
+    async generateBundle(_options, bundle) {
+      const index = bundle['index.html']
+      if (!index || index.type !== 'asset') throw new Error('static-pages: no index.html in the bundle')
+      const { renderStaticPage, staticRoutes, fileFor } = await import('./src/lib/static-pages.ts')
+      const { readFileSync } = await import('node:fs')
+      const template = String(index.source)
+      const builtAt = new Date().toISOString()
+      const routes = staticRoutes(readFileSync(path.resolve(import.meta.dirname, 'public/sitemap.xml'), 'utf8'))
+      for (const route of routes) {
+        const html = renderStaticPage(template, route, builtAt)
+        if (route === '/') index.source = html
+        else this.emitFile({ type: 'asset', fileName: fileFor(route), source: html })
+      }
+      this.info(`static pages: ${routes.length} routes`)
+    },
+  }
+}
+
 function atelierApi(env: Record<string, string>): Plugin {
   return {
     name: 'atelier-api',
@@ -259,6 +287,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       atelierApi(env),
+      staticPages(),
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: false,
