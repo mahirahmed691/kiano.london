@@ -71,6 +71,7 @@ async function checkPages() {
   if (sitemap.res.status !== 200) return fail(`/sitemap.xml: status ${sitemap.res.status}`)
   const paths = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
   if (paths.length < 10) fail(`/sitemap.xml: only ${paths.length} URLs`)
+  if (new Set(paths).size !== paths.length) fail('/sitemap.xml: duplicate URLs')
 
   const titles = new Map()
   for (const path of paths) {
@@ -153,6 +154,8 @@ async function checkRedirectsAndApi() {
     ['/shop/jubbah-black', '/shop/urban-emirati-black'],
     ['/shop/jubbah-sand', '/shop/urban-emirati-cream'],
     ['/shop/jubbah-charcoal', '/shop/urban-emirati-stone-grey'],
+    ['/collection/jubbah-black', '/shop/urban-emirati-black'],
+    ['/collection/urban-emirati-cream', '/shop/urban-emirati-cream'],
   ]) {
     const r = await get(from)
     if (!r) continue
