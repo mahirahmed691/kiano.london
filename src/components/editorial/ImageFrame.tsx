@@ -1,6 +1,7 @@
 import { WovenLabel } from '@/components/brand/WovenLabel'
 import { type ProductColour } from '@/data/products'
 import { cn } from '@/lib/cn'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   src: string
@@ -11,6 +12,8 @@ type Props = {
   objectPosition?: string
   caption?: string
   colour?: ProductColour
+  /** Drawn width as a media-query list; most frames sit in a half-width column. */
+  sizes?: string
 }
 
 export function ImageFrame({
@@ -22,12 +25,14 @@ export function ImageFrame({
   objectPosition = 'center',
   caption,
   colour,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
 }: Props) {
   return (
     <figure className={cn(className)}>
       <div className="img-zoom relative h-full w-full overflow-hidden bg-ivory-deep">
-        <img
+        <Img
           src={src}
+          sizes={sizes}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"

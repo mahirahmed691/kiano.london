@@ -2,6 +2,7 @@ import { WovenLabel } from '@/components/brand/WovenLabel'
 import { Reveal } from '@/components/ui/Reveal'
 import { type ProductColour } from '@/data/products'
 import { cn } from '@/lib/cn'
+import { Img } from '@/components/ui/Img'
 
 export type LookbookPlate = {
   src: string
@@ -24,8 +25,9 @@ export function LookbookStrip({ plates, className }: Props) {
         <Reveal key={plate.src} delay={index * 90}>
           <figure>
             <div className="img-zoom relative aspect-[3/4] overflow-hidden bg-ivory-deep max-sm:min-h-[85svh] max-sm:aspect-auto">
-              <img
+              <Img
                 src={plate.src}
+                sizes="(min-width: 640px) 33vw, 100vw"
                 alt={plate.alt}
                 loading="lazy"
                 decoding="async"

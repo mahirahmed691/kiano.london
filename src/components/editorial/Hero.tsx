@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn'
 import { StillCaption } from '@/components/editorial/StillCaption'
 import { Container } from '@/components/ui/Container'
 import { Display, Eyebrow, Lead } from '@/components/ui/Heading'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   image: string
@@ -20,6 +21,8 @@ type Props = {
   children?: ReactNode
   priority?: boolean
   quiet?: boolean
+  /** Make the caption title the page's h1 (quiet heroes only). */
+  captionHeading?: boolean
 }
 
 const heightClass = {
@@ -44,14 +47,16 @@ export function Hero({
   children,
   priority = false,
   quiet = false,
+  captionHeading = false,
 }: Props) {
   const hasCopy = Boolean(kicker || title || subtitle || children)
   const plateCaption = quiet && Boolean(kicker || title)
 
   return (
     <section data-still className={cn('relative flex items-end overflow-hidden', heightClass[minHeight])}>
-      <img
+      <Img
         src={image}
+        sizes="100vw"
         alt={imageAlt}
         className="still-in still-drift absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition }}
@@ -75,6 +80,7 @@ export function Hero({
           title={title ?? ''}
           to={captionTo}
           label={captionLabel}
+          titleAs={captionHeading ? 'h1' : 'p'}
         >
           {captionCta ? (
             <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-ivory/90">

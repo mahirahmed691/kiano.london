@@ -12,6 +12,7 @@ import { cn } from '@/lib/cn'
 import { useUser } from '@clerk/react'
 import { clerkEnabled } from '@/lib/clerk'
 import { setSignInOpen } from '@/lib/signin-drawer'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   open: boolean
@@ -159,8 +160,9 @@ export function MobileNav({ open, onClose }: Props) {
         </ul>
         <NavLink to="/stills" onClick={onClose} className="mt-16 block max-w-[14rem]">
           <span className="relative block aspect-[4/5] overflow-hidden bg-ivory-deep">
-            <img
+            <Img
               src={week.src}
+              sizes="224px"
               alt={week.alt}
               className="h-full w-full object-cover"
               style={{ objectPosition: week.objectPosition }}

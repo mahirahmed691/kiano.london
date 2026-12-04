@@ -11,6 +11,8 @@ type Props = {
   children?: ReactNode
   className?: string
   as?: ElementType
+  /** Set to 'h1' when the caption is the page's main heading (the home hero). */
+  titleAs?: 'p' | 'h1' | 'h2'
 }
 
 export function StillCaption({
@@ -21,11 +23,12 @@ export function StillCaption({
   children,
   className,
   as: Tag = 'figcaption',
+  titleAs: Title = 'p',
 }: Props) {
   const copy = (
     <>
       <p className="text-[11px] uppercase tracking-[0.28em] text-ivory/85">{kicker}</p>
-      <p className="mt-2 font-display text-3xl font-light md:text-4xl">{title}</p>
+      <Title className="mt-2 font-display text-3xl font-light md:text-4xl">{title}</Title>
       {children}
     </>
   )

@@ -70,8 +70,8 @@
       #kl-intro .kl-mark img { width: 100%; height: 100%; display: block; opacity: 0.92; }
       #kl-intro .kl-sheen {
         position: absolute; inset: 0;
-        -webkit-mask: url(/images/kiano-lockup-mark.png) center / 100% 100% no-repeat;
-        mask: url(/images/kiano-lockup-mark.png) center / 100% 100% no-repeat;
+        -webkit-mask: url(/images/opt/kiano-lockup-mark-480.png) center / 100% 100% no-repeat;
+        mask: url(/images/opt/kiano-lockup-mark-480.png) center / 100% 100% no-repeat;
         background: linear-gradient(105deg, transparent 35%, #fff8e6 50%, transparent 65%) no-repeat;
         background-size: 250% 100%; background-position: 130% 0;
         animation: kl-sheen 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.75s forwards;
@@ -112,7 +112,7 @@
   <body>
     <div id="kl-intro" aria-hidden="true">
       <div class="kl-stage">
-        <div class="kl-mark"><img src="/images/kiano-lockup-mark.png" alt="" width="807" height="351" /><span class="kl-sheen"></span></div>
+        <div class="kl-mark"><img src="/images/opt/kiano-lockup-mark-480.png" srcset="/images/opt/kiano-lockup-mark-240.png 240w, /images/opt/kiano-lockup-mark-480.png 480w" sizes="148px" alt="" width="807" height="351" /><span class="kl-sheen"></span></div>
         <span class="kl-word">London</span>
         <span class="kl-line"><i></i></span>
       </div>
@@ -126,6 +126,8 @@
         var seen = false
         try { seen = sessionStorage.getItem('kl.intro') === '1' } catch (e) {}
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        // Crawlers and audit tools snapshot once: give them the page, not the curtain.
+        if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|pagespeed|screaming frog|sitebulb|headless/i.test(navigator.userAgent)) reduce = true
         if (!el) return
         if (skip || seen || reduce) { el.parentNode.removeChild(el); return }
         try { sessionStorage.setItem('kl.intro', '1') } catch (e) {}

@@ -6,6 +6,7 @@ import { packingNote, packingSteps, sewnLabels } from '@/data/packing'
 import { Body, Display, Eyebrow } from '@/components/ui/Heading'
 import { Container, Section } from '@/components/ui/Container'
 import { Reveal } from '@/components/ui/Reveal'
+import { Img } from '@/components/ui/Img'
 
 export function HowItArrives() {
   return (
@@ -44,8 +45,9 @@ export function HowItArrives() {
 
         <Reveal className="mt-20 md:mt-28">
           <figure className="relative overflow-hidden bg-ivory-deep">
-            <img
+            <Img
               src="/images/atelier-rail.jpg"
+              sizes="100vw"
               alt="The house line on the rail."
               className="aspect-[21/9] min-h-[16rem] w-full object-cover object-[18%_40%] md:min-h-[22rem]"
               loading="lazy"

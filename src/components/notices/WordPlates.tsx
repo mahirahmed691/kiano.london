@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/cn'
 import { noticePlates, type HouseNotice } from '@/lib/word'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   notice: HouseNotice
@@ -21,8 +22,9 @@ export function WordPlates({ notice, className, onOpen }: Props) {
             className="img-zoom block aspect-[3/4] w-[4.5rem] overflow-hidden bg-ivory-deep sm:w-20"
             onClick={onOpen}
           >
-            <img
+            <Img
               src={plate.src}
+              sizes="(min-width: 768px) 25vw, 50vw"
               alt={plate.alt}
               className="size-full object-cover"
               style={

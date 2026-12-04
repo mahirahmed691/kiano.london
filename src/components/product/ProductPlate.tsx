@@ -2,6 +2,7 @@ import { type Ref } from 'react'
 import { WovenLabel } from '@/components/brand/WovenLabel'
 import { type ProductColour, type ProductImage } from '@/data/products'
 import { cn } from '@/lib/cn'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   image: ProductImage
@@ -32,9 +33,10 @@ export function PieceHero({
       data-still
       className="relative min-h-[100svh] snap-start overflow-hidden bg-night"
     >
-      <img
+      <Img
         src={image.src}
         alt={image.alt}
+        sizes="100vw"
         className="still-in still-drift absolute inset-0 size-full object-cover"
         style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
         fetchPriority="high"
@@ -81,9 +83,10 @@ export function ProductPlate({ image, colour, first = false, onLook }: Props) {
         first ? 'xl:min-h-[calc(100svh-7rem)]' : 'aspect-3/4',
       )}
     >
-      <img
+      <Img
         src={image.src}
         alt={image.alt}
+        sizes="(min-width: 1280px) 55vw, 100vw"
         loading={first ? 'eager' : 'lazy'}
         decoding="async"
         className={cn('absolute inset-0 size-full object-cover', first && 'still-in')}

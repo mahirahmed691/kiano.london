@@ -16,6 +16,7 @@ import { getShareMeta } from '@/lib/share'
 import { usePageMeta } from '@/lib/usePageMeta'
 import { TrustBar } from '@/components/editorial/TrustBar'
 import { ProductCard } from '@/components/product/ProductCard'
+import { Img } from '@/components/ui/Img'
 
 export function HomePage() {
   const week = thisWeekShopPlate()
@@ -32,6 +33,7 @@ export function HomePage() {
         objectPosition={week.objectPosition}
         quiet
         priority
+        captionHeading
         kicker="Lookbook · this week"
         title={week.name}
         captionTo={weekPiece ? productPath(weekPiece) : stillsHash(week)}
@@ -69,7 +71,7 @@ export function HomePage() {
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
             <Reveal className="lg:col-span-5">
               <Eyebrow>{creedStandard}</Eyebrow>
-              <Display as="h1" className="mt-6 text-5xl md:text-6xl lg:text-7xl">
+              <Display className="mt-6 text-5xl md:text-6xl lg:text-7xl">
                 Worn with purpose.
               </Display>
             </Reveal>
@@ -109,8 +111,9 @@ export function HomePage() {
           <BookLook key={plate.id} plate={plate} lastWeek={index === 0} />
         ))}
         <figure className="img-zoom relative min-h-[70svh] overflow-hidden bg-night">
-          <img
+          <Img
             src="/images/stitch-pad.jpg"
+            sizes="100vw"
             alt="Stitching through the collar stand."
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: 'center 40%' }}
@@ -153,8 +156,9 @@ function BookLook({ plate, lastWeek }: { plate: InstagramPlate; lastWeek: boolea
 
   return (
     <figure className="img-zoom relative min-h-[100svh] overflow-hidden bg-night">
-      <img
+      <Img
         src={plate.src}
+        sizes="100vw"
         alt={plate.alt}
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: plate.objectPosition }}

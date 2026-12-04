@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { WovenLabel } from '@/components/brand/WovenLabel'
 import { SubscribeForm } from '@/components/notices/SubscribeForm'
 import { Body, Display, Eyebrow } from '@/components/ui/Heading'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   open: boolean
@@ -49,8 +50,9 @@ export function SubscribeDialog({ open, onClose }: Props) {
         >
           <div className="grid md:grid-cols-2">
             <div className="relative hidden bg-ivory-deep md:block">
-              <img
+              <Img
                 src="/images/jubbah-black.jpg"
+                sizes="(min-width: 768px) 28rem, 0px"
                 alt="Urban Emirati in black, worn at full length."
                 className="h-full min-h-[28rem] w-full object-cover object-[center_18%]"
               />

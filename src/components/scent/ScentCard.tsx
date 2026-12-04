@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Reveal } from '@/components/ui/Reveal'
 import { scentComing, scentPath, type Scent } from '@/data/scent'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   scent: Scent
@@ -15,8 +16,9 @@ export function ScentCard({ scent, index, className, delay = 0 }: Props) {
       <article className="group">
         <Link to={scentPath(scent)} className="block" aria-label={`${scent.name}, coming`}>
           <div className="img-zoom relative aspect-[3/4] overflow-hidden bg-ivory-deep">
-            <img
+            <Img
               src={scent.image}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               alt={scent.imageAlt}
               loading="lazy"
               decoding="async"

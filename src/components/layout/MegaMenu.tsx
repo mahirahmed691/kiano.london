@@ -4,6 +4,7 @@ import { WovenLabel } from '@/components/brand/WovenLabel'
 import { TextLink } from '@/components/ui/Button'
 import { jubbahs, productLineName, productPath, type ProductColour } from '@/data/products'
 import { cn } from '@/lib/cn'
+import { Img } from '@/components/ui/Img'
 
 type MegaId = 'shop' | 'collection' | 'craft'
 
@@ -45,8 +46,9 @@ function PieceStill({
     <li>
       <NavLink to={to} className="group block">
         <span className="img-zoom relative block aspect-[3/4] overflow-hidden bg-ivory-deep">
-          <img
+          <Img
             src={src}
+            sizes="(min-width: 1024px) 20vw, 33vw"
             alt={alt}
             className="h-full w-full object-cover"
             style={objectPosition ? { objectPosition } : undefined}
@@ -185,8 +187,9 @@ function CraftPanel({ onNavigate }: { onNavigate: () => void }) {
       <div className="lg:col-span-4">
         <NavLink to="/craftsmanship" className="group block">
           <span className="img-zoom relative block aspect-[4/5] overflow-hidden bg-ivory-deep">
-            <img
+            <Img
               src="/images/stitch-pad.jpg"
+              sizes="(min-width: 1024px) 33vw, 100vw"
               alt="Stitching through the collar stand."
               className="h-full w-full object-cover object-[center_40%]"
             />

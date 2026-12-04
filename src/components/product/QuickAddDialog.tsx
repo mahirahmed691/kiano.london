@@ -18,6 +18,7 @@ import { cn } from '@/lib/cn'
 import { readStoredSize, writeStoredSize } from '@/lib/house-profile'
 import { useQuickAdd } from '@/lib/quickAdd'
 import { remainingCopy, useProductStock } from '@/lib/useProductStock'
+import { Img } from '@/components/ui/Img'
 
 export function QuickAddDialog() {
   const { product: opened, close } = useQuickAdd()
@@ -86,8 +87,9 @@ export function QuickAddDialog() {
           {current ? (
             <div className="grid md:grid-cols-2">
               <div className="relative hidden bg-ivory-deep md:block">
-                <img
+                <Img
                   src={current.image}
+                  sizes="(min-width: 768px) 32rem, 0px"
                   alt={current.imageAlt}
                   className="h-full min-h-[32rem] w-full object-cover"
                   style={current.objectPosition ? { objectPosition: current.objectPosition } : undefined}

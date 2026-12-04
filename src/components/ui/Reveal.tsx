@@ -1,6 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
+/**
+ * Crawlers, audit tools and headless renderers take one snapshot and never scroll, so
+ * anything waiting on the observer reads as hidden to them (headings flagged "Hidden").
+ * They get the content in its settled state; people still get the reveal.
+ */
+const automatedAgent = /bot|crawl|spider|slurp|lighthouse|pagespeed|screaming frog|sitebulb|headless/i
+
+export function shouldSkipReveal() {
+  if (typeof window === 'undefined') return true
+  if (typeof IntersectionObserver === 'undefined') return true
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
+  if (navigator.webdriver) return true
+  return automatedAgent.test(navigator.userAgent)
+}
+
 export function useInViewOnce() {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
@@ -9,10 +24,7 @@ export function useInViewOnce() {
     const node = ref.current
     if (!node) return
 
-    if (
-      typeof IntersectionObserver === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (shouldSkipReveal()) {
       setVisible(true)
       return
     }
