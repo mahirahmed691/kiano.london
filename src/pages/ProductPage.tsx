@@ -18,6 +18,7 @@ import { Button, TextLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Container'
 import { Body, Display, Eyebrow } from '@/components/ui/Heading'
 import { Reveal } from '@/components/ui/Reveal'
+import { offerPolicies } from '@/lib/offer-policies'
 import { Rule } from '@/components/ui/Rule'
 import { packingNote } from '@/data/packing'
 import { deliveryLine, madeToOrderLine } from '@/data/shipping'
@@ -199,6 +200,7 @@ export function ProductPage() {
                   ? 'https://schema.org/MadeToOrder'
                   : 'https://schema.org/OutOfStock',
               itemCondition: 'https://schema.org/NewCondition',
+              ...offerPolicies(),
             },
           }),
         }}

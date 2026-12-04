@@ -13,6 +13,7 @@
 import { getShareMeta, normalizePath } from './share.js'
 import { getProduct, jubbahs, productLineName, productPath, type Product } from '../data/products.js'
 import { site } from '../data/site.js'
+import { offerPolicies } from './offer-policies.js'
 
 export const SITE_URL = 'https://www.kiano.london'
 
@@ -62,7 +63,9 @@ function offer(product: Product) {
     price: (product.pricePence / 100).toFixed(2),
     // Live stock is checked in the app; the static copy states the standing terms.
     availability: 'https://schema.org/MadeToOrder',
+    itemCondition: 'https://schema.org/NewCondition',
     seller: { '@type': 'Organization', name: site.fullName },
+    ...offerPolicies(),
   }
 }
 
