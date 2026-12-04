@@ -1,5 +1,5 @@
 import { thisWeekPlate, thisWeekShopPlate } from './instagram-plates.js'
-import { creedIntent, creedMotto, creedSpoken, creedWoven } from '../data/creed.js'
+import { creedIntent, creedSpoken, creedWoven } from '../data/creed.js'
 import { getProduct, productLineName, productPath } from '../data/products.js'
 import { getScent, scentPath } from '../data/scent.js'
 
@@ -19,14 +19,14 @@ const pages: Record<string, PageMeta> = {
   '/': {
     title: 'Kiano London | Considered Menswear & Urban Emirati',
     description:
-      'Kiano London makes considered menswear, handmade in the UAE and sent from the UK. Explore the Urban Emirati in stone grey, cream and black.',
+      'Considered menswear, handmade in the UAE and sent from the UK. Stone grey, cream and black.',
     path: '/',
     image: '/images/jubbah-black.jpg',
     imageAlt: 'Urban Emirati in black, worn at full length.',
   },
   '/shop': {
     title: 'Shop the Urban Emirati — Kiano London',
-    description: 'Shop the Urban Emirati in stone grey, cream and black. Cotton viscose mix, lightweight, handmade in the UAE. Sizes 52 to 60, made to order.',
+    description: 'Shop the Urban Emirati in stone grey, cream and black. Sizes 52 to 60, made to order.',
     path: '/shop',
     image: '/images/jubbah-sand-02.jpg',
     imageAlt: 'Urban Emirati in cream, hem to the ankle.',
@@ -34,7 +34,7 @@ const pages: Record<string, PageMeta> = {
   '/collection': {
     title: 'The Collection: Urban Emirati Garments — Kiano London',
     description:
-      `Urban Emirati in stone grey, cream and black. Cotton viscose mix, lightweight. ${creedMotto}`,
+      'Urban Emirati in stone grey, cream and black, in a light cotton viscose. Sizes 52 to 60.',
     path: '/collection',
     image: '/images/jubbah-sand.jpg',
     imageAlt: 'Urban Emirati in cream, a modest column.',
@@ -42,7 +42,7 @@ const pages: Record<string, PageMeta> = {
   '/scent': {
     title: 'The Scent: Mayfair, Bond Street, Kensington — Kiano London',
     description:
-      'Mayfair, Bond Street and Kensington. The scent is coming. Arabian Oud, and eau de parfum. Not yet of the bag.',
+      'Mayfair, Bond Street and Kensington, in Arabian Oud and eau de parfum. The scent is coming.',
     path: '/scent',
     image: '/images/scent-mayfair.jpg',
     imageAlt: 'Mayfair: a bottle of Kiano London, Arabian Oud, in still light.',
@@ -50,7 +50,7 @@ const pages: Record<string, PageMeta> = {
   '/story': {
     title: 'Our Story: A London House of the Garment — Kiano London',
     description:
-      `A London house of the garment. ${creedSpoken} ${creedMotto}`,
+      `A London house of the garment, handmade in the UAE. ${creedSpoken}`,
     path: '/story',
     image: '/images/look-lanesborough.jpg',
     imageAlt: 'A white thobe worn outside a stone building.',
@@ -58,7 +58,7 @@ const pages: Record<string, PageMeta> = {
   '/stills': {
     title: 'Lookbook: The Urban Emirati, Worn — Kiano London',
     description:
-      `One still a week. ${creedWoven} Urban Emirati, and the rooms of the house.`,
+      `One still a week. ${creedWoven}`,
     path: '/stills',
     image: '/images/jubbah-black.jpg',
     imageAlt: 'Urban Emirati in black, worn at full length.',
@@ -66,7 +66,7 @@ const pages: Record<string, PageMeta> = {
   '/craftsmanship': {
     title: 'Craftsmanship: Handmade in the UAE — Kiano London',
     description:
-      `${creedSpoken} Cloth, pattern, stitch and finish. Cotton viscose mix, lightweight. How the column is built.`,
+      'Cloth, pattern, stitch and finish: how the Urban Emirati is built, by hand in the UAE.',
     path: '/craftsmanship',
     image: '/images/worsted-wool.jpg',
     imageAlt: 'A needle on charcoal cloth: the stitch that holds the column.',
@@ -94,7 +94,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/privacy': {
     title: 'Privacy Policy: Your Data — Kiano London',
-    description: 'How Kiano London holds a name, an email and a reservation: what is kept, why, and your rights over it.',
+    description: 'How Kiano London holds your name, email and reservation: what is kept, why, and your rights.',
     path: '/privacy',
   },
   '/terms': {
@@ -104,7 +104,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/returns': {
     title: 'Returns: 14 Days, Free in the UK — Kiano London',
-    description: 'Returns within 14 days of delivery. Free return postage within the UK. Unworn, unwashed, tags attached. No exchanges.',
+    description: 'Returns within 14 days, free in the UK. Unworn, unwashed, tags attached. No exchanges.',
     path: '/returns',
   },
   '/size-guide': {
@@ -114,7 +114,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/delivery': {
     title: 'Delivery: UK, Europe, Gulf and US — Kiano London',
-    description: 'Tracked delivery from £3.95 in the UK, £12 to Europe, £15 to the Gulf, £25 to the US. Made to order, sent from the UK within 10 working days.',
+    description: 'Tracked delivery from £3.95 in the UK, £12 Europe, £15 Gulf, £25 US. Sent in 10 working days.',
     path: '/delivery',
   },
   '/letters/confirmed': {
@@ -230,8 +230,8 @@ export function getShareMeta(pathname: string): PageMeta {
     if (scent) {
       return {
         title: `${scent.name}: The Scent — Kiano London`,
-        // Search results cut at ~160 characters: drop the wear line when it would not fit.
-        description: [`${scent.name}. ${scent.line} ${scent.wear} The scent is coming.`, `${scent.name}. ${scent.line} The scent is coming.`].find((d) => d.length <= 160)!,
+        // Mobile search results cut at ~100 characters, so the wear line is left out.
+        description: `${scent.name}: ${scent.line} A Kiano London scent, coming soon.`,
         path: scentPath(scent),
         image: scent.image,
         imageAlt: scent.imageAlt,
