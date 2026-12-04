@@ -25,6 +25,7 @@ import { regionForCountry } from '@/lib/eid'
 import { getShareMeta } from '@/lib/share'
 import { usePageMeta } from '@/lib/usePageMeta'
 import { track } from '@/lib/analytics'
+import { Img } from '@/components/ui/Img'
 
 const fieldClass =
   'w-full border-0 border-b border-rule bg-transparent py-3 text-[15px] font-light text-ink outline-none transition-colors duration-300 placeholder:text-stone/70 focus:border-ink'
@@ -432,8 +433,9 @@ export function CheckoutPage() {
                       to={productPath(item.product)}
                       className="img-zoom aspect-[3/4] overflow-hidden bg-ivory-deep"
                     >
-                      <img
+                      <Img
                         src={item.product.image}
+                        sizes="120px"
                         alt={productLineName(item.product)}
                         className="size-full object-cover"
                         style={

@@ -138,3 +138,20 @@ Visual language, type, colour and spacing are recorded in `DESIGN.md`.
 | `cd mobile && npm start` | Native house app (Expo Go, SDK 54) |
 | `cd mobile && npm run build:ios` | EAS iOS production archive and auto-submit to App Store Connect |
 | `cd mobile && npm run store:push` | Push App Store listing copy from `mobile/store.config.js` |
+
+## Images
+
+Photographs and marks live in `public/images`. Pages render them through `<Img>`
+(`src/components/ui/Img.tsx`), which serves WebP at the right width via `srcset`/`sizes`
+and always sets intrinsic `width`/`height` so nothing shifts as images load.
+
+After adding or replacing an image, rebuild its variants and commit them:
+
+```
+python3 scripts/optimise-images.py          # writes public/images/opt + src/data/image-manifest.json
+python3 scripts/optimise-images.py --check  # exit 1 if anything is stale
+```
+
+`npm test` fails if an image has no variants or a raw `<img>` appears in a site component.
+Sources are 1024px on the long portrait edge; full-bleed heroes on wide screens are drawn
+larger than that, so supply 2000px+ originals when re-shooting.

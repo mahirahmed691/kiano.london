@@ -14,6 +14,7 @@ import { creedIntent } from '@/data/creed'
 import { scentComing, scentFamilies, scentPath, scents } from '@/data/scent'
 import { getShareMeta } from '@/lib/share'
 import { usePageMeta } from '@/lib/usePageMeta'
+import { Img } from '@/components/ui/Img'
 
 export function ScentPage() {
   const { hash } = useLocation()
@@ -73,8 +74,9 @@ export function ScentPage() {
 
       <section>
         <figure className="img-zoom relative min-h-[100svh] overflow-hidden bg-night">
-          <img
+          <Img
             src={oud.src}
+            sizes="100vw"
             alt={oud.alt}
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: oud.objectPosition }}

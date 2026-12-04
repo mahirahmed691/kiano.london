@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn'
 import { formatGbp } from '@/lib/money'
 import { LocalPrice } from '@/components/product/LocalPrice'
 import { EidLine } from '@/components/product/EidLine'
+import { Img } from '@/components/ui/Img'
 
 export function CartDrawer() {
   const { items, count, subtotalPence, open, setOpen, setQuantity, remove, lastAdded } = useCart()
@@ -72,8 +73,9 @@ export function CartDrawer() {
                     className="img-zoom aspect-[3/4] overflow-hidden bg-ivory-deep"
                     onClick={() => setOpen(false)}
                   >
-                    <img
+                    <Img
                       src={item.product.image}
+                      sizes="120px"
                       alt={productLineName(item.product)}
                       className="size-full object-cover"
                       style={

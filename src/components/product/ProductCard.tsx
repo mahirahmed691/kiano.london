@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Reveal } from '@/components/ui/Reveal'
 import { type Product } from '@/data/products'
 import { useQuickAdd } from '@/lib/quickAdd'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   product: Product
@@ -19,8 +20,9 @@ function CardImage({ product }: { product: Product }) {
 
   return (
     <div className="img-zoom relative aspect-[3/4] overflow-hidden bg-ivory-deep">
-      <img
+      <Img
         src={product.image}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 78vw"
         alt={product.imageAlt}
         loading="lazy"
         decoding="async"
@@ -28,8 +30,9 @@ function CardImage({ product }: { product: Product }) {
         style={product.objectPosition ? { objectPosition: product.objectPosition } : undefined}
       />
       {hoverSrc ? (
-        <img
+        <Img
           src={hoverSrc}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 78vw"
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -56,6 +59,8 @@ function CardMeta({ product, index }: Pick<Props, 'product' | 'index'>) {
         ) : null}
         <h3 className="font-display text-2xl font-light leading-tight tracking-[-0.02em] md:text-[1.65rem]">
           {product.name}
+          {/* Every card shares a name; the colour keeps each heading distinct for screen readers and crawlers. */}
+          <span className="sr-only">, {product.colour}</span>
         </h3>
         <p className="mt-1.5 text-[11px] font-light tracking-[0.16em] text-stone">{product.colour}</p>
       </div>

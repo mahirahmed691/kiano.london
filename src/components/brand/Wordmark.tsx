@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
+import { Img } from '@/components/ui/Img'
 
 type Props = {
   to?: string
@@ -20,11 +21,12 @@ export function Wordmark({ to = '/', className, compact = false }: Props) {
       className={cn('inline-flex flex-col items-center justify-center leading-none', className)}
       aria-label={`${site.fullName}, home`}
     >
-      <img
+      {/* Drawn at 2.6–2.9rem tall (~96–107px wide); at 2x the browser picks the 240w variant. */}
+      <Img
         src="/images/kiano-lockup-mark.png"
         alt=""
-        width={807}
-        height={351}
+        sizes="(min-width: 768px) 107px, 96px"
+        loading="eager"
         className={cn(
           'w-auto transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
           compact ? 'h-[2rem] md:h-[2.2rem]' : 'h-[2.6rem] md:h-[2.9rem]',

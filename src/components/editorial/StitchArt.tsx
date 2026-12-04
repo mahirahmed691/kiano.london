@@ -1,5 +1,6 @@
 import { Reveal } from '@/components/ui/Reveal'
 import { Body, Display, Eyebrow } from '@/components/ui/Heading'
+import { Img } from '@/components/ui/Img'
 
 const plates = [
   {
@@ -50,8 +51,9 @@ export function StitchArt() {
           <Reveal key={plate.id} delay={index * 70}>
             <figure>
               <div className="img-zoom aspect-[4/3] w-full overflow-hidden bg-ivory-deep">
-                <img
+                <Img
                   src={plate.src}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   alt={plate.alt}
                   loading="lazy"
                   decoding="async"

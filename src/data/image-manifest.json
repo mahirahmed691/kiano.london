@@ -1,0 +1,427 @@
+{
+  "/images/atelier-rail.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/cloth-dust.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1536
+    ],
+    "width": 1536
+  },
+  "/images/cloth-giza.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1536
+    ],
+    "width": 1536
+  },
+  "/images/concealed-pocket.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/cutting-room.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1536
+    ],
+    "width": 1536
+  },
+  "/images/email-mark.png": {
+    "height": 137,
+    "png": [
+      240
+    ],
+    "webp": [
+      240,
+      320
+    ],
+    "width": 320
+  },
+  "/images/featured-overcoat.jpg": {
+    "height": 768,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1376
+    ],
+    "width": 1376
+  },
+  "/images/jubbah-black-02.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/jubbah-black.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/jubbah-charcoal-02.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/jubbah-charcoal-cloth.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/jubbah-charcoal.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/jubbah-sand-02.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/jubbah-sand.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/kiano-lockup-mark.png": {
+    "height": 351,
+    "png": [
+      240,
+      480
+    ],
+    "webp": [
+      240,
+      480,
+      768,
+      807
+    ],
+    "width": 807
+  },
+  "/images/kiano-lockup.png": {
+    "height": 496,
+    "png": [
+      240,
+      480
+    ],
+    "webp": [
+      240,
+      480,
+      768,
+      815
+    ],
+    "width": 815
+  },
+  "/images/kiano-london.png": {
+    "height": 266,
+    "png": [
+      240,
+      480
+    ],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1351
+    ],
+    "width": 1351
+  },
+  "/images/look-lanesborough.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768
+    ],
+    "width": 768
+  },
+  "/images/obsidian.jpg": {
+    "height": 1376,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768
+    ],
+    "width": 768
+  },
+  "/images/pack-bag.jpg": {
+    "height": 1152,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      864
+    ],
+    "width": 864
+  },
+  "/images/pack-box.jpg": {
+    "height": 1152,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      864
+    ],
+    "width": 864
+  },
+  "/images/pack-tissue.jpg": {
+    "height": 1152,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      864
+    ],
+    "width": 864
+  },
+  "/images/scent-bond-street.jpg": {
+    "height": 1254,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1254
+    ],
+    "width": 1254
+  },
+  "/images/scent-eau.jpg": {
+    "height": 1254,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1254
+    ],
+    "width": 1254
+  },
+  "/images/scent-kensington.jpg": {
+    "height": 1254,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1254
+    ],
+    "width": 1254
+  },
+  "/images/scent-mayfair.jpg": {
+    "height": 1254,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1254
+    ],
+    "width": 1254
+  },
+  "/images/scent-oud.jpg": {
+    "height": 1254,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1254
+    ],
+    "width": 1254
+  },
+  "/images/stitch-buttonhole.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1536
+    ],
+    "width": 1536
+  },
+  "/images/stitch-felled.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1536
+    ],
+    "width": 1536
+  },
+  "/images/stitch-pad.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1536
+    ],
+    "width": 1536
+  },
+  "/images/stitch-running.jpg": {
+    "height": 1024,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1536
+    ],
+    "width": 1536
+  },
+  "/images/thobe-ghabar.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/thobe-hajar.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/thobe-layl.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/thobe-raml.jpg": {
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
+  "/images/worsted-wool.jpg": {
+    "height": 768,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1408
+    ],
+    "width": 1408
+  }
+}

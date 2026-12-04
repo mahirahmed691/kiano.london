@@ -272,7 +272,9 @@ export default defineConfig(({ mode }) => {
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2}'],
-          globIgnores: ['**/images/competitors/**'],
+          // Responsive variants are fetched on demand and kept by the 'kiano-cloth' runtime cache below;
+          // precaching all ~170 of them would make every install download the full set.
+          globIgnores: ['**/images/competitors/**', '**/images/opt/**'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
