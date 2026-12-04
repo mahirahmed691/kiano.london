@@ -66,6 +66,10 @@
     { "source": "/shop/jubbah-black", "destination": "/shop/urban-emirati-black", "permanent": true },
     { "source": "/shop/jubbah-sand", "destination": "/shop/urban-emirati-cream", "permanent": true },
     { "source": "/shop/jubbah-charcoal", "destination": "/shop/urban-emirati-stone-grey", "permanent": true },
+    { "source": "/collection/jubbah-black", "destination": "/shop/urban-emirati-black", "permanent": true },
+    { "source": "/collection/jubbah-sand", "destination": "/shop/urban-emirati-cream", "permanent": true },
+    { "source": "/collection/jubbah-charcoal", "destination": "/shop/urban-emirati-stone-grey", "permanent": true },
+    { "source": "/collection/:slug", "destination": "/shop/:slug", "permanent": true },
     {
       "source": "/(.*)",
       "has": [
