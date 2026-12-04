@@ -52,3 +52,15 @@ test('the static copy is hidden whenever JavaScript runs', () => {
   // The class must be set before #root is parsed.
   assert.ok(indexHtml.indexOf("classList.add('kl-js')") < indexHtml.indexOf('<div id="root">'))
 })
+
+test('titles are 30–60 characters and descriptions 70–160 on every indexable page', async () => {
+  const { getShareMeta } = await import('../src/lib/share.ts')
+  const problems: string[] = []
+  for (const route of routes) {
+    const { title, description } = getShareMeta(route)
+    if (title.length < 30 || title.length > 60) problems.push(`${route} title ${title.length}: ${title}`)
+    if (description.length < 70 || description.length > 160)
+      problems.push(`${route} description ${description.length}`)
+  }
+  assert.deepEqual(problems, [])
+})

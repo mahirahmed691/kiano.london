@@ -222,7 +222,7 @@ export function ProductPage() {
           <div className="order-3 border-t border-rule px-6 py-12 md:px-12 lg:col-span-2 lg:row-start-2 xl:order-1 xl:col-span-1 xl:col-start-1 xl:row-start-1 xl:border-t-0 xl:sticky xl:top-28 xl:max-h-[calc(100svh-7rem)] xl:overflow-y-auto xl:py-16 xl:pr-10 xl:pl-16">
             <Reveal>
               <div className="hidden xl:block">
-                <PieceHeading product={product} />
+                <PieceHeading product={product} level={product.proof ? 'h1' : 'h2'} />
               </div>
               <ul className="space-y-3 max-xl:mt-0 xl:mt-10">
                 {product.details.map((line) => (
@@ -241,7 +241,7 @@ export function ProductPage() {
           <div className="order-1 px-6 py-12 max-lg:pt-10 md:px-12 lg:order-2 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-28 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:py-10 lg:pl-10 lg:pr-12 xl:order-3 xl:col-start-3 xl:sticky xl:top-28 xl:max-h-[calc(100svh-7rem)] xl:overflow-y-auto xl:py-16 xl:pr-16 xl:pl-10">
             <Reveal>
               <div className="mb-10 xl:hidden">
-                <PieceHeading product={product} />
+                <PieceHeading product={product} level={product.proof ? 'h1' : 'h2'} />
               </div>
               <p className="font-display text-4xl font-light">{product.price}</p>
               <LocalPrice pence={product.pricePence} className="mt-1 block text-[13px] font-light" />
@@ -543,7 +543,8 @@ export function ProductPage() {
   )
 }
 
-function PieceHeading({ product }: { product: Product }) {
+/** The hero carries the h1 when it names the piece; this repeat is then an h2. */
+function PieceHeading({ product, level }: { product: Product; level: 'h1' | 'h2' }) {
   return (
     <>
       <p className="text-[11px] uppercase tracking-[0.22em] text-stone">
@@ -556,7 +557,7 @@ function PieceHeading({ product }: { product: Product }) {
         <span aria-hidden="true"> · </span>
         {product.colour}
       </p>
-      <Display as="h1" className="mt-6 text-4xl md:text-5xl">
+      <Display as={level} className="mt-6 text-4xl md:text-5xl">
         {productLineName(product)}
       </Display>
     </>

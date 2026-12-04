@@ -24,6 +24,7 @@ export function CraftsmanshipPage() {
         title="The stitch."
         minHeight="screen"
         quiet
+        captionHeading
         priority
       />
 
@@ -37,7 +38,7 @@ export function CraftsmanshipPage() {
         <Container>
           <Reveal className="max-w-2xl">
             <Eyebrow>Process</Eyebrow>
-            <Display as="h1" className="mt-4 text-4xl md:text-5xl">
+            <Display as="h2" className="mt-4 text-4xl md:text-5xl">
               The garment is built, not assembled.
             </Display>
             <Body className="mt-6">

@@ -41,6 +41,7 @@ export function ScentPiecePage() {
         minHeight="screen"
         priority
         quiet
+        captionHeading
       />
 
       <Section>
@@ -48,7 +49,7 @@ export function ScentPiecePage() {
           <div className="grid gap-16 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <Eyebrow>{scentComing}</Eyebrow>
-              <Display as="h1" className="mt-4 text-4xl md:text-5xl">
+              <Display as="h2" className="mt-4 text-4xl md:text-5xl">
                 {scent.name}.
               </Display>
               <Lead className="mt-6 italic">{scent.line}</Lead>

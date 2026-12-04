@@ -37,6 +37,7 @@ export function ShopPage() {
         title="The Shop."
         minHeight="screen"
         quiet
+        captionHeading
         priority
       />
 
@@ -45,7 +46,7 @@ export function ShopPage() {
       <Section>
         <Container>
           <Reveal className="mb-16 max-w-xl md:mb-20">
-            <Display as="h1" className="text-4xl md:text-5xl">
+            <Display as="h2" className="text-4xl md:text-5xl">
               {jubbahs.map((piece) => (
                 <span key={piece.id} className="block">
                   {productLineName(piece)}

@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { clerkEnabled } from '@/lib/clerk'
 import { cn } from '@/lib/cn'
 import { setSignInOpen, useSignInOpen } from '@/lib/signin-drawer'
+import { useLazyMount } from '@/lib/useLazyMount'
 
 const ink = '#1B1714'
 const rule = '#D4CBB8'
@@ -132,14 +133,17 @@ function SignInDrawerInner() {
     }
   }, [open])
 
+  const { mounted, shown } = useLazyMount(open)
+  if (!mounted) return null
+
   return (
-    <div className={cn('fixed inset-0 z-[60]', open ? 'visible' : 'invisible')}>
+    <div className={cn('fixed inset-0 z-[60]', shown ? 'visible' : 'invisible')}>
       <button
         type="button"
         aria-label="Close sign in"
         className={cn(
           'absolute inset-0 bg-night/40 backdrop-blur-[2px] transition-opacity duration-500',
-          open ? 'opacity-100' : 'opacity-0',
+          shown ? 'opacity-100' : 'opacity-0',
         )}
         onClick={() => setSignInOpen(false)}
       />
@@ -150,7 +154,7 @@ function SignInDrawerInner() {
         aria-hidden={!open}
         className={cn(
           'shell-sheet absolute inset-y-0 right-0 flex w-full max-w-[28rem] flex-col border-l border-rule bg-ivory text-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-          open ? 'translate-x-0' : 'translate-x-full',
+          shown ? 'translate-x-0' : 'translate-x-full',
         )}
       >
         <div className="flex items-center justify-between border-b border-rule px-6 py-5">
