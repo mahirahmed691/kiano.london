@@ -22,7 +22,7 @@ function CardImage({ product }: { product: Product }) {
     <div className="img-zoom relative aspect-[3/4] overflow-hidden bg-ivory-deep">
       <Img
         src={product.image}
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 78vw"
+        sizes="(min-width: 1024px) 26vw, (min-width: 640px) 45vw, 78vw"
         alt={product.imageAlt}
         loading="lazy"
         decoding="async"
@@ -32,7 +32,7 @@ function CardImage({ product }: { product: Product }) {
       {hoverSrc ? (
         <Img
           src={hoverSrc}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 78vw"
+          sizes="(min-width: 1024px) 26vw, (min-width: 640px) 45vw, 78vw"
           alt=""
           aria-hidden="true"
           loading="lazy"
