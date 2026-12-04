@@ -13,6 +13,8 @@ type Props = {
   as?: ElementType
   /** Set to 'h1' when the caption is the page's main heading (the home hero). */
   titleAs?: 'p' | 'h1' | 'h2'
+  /** Read before the title by search engines and screen readers, not shown (e.g. "The lookbook:"). */
+  titleLead?: string
 }
 
 export function StillCaption({
@@ -24,11 +26,15 @@ export function StillCaption({
   className,
   as: Tag = 'figcaption',
   titleAs: Title = 'p',
+  titleLead,
 }: Props) {
   const copy = (
     <>
       <p className="text-[11px] uppercase tracking-[0.28em] text-ivory/85">{kicker}</p>
-      <Title className="mt-2 font-display text-3xl font-light md:text-4xl">{title}</Title>
+      <Title className="mt-2 font-display text-3xl font-light md:text-4xl">
+        {titleLead ? <span className="sr-only">{titleLead} </span> : null}
+        {title}
+      </Title>
       {children}
     </>
   )

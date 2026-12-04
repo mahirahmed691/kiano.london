@@ -26,6 +26,30 @@ export async function clientError(request: Request) {
   } catch {
     return new Response(null, { status: 400 })
   }
+  // Content-Security-Policy-Report-Only violations (report-uri, application/csp-report).
+  const csp = body['csp-report'] as Record<string, unknown> | undefined
+  if (csp && typeof csp === 'object') {
+    let page = ''
+    try {
+      page = new URL(String(csp['document-uri'] ?? '')).pathname
+    } catch {
+      // keep empty
+    }
+    console.warn(
+      JSON.stringify({
+        tag: 'csp_violation',
+        directive: clip(csp['effective-directive'] ?? csp['violated-directive'], 60),
+        blocked: clip(csp['blocked-uri'], 200),
+        page: page.slice(0, 200),
+        source: clip(csp['source-file'], 200),
+        line: typeof csp['line-number'] === 'number' ? csp['line-number'] : undefined,
+        sample: clip(csp['script-sample'], 80),
+        disposition: clip(csp.disposition, 20),
+      }),
+    )
+    return new Response(null, { status: 204 })
+  }
+
   console.error(
     JSON.stringify({
       tag: 'client_error',

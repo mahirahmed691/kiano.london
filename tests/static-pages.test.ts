@@ -93,3 +93,19 @@ test('product offers carry shipping and returns that match checkout', async () =
   assert.equal(uk.merchantReturnDays, 14)
   assert.equal(uk.returnFees, 'https://schema.org/FreeReturn')
 })
+
+test('the CSP pins every inline script in index.html by hash', async () => {
+  const { createHash } = await import('node:crypto')
+  const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'))
+  const csp: string = vercel.headers
+    .flatMap((h: any) => h.headers)
+    .find((h: any) => /^Content-Security-Policy/.test(h.key)).value
+  const inline = [...indexHtml.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)].filter(
+    (m) => !/ld\+json/.test(m[1]!),
+  )
+  assert.ok(inline.length > 0)
+  for (const m of inline) {
+    const hash = createHash('sha256').update(m[2]!).digest('base64')
+    assert.ok(csp.includes(`'sha256-${hash}'`), `inline script not in CSP: update vercel.json with 'sha256-${hash}'`)
+  }
+})

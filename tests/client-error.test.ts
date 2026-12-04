@@ -49,3 +49,27 @@ test('routing: only the client-error path and section are taken', () => {
   assert.ok(isClientError(req('/api/notices?section=client-error')))
   assert.ok(!isClientError(req('/api/notices')))
 })
+
+test('CSP report-only violations are logged as csp_violation with the page path only', async () => {
+  const lines: string[] = []
+  const original = console.warn
+  console.warn = (line: string) => lines.push(line)
+  try {
+    const report = {
+      'csp-report': {
+        'document-uri': 'https://www.kiano.london/shop?ref=secret',
+        'effective-directive': 'script-src-elem',
+        'blocked-uri': 'https://evil.example/x.js',
+        disposition: 'report',
+      },
+    }
+    const res = await post(JSON.stringify(report), { 'content-type': 'application/csp-report' })
+    assert.equal(res.status, 204)
+    const logged = JSON.parse(lines[0]!)
+    assert.equal(logged.tag, 'csp_violation')
+    assert.equal(logged.page, '/shop', 'no query string')
+    assert.equal(logged.directive, 'script-src-elem')
+  } finally {
+    console.warn = original
+  }
+})
