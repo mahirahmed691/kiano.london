@@ -41,6 +41,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'sha256-ctyLUy1Jj2W0OtmfsR+s8vz5522Tm0qYUPvNt2sFN5g=' 'sha256-2NdyMikguLd8LlnHQAZfZiccmvg4ASGPPqXkndrN+yc=' https://clerk.kiano.london https://*.clerk.accounts.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://img.clerk.com; connect-src 'self' https://clerk.kiano.london https://*.clerk.accounts.dev https://clerk-telemetry.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self'; report-uri /api/client-error"
 
 # Bare domain to www (as in vercel.json).
 [[redirects]]
@@ -48,6 +49,42 @@
   to = "https://www.kiano.london/:splat"
   status = 301
   force = true
+
+# Old product URLs (as in vercel.json "redirects").
+[[redirects]]
+  from = "/shop/jubbah-black"
+  to = "/shop/urban-emirati-black"
+  status = 301
+
+[[redirects]]
+  from = "/shop/jubbah-sand"
+  to = "/shop/urban-emirati-cream"
+  status = 301
+
+[[redirects]]
+  from = "/shop/jubbah-charcoal"
+  to = "/shop/urban-emirati-stone-grey"
+  status = 301
+
+[[redirects]]
+  from = "/collection/jubbah-black"
+  to = "/shop/urban-emirati-black"
+  status = 301
+
+[[redirects]]
+  from = "/collection/jubbah-sand"
+  to = "/shop/urban-emirati-cream"
+  status = 301
+
+[[redirects]]
+  from = "/collection/jubbah-charcoal"
+  to = "/shop/urban-emirati-stone-grey"
+  status = 301
+
+[[redirects]]
+  from = "/collection/:slug"
+  to = "/shop/:slug"
+  status = 301
 
 # SPA fallback. /api/* is served by netlify/functions/api.mts (path routes run first).
 [[redirects]]
