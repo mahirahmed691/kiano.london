@@ -1,0 +1,90 @@
+name: Smoke test
+
+# Read-only checks of the live site (scripts/smoke.mjs): every sitemap page serves
+# its own title, canonical, h1 and JSON-LD; icons and app files are real files;
+# security headers; old URLs redirect; the API and database answer.
+#
+# Runs after each successful production deploy (Vercel reports deployments to
+# GitHub), every morning, on demand, and on PRs that change the smoke test.
+# A failure on main opens (or comments on) an issue labelled "smoke", so it
+# reaches the repo owner by email; the next pass closes it.
+on:
+  deployment_status:
+  schedule:
+    - cron: '43 6 * * *' # 06:43 UTC daily
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Site to check'
+        default: 'https://www.kiano.london'
+  pull_request:
+    paths:
+      - scripts/smoke.mjs
+      - .github/workflows/smoke.yml
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    # Production deploys only: previews sit behind Vercel Authentication.
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The www alias moves to the new deployment as it reports success; give it a moment.
+      - if: github.event_name == 'deployment_status'
+        run: sleep 30
+
+      - id: smoke
+        env:
+          SMOKE_BASE_URL: ${{ inputs.base_url || 'https://www.kiano.london' }}
+        run: node scripts/smoke.mjs | tee smoke.txt
+        shell: bash -o pipefail {0}
+
+      - name: Open or update the smoke issue
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          gh label create smoke --color B60205 --description "Live site smoke test failing" 2>/dev/null || true
+          {
+            echo "The smoke test of the live site failed (trigger: \`$TRIGGER\`, sha \`${GITHUB_SHA::7}\`)."
+            echo
+            echo '```'
+            tail -n 60 smoke.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+            echo
+            echo "Run: $RUN_URL"
+          } > body.md
+          open=$(gh issue list --label smoke --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file body.md
+          else
+            gh issue create --title "Live site smoke test failing" --label smoke --body-file body.md
+          fi
+
+      - name: Close the smoke issue once passing
+        if: success() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for n in $(gh issue list --label smoke --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Passing again: $RUN_URL"
+          done
