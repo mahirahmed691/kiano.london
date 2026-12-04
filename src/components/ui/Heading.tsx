@@ -12,7 +12,7 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return (
     <p
       className={cn(
-        'text-[10px] font-normal uppercase tracking-[0.34em] text-current/45',
+        'text-[10px] font-normal uppercase tracking-[0.34em] text-current/65',
         className,
       )}
     >
