@@ -109,3 +109,13 @@ test('the CSP pins every inline script in index.html by hash', async () => {
     assert.ok(csp.includes(`'sha256-${hash}'`), `inline script not in CSP: update vercel.json with 'sha256-${hash}'`)
   }
 })
+
+test('every sitemap URL is its own canonical page (no duplicates or redirects listed)', () => {
+  const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8')
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname)
+  assert.deepEqual(
+    listed.filter((p) => !routes.includes(p)),
+    [],
+    'listed in the sitemap but not canonical: remove them, or redirect them in vercel.json',
+  )
+})
