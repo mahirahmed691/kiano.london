@@ -168,6 +168,10 @@ const routes: Route[] = [
     method: 'POST',
     path: '/api/notices',
     load: async () => (await import('./api/notices.ts')).POST,
+  },  {
+    method: 'POST',
+    path: '/api/client-error',
+    load: async () => (await import('./api/notices.ts')).POST,
   },
 ]
 
@@ -352,6 +356,8 @@ export default defineConfig(({ mode }) => {
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     define: {
       'import.meta.env.VITE_CLERK_PUBLISHABLE_KEY': JSON.stringify(clerkPublishable),
+      // Short commit for error reports (lib/report-error.ts); empty outside Vercel builds.
+      'import.meta.env.VITE_RELEASE': JSON.stringify((process.env.VERCEL_GIT_COMMIT_SHA ?? '').slice(0, 7)),
     },
     resolve: {
       alias: {

@@ -108,6 +108,10 @@
       "destination": "/api/subscribe?section=week"
     },
     {
+      "source": "/api/client-error",
+      "destination": "/api/notices?section=client-error"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

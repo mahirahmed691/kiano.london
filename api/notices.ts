@@ -2,6 +2,7 @@ import { adminEmailFor } from './_lib/admin.js'
 import { clerkUserIdFrom } from './_lib/clerk.js'
 import { withDb } from './_lib/db.js'
 import { houseHref, isExpoPushToken, parsedProductIds } from './_lib/notices.js'
+import { clientError, isClientError } from './_lib/client-error.js'
 
 type NoticeRow = {
   id: number
@@ -160,6 +161,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (isClientError(request)) return clientError(request)
   const gate = await signedIn(request)
   if (gate.ok === false) return gate.error
 
