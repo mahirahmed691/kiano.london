@@ -8,6 +8,8 @@ export function NotFoundPage() {
     title: 'This room is empty — Kiano London',
     description: 'This page does not exist on the Kiano London website.',
     path: '/404',
+    // The server answers 200 for every route (SPA rewrite), so keep unknown URLs out of the index.
+    robots: 'noindex, follow',
   })
 
   return (

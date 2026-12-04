@@ -65,3 +65,31 @@ test('titles are 30–60 characters and descriptions 70–100 on every indexable
   }
   assert.deepEqual(problems, [])
 })
+
+test('product offers carry shipping and returns that match checkout', async () => {
+  const { shippingCountries, deliveryOptions } = await import('../src/data/shipping.ts')
+  const { transitDays } = await import('../src/lib/offer-policies.ts')
+  assert.deepEqual(transitDays('2–3 working days once sent'), [2, 3])
+  assert.deepEqual(transitDays('next working day once sent'), [1, 1])
+
+  const html = renderStaticPage(indexHtml, '/shop/urban-emirati-black', builtAt)
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]!))
+  const nodes = blocks.flatMap((b) => [b, ...(b['@graph'] ?? [])])
+  const offer = nodes.find((n) => n['@type'] === 'Product')?.offers
+  assert.ok(offer, 'product offer')
+
+  // Every country checkout ships to has every option it is offered, at the price it is charged.
+  for (const { code } of shippingCountries) {
+    for (const option of deliveryOptions(code)) {
+      const hit = offer.shippingDetails.find(
+        (d: any) =>
+          d.shippingRate.value === (option.pence / 100).toFixed(2) &&
+          d.shippingDestination.some((r: any) => r.addressCountry === code),
+      )
+      assert.ok(hit, `${code} ${option.id}`)
+    }
+  }
+  const uk = offer.hasMerchantReturnPolicy.find((p: any) => p.applicableCountry === 'GB')
+  assert.equal(uk.merchantReturnDays, 14)
+  assert.equal(uk.returnFees, 'https://schema.org/FreeReturn')
+})
