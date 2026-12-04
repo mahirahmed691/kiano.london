@@ -1,0 +1,66 @@
+/**
+ * Build-time HTML for crawlers without JavaScript. Run: npm test (Node 22+, no install).
+ */
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import test from 'node:test'
+
+import { fileFor, renderStaticPage, staticRoutes } from '../src/lib/static-pages.ts'
+
+const root = join(import.meta.dirname, '..')
+const indexHtml = readFileSync(join(root, 'index.html'), 'utf8')
+const routes = staticRoutes(readFileSync(join(root, 'public/sitemap.xml'), 'utf8'))
+const builtAt = '2026-12-04T17:00:00.000Z'
+
+test('routes come from the sitemap, canonical only', () => {
+  assert.ok(routes.includes('/'))
+  assert.ok(routes.includes('/shop'))
+  assert.ok(routes.includes('/shop/urban-emirati-black'))
+  assert.equal(new Set(routes.map(fileFor)).size, routes.length)
+})
+
+test('every page has its own title, canonical, h1 and schema', () => {
+  const titles = new Set<string>()
+  for (const route of routes) {
+    const html = renderStaticPage(indexHtml, route, builtAt)
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1]
+    assert.ok(title, route)
+    titles.add(title)
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://www.kiano.london${route === '/' ? '/' : route}"`))
+    assert.equal(html.match(/<h1>/g)?.length, 1, `${route}: one h1`)
+    const ld = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1]
+    assert.ok(ld, `${route}: JSON-LD`)
+    const graph = JSON.parse(ld)['@graph'] as { '@type': string; dateModified?: string }[]
+    assert.equal(graph.find((n) => n['@type'] === 'WebPage')?.dateModified, builtAt)
+  }
+  assert.equal(titles.size, routes.length, 'titles are unique')
+})
+
+test('product pages carry a Product with a GBP offer', () => {
+  const html = renderStaticPage(indexHtml, '/shop/urban-emirati-black', builtAt)
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]!)
+  const product = ld['@graph'].find((n: { '@type': string }) => n['@type'] === 'Product')
+  assert.equal(product.offers.priceCurrency, 'GBP')
+  assert.equal(product.offers.price, '79.00')
+  assert.match(html, /<h1>Urban Emirati in Black<\/h1>/)
+})
+
+test('the static copy is hidden whenever JavaScript runs', () => {
+  assert.match(indexHtml, /root\.classList\.add\('kl-js'\)/)
+  assert.match(indexHtml, /\.kl-js \.kl-static \{ display: none; \}/)
+  // The class must be set before #root is parsed.
+  assert.ok(indexHtml.indexOf("classList.add('kl-js')") < indexHtml.indexOf('<div id="root">'))
+})
+
+test('titles are 30–60 characters and descriptions 70–160 on every indexable page', async () => {
+  const { getShareMeta } = await import('../src/lib/share.ts')
+  const problems: string[] = []
+  for (const route of routes) {
+    const { title, description } = getShareMeta(route)
+    if (title.length < 30 || title.length > 60) problems.push(`${route} title ${title.length}: ${title}`)
+    if (description.length < 70 || description.length > 160)
+      problems.push(`${route} description ${description.length}`)
+  }
+  assert.deepEqual(problems, [])
+})

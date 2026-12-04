@@ -24,6 +24,7 @@ export function CraftsmanshipDetailsPage() {
         title="In detail."
         minHeight="page"
         quiet
+        captionHeading
         priority
       />
 
@@ -31,7 +32,7 @@ export function CraftsmanshipDetailsPage() {
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <Eyebrow>An editorial of four</Eyebrow>
-            <Display as="h1" className="mt-4 text-4xl md:text-5xl">
+            <Display as="h2" className="mt-4 text-4xl md:text-5xl">
               Seam, stitch, fastening, the unseen.
             </Display>
             <Body className="mx-auto mt-6">

@@ -37,6 +37,7 @@ export function StillsPage() {
         imageAlt={week.alt}
         objectPosition={week.objectPosition}
         quiet
+        captionHeading
         priority
         kicker="Lookbook · this week"
         title={week.name}
@@ -48,7 +49,7 @@ export function StillsPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <Eyebrow>This week{week.place ? ` · ${week.place}` : ''}</Eyebrow>
-              <Display as="h1" className="mt-4 text-4xl md:text-5xl lg:text-6xl">
+              <Display as="h2" className="mt-4 text-4xl md:text-5xl lg:text-6xl">
                 The lookbook.
               </Display>
               <p className="mt-5 text-[0.68rem] uppercase tracking-[0.42em] text-ink/55">

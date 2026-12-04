@@ -51,9 +51,10 @@ export function PieceHero({
             aria-hidden="true"
           />
           <div className="copy-in pointer-events-none absolute bottom-[6.75rem] left-5 z-10 text-left text-ivory md:right-8 md:bottom-9 md:left-auto md:text-right">
-            <p className="font-display text-3xl font-light leading-tight tracking-[-0.01em] md:text-4xl">
+            {/* The page's h1: first on the page and visible on arrival. */}
+            <h1 className="font-display text-3xl font-light leading-tight tracking-[-0.01em] md:text-4xl">
               {name}
-            </p>
+            </h1>
             {price ? (
               <p className="mt-1 text-[11px] uppercase tracking-[0.28em] text-ivory/85">{price}</p>
             ) : null}

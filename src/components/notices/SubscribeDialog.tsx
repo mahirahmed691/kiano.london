@@ -3,6 +3,7 @@ import { WovenLabel } from '@/components/brand/WovenLabel'
 import { SubscribeForm } from '@/components/notices/SubscribeForm'
 import { Body, Display, Eyebrow } from '@/components/ui/Heading'
 import { Img } from '@/components/ui/Img'
+import { useLazyMount } from '@/lib/useLazyMount'
 
 type Props = {
   open: boolean
@@ -28,20 +29,23 @@ export function SubscribeDialog({ open, onClose }: Props) {
     }
   }, [open, onClose])
 
+  const { mounted, shown } = useLazyMount(open)
+  if (!mounted) return null
+
   return (
     <div
-      className={`fixed inset-0 z-[58] ${open ? 'visible' : 'pointer-events-none invisible'}`}
+      className={`fixed inset-0 z-[58] ${shown ? 'visible' : 'pointer-events-none invisible'}`}
     >
       <button
         type="button"
         aria-label="Close the list"
-        className={`absolute inset-0 bg-night/45 transition-opacity duration-500 ${open ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 bg-night/45 transition-opacity duration-500 ${shown ? 'opacity-100' : 'opacity-0'}`}
         onClick={onClose}
       />
       <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-[var(--app-tab,0px)] md:items-center md:p-8 md:pb-8">
         <div
           className={`pointer-events-auto max-h-[92svh] w-full overflow-y-auto border-t border-rule bg-ivory text-ink transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:w-[min(52rem,calc(100vw-3rem))] md:border ${
-            open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+            shown ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
           role="dialog"
           aria-modal="true"
