@@ -23,6 +23,8 @@ type Props = {
   quiet?: boolean
   /** Make the caption title the page's h1 (quiet heroes only). */
   captionHeading?: boolean
+  /** Hidden lead for the caption heading (see StillCaption titleLead). */
+  titleLead?: string
 }
 
 const heightClass = {
@@ -48,6 +50,7 @@ export function Hero({
   priority = false,
   quiet = false,
   captionHeading = false,
+  titleLead,
 }: Props) {
   const hasCopy = Boolean(kicker || title || subtitle || children)
   const plateCaption = quiet && Boolean(kicker || title)
@@ -81,6 +84,7 @@ export function Hero({
           to={captionTo}
           label={captionLabel}
           titleAs={captionHeading ? 'h1' : 'p'}
+          titleLead={titleLead}
         >
           {captionCta ? (
             <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-ivory/90">

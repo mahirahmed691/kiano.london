@@ -38,6 +38,7 @@ export function StillsPage() {
         objectPosition={week.objectPosition}
         quiet
         captionHeading
+        titleLead="The lookbook:"
         priority
         kicker="Lookbook · this week"
         title={week.name}
