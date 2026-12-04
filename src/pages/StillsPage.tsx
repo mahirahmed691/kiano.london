@@ -52,7 +52,7 @@ export function StillsPage() {
               <Display as="h2" className="mt-4 text-4xl md:text-5xl lg:text-6xl">
                 The lookbook.
               </Display>
-              <p className="mt-5 text-[0.68rem] uppercase tracking-[0.42em] text-ink/55">
+              <p className="mt-5 text-[0.68rem] uppercase tracking-[0.42em] text-ink/65">
                 {site.lockup}
               </p>
             </Reveal>
@@ -157,7 +157,7 @@ export function StillsPage() {
                         </Body>
                       ))}
                       {copy.mark ? (
-                        <p className="mt-5 text-[0.68rem] uppercase tracking-[0.42em] text-ink/55">
+                        <p className="mt-5 text-[0.68rem] uppercase tracking-[0.42em] text-ink/65">
                           {copy.mark}
                         </p>
                       ) : null}
