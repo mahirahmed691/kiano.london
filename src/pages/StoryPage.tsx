@@ -23,6 +23,7 @@ export function StoryPage() {
         title="The house."
         minHeight="screen"
         quiet
+        captionHeading
         priority
       />
 
@@ -35,7 +36,7 @@ export function StoryPage() {
             imageOn="right"
           >
             <Eyebrow>{site.established}</Eyebrow>
-            <Display as="h1" className="mt-4 text-4xl md:text-5xl">
+            <Display as="h2" className="mt-4 text-4xl md:text-5xl">
               Founded for those who preferred to be well dressed rather than noticed.
             </Display>
             <Body className="mt-6">

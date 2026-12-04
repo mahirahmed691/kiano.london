@@ -37,6 +37,7 @@ export function ScentPage() {
         title="The Scent."
         minHeight="screen"
         quiet
+        captionHeading
         priority
       />
 
