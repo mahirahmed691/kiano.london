@@ -74,7 +74,7 @@ export const products: Product[] = [
     mill: 'Cotton viscose mix',
     price: '£79',
     pricePence: 7900,
-    image: '/images/jubbah-black-rn.jpg',
+    image: '/images/jubbah-black-hq.jpg',
     imageAlt: 'Urban Emirati in black, worn at full length.',
     objectPosition: 'center 12%',
     featured: true,
@@ -90,12 +90,12 @@ export const products: Product[] = [
     leadTime,
     gallery: [
       {
-        src: '/images/jubbah-black-rn.jpg',
+        src: '/images/jubbah-black-hq.jpg',
         alt: 'Urban Emirati in black, worn at full length.',
         objectPosition: 'center 12%',
       },
       {
-        src: '/images/jubbah-black-02-rn.jpg',
+        src: '/images/jubbah-black-02-hq.jpg',
         alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
       },
       {
@@ -117,7 +117,7 @@ export const products: Product[] = [
     mill: 'Cotton viscose mix',
     price: '£79',
     pricePence: 7900,
-    image: '/images/jubbah-sand-rn.jpg',
+    image: '/images/jubbah-sand-hq.jpg',
     imageAlt: 'Urban Emirati in cream, worn at full length in a sunlit plaster room.',
     objectPosition: 'center 8%',
     featured: true,
@@ -133,7 +133,7 @@ export const products: Product[] = [
     leadTime,
     gallery: [
       {
-        src: '/images/jubbah-sand-rn.jpg',
+        src: '/images/jubbah-sand-hq.jpg',
         alt: 'Urban Emirati in cream, worn at full length in a sunlit plaster room.',
         objectPosition: 'center 8%',
       },
@@ -155,7 +155,7 @@ export const products: Product[] = [
     mill: 'Cotton viscose mix',
     price: '£79',
     pricePence: 7900,
-    image: '/images/jubbah-charcoal-rn.jpg',
+    image: '/images/jubbah-charcoal-hq.jpg',
     imageAlt: 'Urban Emirati in stone grey, worn at full length.',
     objectPosition: 'center 10%',
     featured: true,
@@ -171,16 +171,16 @@ export const products: Product[] = [
     leadTime,
     gallery: [
       {
-        src: '/images/jubbah-charcoal-rn.jpg',
+        src: '/images/jubbah-charcoal-hq.jpg',
         alt: 'Urban Emirati in stone grey, worn at full length.',
         objectPosition: 'center 10%',
       },
       {
-        src: '/images/jubbah-charcoal-02-rn.jpg',
+        src: '/images/jubbah-charcoal-02-hq.jpg',
         alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
       },
       {
-        src: '/images/jubbah-charcoal-cloth-rn.jpg',
+        src: '/images/jubbah-charcoal-cloth-hq.jpg',
         alt: 'Cotton viscose mix in the piece, before it is cut.',
       },
     ],

@@ -83,148 +83,174 @@
     ],
     "width": 1376
   },
-  "/images/jubbah-black-02-rn.jpg": {
-    "height": 1264,
+  "/images/jubbah-black-02-hq.jpg": {
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/jubbah-black-02.jpg": {
-    "height": 1264,
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
-  "/images/jubbah-black-rn.jpg": {
-    "height": 1264,
+  "/images/jubbah-black-hq.jpg": {
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/jubbah-black.jpg": {
-    "height": 1264,
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
-  "/images/jubbah-charcoal-02-rn.jpg": {
-    "height": 1264,
+  "/images/jubbah-charcoal-02-hq.jpg": {
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/jubbah-charcoal-02.jpg": {
-    "height": 1264,
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
-  "/images/jubbah-charcoal-cloth-rn.jpg": {
-    "height": 1264,
+  "/images/jubbah-charcoal-cloth-hq.jpg": {
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/jubbah-charcoal-cloth.jpg": {
-    "height": 1264,
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
-  "/images/jubbah-charcoal-rn.jpg": {
-    "height": 1264,
+  "/images/jubbah-charcoal-hq.jpg": {
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/jubbah-charcoal.jpg": {
-    "height": 1264,
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/jubbah-sand-02.jpg": {
-    "height": 1264,
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
-  "/images/jubbah-sand-rn.jpg": {
-    "height": 1264,
+  "/images/jubbah-sand-hq.jpg": {
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/jubbah-sand.jpg": {
-    "height": 1264,
+    "height": 2528,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      848
+      1080,
+      1440,
+      1696
     ],
-    "width": 848
+    "width": 1696
   },
   "/images/kiano-lockup-mark.png": {
     "height": 351,
