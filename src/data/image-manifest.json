@@ -139,6 +139,20 @@
     ],
     "width": 2560
   },
+  "/images/jubbah-charcoal-02-4k.jpg": {
+    "height": 3816,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "width": 2560
+  },
   "/images/jubbah-charcoal-02-hq.jpg": {
     "height": 2528,
     "png": [],
@@ -153,7 +167,7 @@
     "width": 1696
   },
   "/images/jubbah-charcoal-02.jpg": {
-    "height": 2528,
+    "height": 3816,
     "png": [],
     "webp": [
       240,
@@ -161,9 +175,24 @@
       768,
       1080,
       1440,
-      1696
+      1920,
+      2560
     ],
-    "width": 1696
+    "width": 2560
+  },
+  "/images/jubbah-charcoal-4k.jpg": {
+    "height": 3816,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "width": 2560
   },
   "/images/jubbah-charcoal-cloth-4k.jpg": {
     "height": 3816,
@@ -207,7 +236,7 @@
     "width": 1696
   },
   "/images/jubbah-charcoal.jpg": {
-    "height": 2528,
+    "height": 3816,
     "png": [],
     "webp": [
       240,
@@ -215,9 +244,10 @@
       768,
       1080,
       1440,
-      1696
+      1920,
+      2560
     ],
-    "width": 1696
+    "width": 2560
   },
   "/images/jubbah-sand-02.jpg": {
     "height": 3813,

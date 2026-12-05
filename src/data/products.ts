@@ -155,7 +155,7 @@ export const products: Product[] = [
     mill: 'Cotton viscose mix',
     price: '£79',
     pricePence: 7900,
-    image: '/images/jubbah-charcoal-hq.jpg',
+    image: '/images/jubbah-charcoal-4k.jpg',
     imageAlt: 'Urban Emirati in stone grey, worn at full length.',
     objectPosition: 'center 10%',
     featured: true,
@@ -171,12 +171,12 @@ export const products: Product[] = [
     leadTime,
     gallery: [
       {
-        src: '/images/jubbah-charcoal-hq.jpg',
+        src: '/images/jubbah-charcoal-4k.jpg',
         alt: 'Urban Emirati in stone grey, worn at full length.',
         objectPosition: 'center 10%',
       },
       {
-        src: '/images/jubbah-charcoal-02-hq.jpg',
+        src: '/images/jubbah-charcoal-02-4k.jpg',
         alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
       },
       {

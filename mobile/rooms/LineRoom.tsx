@@ -42,7 +42,7 @@ const shopLooks = [
     colour: 'Stone Grey' as const,
   },
   {
-    src: '/images/jubbah-charcoal-02-hq.jpg',
+    src: '/images/jubbah-charcoal-02-4k.jpg',
     alt: 'Urban Emirati in stone grey walking: ankle hem, concealed placket.',
     kicker: 'Stone Grey',
     name: 'Urban Emirati',
@@ -67,7 +67,7 @@ const collectionLooks = [
     colour: 'Cream' as const,
   },
   {
-    src: '/images/jubbah-charcoal-02-hq.jpg',
+    src: '/images/jubbah-charcoal-02-4k.jpg',
     alt: 'Urban Emirati in stone grey walking: ankle hem, concealed placket.',
     objectPosition: 'center 18%',
     kicker: 'Stone Grey',

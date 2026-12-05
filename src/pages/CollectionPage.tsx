@@ -112,7 +112,7 @@ export function CollectionPage() {
               colour: 'Cream',
             },
             {
-              src: '/images/jubbah-charcoal-02-hq.jpg',
+              src: '/images/jubbah-charcoal-02-4k.jpg',
               alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
               objectPosition: 'center 18%',
               kicker: 'Stone Grey',
