@@ -126,10 +126,10 @@ export const instagramPlates: readonly InstagramPlate[] = [
     id: 'jubbah-charcoal',
     kind: 'carousel',
     name: 'Urban Emirati in Stone Grey',
-    src: '/images/jubbah-charcoal-hq.jpg',
+    src: '/images/jubbah-charcoal-4k.jpg',
     children: [
       {
-        src: '/images/jubbah-charcoal-02-hq.jpg',
+        src: '/images/jubbah-charcoal-02-4k.jpg',
         alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
         objectPosition: 'center 18%',
       },

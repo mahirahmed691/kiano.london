@@ -110,7 +110,7 @@ export function ShopPage() {
               colour: 'Stone Grey',
             },
             {
-              src: '/images/jubbah-charcoal-02-hq.jpg',
+              src: '/images/jubbah-charcoal-02-4k.jpg',
               alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
               kicker: 'Stone Grey',
               name: 'Urban Emirati',

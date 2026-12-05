@@ -205,7 +205,7 @@ function tillMark() {
             var stills = {
               'jubbah-black': '/images/jubbah-black-4k.jpg',
               'jubbah-sand': '/images/jubbah-sand-4k.jpg',
-              'jubbah-charcoal': '/images/jubbah-charcoal-hq.jpg',
+              'jubbah-charcoal': '/images/jubbah-charcoal-4k.jpg',
             };
             if (id && stills[id]) {
               src = stills[id];
