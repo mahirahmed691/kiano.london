@@ -30,9 +30,9 @@ export function ShopPage() {
   return (
     <>
       <Hero
-        image="/images/jubbah-sand-02.jpg"
-        imageAlt="Urban Emirati in cream at rest, the cloth to the ankle."
-        objectPosition="center 22%"
+        image="/images/jubbah-sand-rn.jpg"
+        imageAlt="Urban Emirati in cream: collarless round neck, hem to the ankle."
+        objectPosition="center 18%"
         kicker="The outer garment"
         title="The Shop."
         minHeight="screen"

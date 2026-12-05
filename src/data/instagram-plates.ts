@@ -101,9 +101,9 @@ export const instagramPlates: readonly InstagramPlate[] = [
     src: '/images/jubbah-sand-rn.jpg',
     children: [
       {
-        src: '/images/jubbah-sand-02.jpg',
-        alt: 'Urban Emirati in cream at rest: the cloth draped to the ankle.',
-        objectPosition: 'center 18%',
+        src: '/images/cloth-giza.jpg',
+        alt: 'Cotton viscose mix in cream, close to the cloth.',
+        objectPosition: 'center 50%',
       },
     ],
     caption: 'Urban Emirati in cream. More air through the chest than the thobe.\n\nkiano.london',

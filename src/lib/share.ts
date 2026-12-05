@@ -28,8 +28,8 @@ const pages: Record<string, PageMeta> = {
     title: 'Shop the Urban Emirati — Kiano London',
     description: 'Shop the Urban Emirati in stone grey, cream and black. Sizes 52 to 60, made to order.',
     path: '/shop',
-    image: '/images/jubbah-sand-02.jpg',
-    imageAlt: 'Urban Emirati in cream, hem to the ankle.',
+    image: '/images/jubbah-sand-rn.jpg',
+    imageAlt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
   },
   '/collection': {
     title: 'The Collection: Urban Emirati Garments — Kiano London',

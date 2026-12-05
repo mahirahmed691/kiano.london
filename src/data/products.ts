@@ -138,10 +138,6 @@ export const products: Product[] = [
         objectPosition: 'center 8%',
       },
       {
-        src: '/images/jubbah-sand-02.jpg',
-        alt: 'Urban Emirati in cream at rest: the cloth draped to the ankle.',
-      },
-      {
         src: '/images/cloth-giza.jpg',
         alt: 'Cotton viscose mix in the piece, lightweight.',
       },
