@@ -27,14 +27,14 @@ type Props = HouseNav & {
 
 const shopLooks = [
   {
-    src: '/images/jubbah-black-02.jpg',
+    src: '/images/jubbah-black-02-rn.jpg',
     alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
     kicker: 'Black',
     name: 'Urban Emirati',
     colour: 'Black' as const,
   },
   {
-    src: '/images/jubbah-charcoal-cloth.jpg',
+    src: '/images/jubbah-charcoal-cloth-rn.jpg',
     alt: 'Cotton viscose mix for the garment, still in the piece.',
     objectPosition: 'center 40%',
     kicker: 'The cloth',
@@ -42,7 +42,7 @@ const shopLooks = [
     colour: 'Stone Grey' as const,
   },
   {
-    src: '/images/jubbah-charcoal-02.jpg',
+    src: '/images/jubbah-charcoal-02-rn.jpg',
     alt: 'Urban Emirati in stone grey walking: ankle hem, concealed placket.',
     kicker: 'Stone Grey',
     name: 'Urban Emirati',
@@ -52,7 +52,7 @@ const shopLooks = [
 
 const collectionLooks = [
   {
-    src: '/images/jubbah-black-02.jpg',
+    src: '/images/jubbah-black-02-rn.jpg',
     alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
     kicker: 'Black',
     name: 'Urban Emirati',
@@ -67,7 +67,7 @@ const collectionLooks = [
     colour: 'Cream' as const,
   },
   {
-    src: '/images/jubbah-charcoal-02.jpg',
+    src: '/images/jubbah-charcoal-02-rn.jpg',
     alt: 'Urban Emirati in stone grey walking: ankle hem, concealed placket.',
     objectPosition: 'center 18%',
     kicker: 'Stone Grey',
@@ -101,7 +101,7 @@ export function LineRoom({
       onOverlay={onOverlay}
     >
       <HouseStill
-        src={collection ? '/images/jubbah-sand.jpg' : '/images/jubbah-sand-02.jpg'}
+        src={collection ? '/images/jubbah-sand-rn.jpg' : '/images/jubbah-sand-02.jpg'}
         alt="Urban Emirati in cream at rest, the cloth to the ankle."
         objectPosition={collection ? 'center 8%' : 'center 22%'}
         kicker={collection ? 'The line' : 'The outer garment'}
