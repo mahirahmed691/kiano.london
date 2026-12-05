@@ -59,9 +59,9 @@ const collectionLooks = [
     colour: 'Black' as const,
   },
   {
-    src: '/images/jubbah-sand-02.jpg',
-    alt: 'Urban Emirati in cream at rest: the cloth draped to the ankle.',
-    objectPosition: 'center 18%',
+    src: '/images/jubbah-sand-rn.jpg',
+    alt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
+    objectPosition: 'center 8%',
     kicker: 'Cream',
     name: 'Urban Emirati',
     colour: 'Cream' as const,
@@ -101,9 +101,9 @@ export function LineRoom({
       onOverlay={onOverlay}
     >
       <HouseStill
-        src={collection ? '/images/jubbah-sand-rn.jpg' : '/images/jubbah-sand-02.jpg'}
-        alt="Urban Emirati in cream at rest, the cloth to the ankle."
-        objectPosition={collection ? 'center 8%' : 'center 22%'}
+        src="/images/jubbah-sand-rn.jpg"
+        alt="Urban Emirati in cream: collarless round neck, hem to the ankle."
+        objectPosition={collection ? 'center 8%' : 'center 18%'}
         kicker={collection ? 'The line' : 'The outer garment'}
         title={collection ? 'The Collection.' : 'The Shop.'}
         height={roomHeight}

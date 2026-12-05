@@ -194,15 +194,15 @@
     "width": 848
   },
   "/images/jubbah-sand-02.jpg": {
-    "height": 1536,
+    "height": 1264,
     "png": [],
     "webp": [
       240,
       480,
       768,
-      1024
+      848
     ],
-    "width": 1024
+    "width": 848
   },
   "/images/jubbah-sand-rn.jpg": {
     "height": 1264,

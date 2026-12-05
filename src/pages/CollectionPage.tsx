@@ -104,9 +104,9 @@ export function CollectionPage() {
               colour: 'Black',
             },
             {
-              src: '/images/jubbah-sand-02.jpg',
-              alt: 'Urban Emirati in cream at rest: the cloth draped to the ankle.',
-              objectPosition: 'center 18%',
+              src: '/images/jubbah-sand-rn.jpg',
+              alt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
+              objectPosition: 'center 8%',
               kicker: 'Cream',
               name: 'Urban Emirati',
               colour: 'Cream',
