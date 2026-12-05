@@ -61,7 +61,7 @@ export const processSteps: ProcessStep[] = [
     summary:
       'The square mark is set at the nape, in the cloth of the piece. Size sewn in separately. Care at the side seam. The last press is as considered as the first cut.',
     image: '/images/stitch-buttonhole.jpg',
-    imageAlt: 'The finish of a placket, close to the cloth.',
+    imageAlt: 'The finish of the front opening, close to the cloth.',
   },
 ]
 
@@ -92,9 +92,9 @@ export const stitchStudies: StitchStudy[] = [
   {
     id: 'stitch',
     title: 'The stitch',
-    note: 'Work at the collar, so the neck holds.',
+    note: 'Work at the neckline, so the round neck holds.',
     image: '/images/stitch-pad.jpg',
-    imageAlt: 'Stitching on the collar stand, rows following the neck.',
+    imageAlt: 'Rows of hand stitching through cloth, following the line of the neck.',
   },
   {
     id: 'seam',
@@ -106,14 +106,14 @@ export const stitchStudies: StitchStudy[] = [
   {
     id: 'fastening',
     title: 'The fastening',
-    note: 'Closures set into the placket, never sitting on it.',
+    note: 'Small ball buttons in the same cloth, along a fine line.',
     image: '/images/stitch-buttonhole.jpg',
-    imageAlt: 'A buttonhole set into the placket, the stitch catching the light.',
+    imageAlt: 'A fastening worked into the front opening, the stitch catching the light.',
   },
   {
     id: 'pocket',
     title: 'The pocket',
-    note: 'A concealed interior pocket that does not break the silhouette.',
+    note: 'Pockets set into the side seams, so the line does not break.',
     image: '/images/concealed-pocket.jpg',
     imageAlt: 'A concealed interior pocket set into the lining of a garment.',
   },
@@ -137,8 +137,8 @@ export const detailSections: DetailSection[] = [
     kicker: '02 — The stitch',
     title: 'The neck',
     copy: [
-      'The collar stand is worked so the neck holds after a day’s wear. The stitches are not decorative. They keep the stand from collapsing.',
-      'A fused collar is quicker. It is also why so many garments look tired by the third season.',
+      'The round neck is faced and stitched so it keeps its line after a day’s wear. Nothing stands up. Nothing collapses.',
+      'A collarless neck has nowhere to hide. The work is in the facing, not on show.',
     ],
     image: '/images/cloth-dust.jpg',
     imageAlt: 'Cloth and a needle, the stitch of the column.',
@@ -147,13 +147,13 @@ export const detailSections: DetailSection[] = [
   {
     id: 'fastening',
     kicker: '03 — The fastening',
-    title: 'The concealed placket',
+    title: 'The ball-button front',
     copy: [
-      'From a few paces the garment reads as a single column of cloth. The closures sit inside the placket, not on it.',
+      'A fine opening runs from the neck to mid-chest, closed with small ball buttons in the same cloth. From a few paces the front reads as a single line.',
       'It is the modest line: nothing announced, everything in place.',
     ],
     image: '/images/stitch-buttonhole.jpg',
-    imageAlt: 'A buttonhole set into the placket, never sitting on it.',
+    imageAlt: 'A fastening at the front opening, close to the cloth.',
     imagePosition: 'right',
   },
   {

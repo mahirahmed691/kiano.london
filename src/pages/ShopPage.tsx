@@ -111,7 +111,7 @@ export function ShopPage() {
             },
             {
               src: '/images/jubbah-charcoal-02.jpg',
-              alt: 'Urban Emirati in stone grey walking: ankle hem, concealed placket.',
+              alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
               kicker: 'Stone Grey',
               name: 'Urban Emirati',
               colour: 'Stone Grey',

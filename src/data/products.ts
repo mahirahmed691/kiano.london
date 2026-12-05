@@ -79,11 +79,11 @@ export const products: Product[] = [
     objectPosition: 'center 12%',
     featured: true,
     description:
-      'Urban Emirati in black: cotton viscose mix, lightweight. A modest column with more air through the chest than the thobe. Band collar, concealed placket, hem to the ankle. Cut from the house block in five sizes.',
+      'Urban Emirati in black: cotton viscose mix, lightweight. A modest column with more air through the chest than the thobe. Collarless round neck, a fine front opening closed with small ball buttons in the same cloth, side-seam pockets, hem to the ankle. Cut from the house block in five sizes.',
     details: [
       'The outer garment. Worn alone, or over a thobe.',
       'Cotton viscose mix, lightweight.',
-      'Band collar. Concealed placket. Hem to the ankle.',
+      'Collarless round neck. Ball-button front. Side-seam pockets. Hem to the ankle.',
       napeFinish,
     ],
     composition: 'Cotton viscose mix. Lightweight.',
@@ -126,7 +126,7 @@ export const products: Product[] = [
     details: [
       'The outer garment. Worn alone, or over a thobe.',
       'Cotton viscose mix, lightweight.',
-      'Band collar. Concealed placket. Hem to the ankle.',
+      'Collarless round neck. Ball-button front. Side-seam pockets. Hem to the ankle.',
       napeFinish,
     ],
     composition: 'Cotton viscose mix. Lightweight.',
@@ -168,7 +168,7 @@ export const products: Product[] = [
     details: [
       'The outer garment. Worn alone, or over a thobe.',
       'Cotton viscose mix, lightweight.',
-      'Band collar. Concealed placket. Hem to the ankle.',
+      'Collarless round neck. Ball-button front. Side-seam pockets. Hem to the ankle.',
       napeFinish,
     ],
     composition: 'Cotton viscose mix. Lightweight.',
@@ -181,7 +181,7 @@ export const products: Product[] = [
       },
       {
         src: '/images/jubbah-charcoal-02.jpg',
-        alt: 'Urban Emirati in stone grey walking: ankle hem, concealed placket.',
+        alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
       },
       {
         src: '/images/jubbah-charcoal-cloth.jpg',

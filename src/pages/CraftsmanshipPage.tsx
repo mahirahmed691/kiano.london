@@ -43,7 +43,7 @@ export function CraftsmanshipPage() {
             </Display>
             <Body className="mt-6">
               {creedSpoken} Cloth. Pattern. Stitch. Finish. Every piece is built in that
-              order. We do not fuse a collar because it is faster. The methods are kept
+              order. We do not fuse a neckline because it is faster. The methods are kept
               because they still make a better garment. {creedIntent}
             </Body>
             <div className="mt-8">
@@ -138,7 +138,7 @@ export function CraftsmanshipPage() {
               A closer look at the making.
             </Display>
             <Body className="mt-6">
-              The seam, the neck, the concealed placket, the nape. Four details that
+              The seam, the neck, the ball-button front, the nape. Four details that
               decide whether a piece is still itself a decade later. {creedMotto}
             </Body>
             <div className="mt-8">

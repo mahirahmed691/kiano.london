@@ -81,8 +81,8 @@ export function HomePage() {
                 made to order and sent from the UK within two weeks.
               </Lead>
               <Body className="mt-8">
-                A band collar, a concealed placket, a hem to the ankle, and more room through
-                the chest. Worn alone, or over a thobe.
+                A collarless round neck, a ball-button front, side-seam pockets, a hem to the
+                ankle, and more room through the chest. Worn alone, or over a thobe.
               </Body>
               <div className="mt-10 flex flex-wrap items-center gap-8">
                 <Button to="/shop">Shop the Urban Emirati</Button>
@@ -114,7 +114,7 @@ export function HomePage() {
           <Img
             src="/images/stitch-pad.jpg"
             sizes="100vw"
-            alt="Stitching through the collar stand."
+            alt="Hand stitching through cloth, close up."
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: 'center 40%' }}
             loading="lazy"

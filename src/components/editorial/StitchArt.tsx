@@ -20,16 +20,16 @@ const plates = [
   {
     id: 'pad',
     title: 'Pad stitch',
-    caption: 'Rows of hand stitches through the canvas. They shape the collar, then vanish.',
+    caption: 'Rows of hand stitches through the facing. They hold the round neck, then vanish.',
     src: '/images/stitch-pad.jpg',
-    alt: 'Pad stitching on collar canvas, rows of espresso thread following the stand.',
+    alt: 'Hand stitching through cloth, rows of espresso thread following the neck.',
   },
   {
     id: 'keyhole',
-    title: 'The buttonhole',
-    caption: 'The stitch around the opening. The purl sits proud of the cloth.',
+    title: 'The fastening',
+    caption: 'The stitch around each fastening. It sits proud of the cloth.',
     src: '/images/stitch-buttonhole.jpg',
-    alt: 'A buttonhole set into the placket, the stitch catching the light.',
+    alt: 'A fastening worked into the front opening, the stitch catching the light.',
   },
 ] as const
 
@@ -41,7 +41,7 @@ export function StitchArt() {
         <Display className="mt-4 text-4xl md:text-5xl">Stitch, seam, and the hand.</Display>
         <Body className="mt-6">
           A garment is a column of cloth. The art is what holds it: a seam that does
-          not show, a stitch that shapes the neck, a placket that closes without
+          not show, a stitch that holds the neck, a front that closes without
           announcing itself.
         </Body>
       </Reveal>
