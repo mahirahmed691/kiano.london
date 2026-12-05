@@ -47,7 +47,7 @@ export function StoryPage() {
             <Body className="mt-4">
               The name is Kiano London. It is not a translation, and not a legend taken
               from elsewhere. London is the house. The silhouette stays the same: ankle,
-              shoulder, placket concealed.
+              shoulder, a round neck.
             </Body>
           </EditorialSplit>
         </Container>
@@ -96,7 +96,7 @@ export function StoryPage() {
                 <h3 className="font-display text-3xl font-light md:text-4xl">Craftsmanship</h3>
                 <Body className="mt-5">
                   Ready-to-wear follows the same methods as commission work: felled
-                  seams, pad-stitched collars, a finish from the inside. The difference is only time.
+                  seams, a faced and stitched neck, a finish from the inside. The difference is only time.
                 </Body>
               </Reveal>
               <Reveal delay={140} className="pt-10">

@@ -190,7 +190,7 @@ function CraftPanel({ onNavigate }: { onNavigate: () => void }) {
             <Img
               src="/images/stitch-pad.jpg"
               sizes="(min-width: 1024px) 33vw, 100vw"
-              alt="Stitching through the collar stand."
+              alt="Hand stitching through cloth, close up."
               className="h-full w-full object-cover object-[center_40%]"
             />
           </span>

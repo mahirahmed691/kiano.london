@@ -72,9 +72,9 @@ const pages: Record<string, PageMeta> = {
     imageAlt: 'A needle on charcoal cloth: the stitch that holds the column.',
   },
   '/craftsmanship-details': {
-    title: 'The Making: Seam, Collar and Placket — Kiano London',
+    title: 'The Making: Seam, Neck and Fastening — Kiano London',
     description:
-      'The seam, the neck, the concealed placket and the nape: how the column is built.',
+      'The seam, the round neck, the ball-button front and the cuff: how the column is built.',
     path: '/craftsmanship-details',
     image: '/images/stitch-felled.jpg',
     imageAlt: 'A felled seam at close range.',

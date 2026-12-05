@@ -36,12 +36,12 @@ export const sewnLabels = [
   {
     number: '01',
     title: 'Neck',
-    copy: 'The square mark — the interlocking KK, sewn in the cloth of the piece — set at the nape after the last press.',
+    copy: 'The square mark — the interlocking KK on a small woven tab — set at the cuff after the last press.',
   },
   {
     number: '02',
     title: 'Size',
-    copy: 'A quiet tab, the number only. Sewn in separately, beside the nape, so a tailor can read it.',
+    copy: 'A quiet tab, the number only. Sewn in separately, inside the garment, so a tailor can read it.',
   },
   {
     number: '03',
