@@ -203,9 +203,9 @@ function tillMark() {
             var lines = JSON.parse(localStorage.getItem('kiano.bag') || '[]');
             var id = lines && lines[0] && lines[0].productId;
             var stills = {
-              'jubbah-black': '/images/jubbah-black.jpg',
-              'jubbah-sand': '/images/jubbah-sand.jpg',
-              'jubbah-charcoal': '/images/jubbah-charcoal.jpg',
+              'jubbah-black': '/images/jubbah-black-rn.jpg',
+              'jubbah-sand': '/images/jubbah-sand-rn.jpg',
+              'jubbah-charcoal': '/images/jubbah-charcoal-rn.jpg',
             };
             if (id && stills[id]) {
               src = stills[id];

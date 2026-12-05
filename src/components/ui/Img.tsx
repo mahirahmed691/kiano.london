@@ -14,7 +14,7 @@ type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'srcSet' | 'width' | 
   sizes?: string
 }
 
-/** The optimised variant path for a source in /images, e.g. /images/opt/jubbah-black-480.webp */
+/** The optimised variant path for a source in /images, e.g. /images/opt/jubbah-black-rn-480.webp */
 function variant(src: string, width: number, ext: 'webp' | 'png') {
   const file = src.slice(src.lastIndexOf('/') + 1)
   const stem = file.slice(0, file.lastIndexOf('.'))
