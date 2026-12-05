@@ -30,7 +30,7 @@ export function ShopPage() {
   return (
     <>
       <Hero
-        image="/images/jubbah-sand-hq.jpg"
+        image="/images/jubbah-sand-4k.jpg"
         imageAlt="Urban Emirati in cream: collarless round neck, hem to the ankle."
         objectPosition="center 4%"
         kicker="The outer garment"
@@ -95,14 +95,14 @@ export function ShopPage() {
         <LookbookStrip
           plates={[
             {
-              src: '/images/jubbah-black-02-hq.jpg',
+              src: '/images/jubbah-black-02-4k.jpg',
               alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
               kicker: 'Black',
               name: 'Urban Emirati',
               colour: 'Black',
             },
             {
-              src: '/images/jubbah-charcoal-cloth-hq.jpg',
+              src: '/images/jubbah-charcoal-cloth-4k.jpg',
               alt: 'Cotton viscose mix for the garment, still in the piece.',
               objectPosition: 'center 40%',
               kicker: 'The cloth',
