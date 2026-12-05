@@ -59,7 +59,7 @@ export type Product = {
 }
 
 const napeFinish =
-  'The square mark — the interlocking KK, sewn in the cloth of the piece — is set at the nape. Size sewn in separately. Care at the side seam.'
+  'The square mark — the interlocking KK on a small woven tab — is set at the cuff. Size sewn in separately. Care at the side seam.'
 
 export const products: Product[] = [
   {

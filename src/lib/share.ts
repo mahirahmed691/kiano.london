@@ -74,7 +74,7 @@ const pages: Record<string, PageMeta> = {
   '/craftsmanship-details': {
     title: 'The Making: Seam, Neck and Fastening — Kiano London',
     description:
-      'The seam, the round neck, the ball-button front and the nape: how the column is built.',
+      'The seam, the round neck, the ball-button front and the cuff: how the column is built.',
     path: '/craftsmanship-details',
     image: '/images/stitch-felled.jpg',
     imageAlt: 'A felled seam at close range.',

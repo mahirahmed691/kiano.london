@@ -59,7 +59,7 @@ export const processSteps: ProcessStep[] = [
     number: '04',
     title: 'Finish',
     summary:
-      'The square mark is set at the nape, in the cloth of the piece. Size sewn in separately. Care at the side seam. The last press is as considered as the first cut.',
+      'The square mark is set at the cuff, on a small woven tab. Size sewn in separately. Care at the side seam. The last press is as considered as the first cut.',
     image: '/images/stitch-buttonhole.jpg',
     imageAlt: 'The finish of the front opening, close to the cloth.',
   },
@@ -73,8 +73,8 @@ export const materials: Material[] = [
   },
   {
     name: 'The square mark',
-    origin: 'Nape',
-    copy: 'The interlocking KK, sewn in the cloth of the piece. Thread is ivory. The colour follows the garment.',
+    origin: 'Cuff',
+    copy: 'The interlocking KK on a small woven tab, set at the cuff.',
   },
   {
     name: 'The house block',
@@ -159,13 +159,13 @@ export const detailSections: DetailSection[] = [
   {
     id: 'pocket',
     kicker: '04 — The unseen',
-    title: 'The nape, and the rest',
+    title: 'The cuff, and the rest',
     copy: [
-      'The square mark is sewn in the cloth of the piece and set at the nape. Size is a separate tab. Care sits at the side seam.',
+      'The square mark is a small woven tab set at the cuff. Size is a separate tab. Care sits at the side seam.',
       'Even the parts that remain unseen are made to the same standard. A pocket, if it is cut, should not pull the cloth.',
     ],
     image: '/images/concealed-pocket.jpg',
-    imageAlt: 'The concealed interior of the garment, the mark set by hand.',
+    imageAlt: 'The interior of the garment, finished by hand.',
     imagePosition: 'left',
   },
 ]

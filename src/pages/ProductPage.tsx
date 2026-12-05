@@ -444,12 +444,12 @@ export function ProductPage() {
             <Container>
               <div className="grid gap-16 lg:grid-cols-12">
                 <Reveal className="lg:col-span-4">
-                  <Eyebrow>The nape</Eyebrow>
+                  <Eyebrow>The cuff</Eyebrow>
                   <Display className="mt-4 text-4xl md:text-5xl">The woven mark.</Display>
                   <WovenLabel size="lg" colour={product.colour} className="mt-10" />
                   <p className="mt-8 max-w-sm text-[15px] font-light leading-relaxed text-ink-soft">
-                    The square mark is sewn, not printed — the interlocking KK, in the cloth
-                    of the piece — and set at the nape by hand after the last press. Size is
+                    The square mark is woven, not printed — the interlocking KK on a small
+                    tab — and set at the cuff by hand after the last press. Size is
                     a separate tab. Care sits at the side seam.
                   </p>
                 </Reveal>
