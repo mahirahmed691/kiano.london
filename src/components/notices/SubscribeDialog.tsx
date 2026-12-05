@@ -55,7 +55,7 @@ export function SubscribeDialog({ open, onClose }: Props) {
           <div className="grid md:grid-cols-2">
             <div className="relative hidden bg-ivory-deep md:block">
               <Img
-                src="/images/jubbah-black-rn.jpg"
+                src="/images/jubbah-black-hq.jpg"
                 sizes="(min-width: 768px) 28rem, 0px"
                 alt="Urban Emirati in black, worn at full length."
                 className="h-full min-h-[28rem] w-full object-cover object-[center_18%]"
