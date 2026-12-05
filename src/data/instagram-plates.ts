@@ -60,10 +60,10 @@ export const instagramPlates: readonly InstagramPlate[] = [
     id: 'jubbah-black',
     kind: 'carousel',
     name: 'Urban Emirati in Black',
-    src: '/images/jubbah-black.jpg',
+    src: '/images/jubbah-black-rn.jpg',
     children: [
       {
-        src: '/images/jubbah-black-02.jpg',
+        src: '/images/jubbah-black-02-rn.jpg',
         alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
         objectPosition: 'center 12%',
       },
@@ -98,12 +98,12 @@ export const instagramPlates: readonly InstagramPlate[] = [
     id: 'jubbah-sand',
     kind: 'carousel',
     name: 'Urban Emirati in Cream',
-    src: '/images/jubbah-sand.jpg',
+    src: '/images/jubbah-sand-rn.jpg',
     children: [
       {
-        src: '/images/jubbah-sand-02.jpg',
-        alt: 'Urban Emirati in cream at rest: the cloth draped to the ankle.',
-        objectPosition: 'center 18%',
+        src: '/images/cloth-giza.jpg',
+        alt: 'Cotton viscose mix in cream, close to the cloth.',
+        objectPosition: 'center 50%',
       },
     ],
     caption: 'Urban Emirati in cream. More air through the chest than the thobe.\n\nkiano.london',
@@ -126,10 +126,10 @@ export const instagramPlates: readonly InstagramPlate[] = [
     id: 'jubbah-charcoal',
     kind: 'carousel',
     name: 'Urban Emirati in Stone Grey',
-    src: '/images/jubbah-charcoal.jpg',
+    src: '/images/jubbah-charcoal-rn.jpg',
     children: [
       {
-        src: '/images/jubbah-charcoal-02.jpg',
+        src: '/images/jubbah-charcoal-02-rn.jpg',
         alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
         objectPosition: 'center 18%',
       },

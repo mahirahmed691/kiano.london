@@ -21,22 +21,22 @@ const pages: Record<string, PageMeta> = {
     description:
       'Considered menswear, handmade in the UAE and sent from the UK. Stone grey, cream and black.',
     path: '/',
-    image: '/images/jubbah-black.jpg',
+    image: '/images/jubbah-black-rn.jpg',
     imageAlt: 'Urban Emirati in black, worn at full length.',
   },
   '/shop': {
     title: 'Shop the Urban Emirati — Kiano London',
     description: 'Shop the Urban Emirati in stone grey, cream and black. Sizes 52 to 60, made to order.',
     path: '/shop',
-    image: '/images/jubbah-sand-02.jpg',
-    imageAlt: 'Urban Emirati in cream, hem to the ankle.',
+    image: '/images/jubbah-sand-rn.jpg',
+    imageAlt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
   },
   '/collection': {
     title: 'The Collection: Urban Emirati Garments — Kiano London',
     description:
       'Urban Emirati in stone grey, cream and black, in a light cotton viscose. Sizes 52 to 60.',
     path: '/collection',
-    image: '/images/jubbah-sand.jpg',
+    image: '/images/jubbah-sand-rn.jpg',
     imageAlt: 'Urban Emirati in cream, a modest column.',
   },
   '/scent': {
@@ -60,7 +60,7 @@ const pages: Record<string, PageMeta> = {
     description:
       `One still a week. ${creedWoven}`,
     path: '/stills',
-    image: '/images/jubbah-black.jpg',
+    image: '/images/jubbah-black-rn.jpg',
     imageAlt: 'Urban Emirati in black, worn at full length.',
   },
   '/craftsmanship': {
