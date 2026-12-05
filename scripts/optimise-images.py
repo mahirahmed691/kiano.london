@@ -30,7 +30,7 @@ WIDTHS = [240, 480, 768, 1080, 1440, 1920]
 # Small marks get a PNG fallback at these widths (for the intro mask and email-safe use).
 PNG_FALLBACK_WIDTHS = [240, 480]
 WEBP_QUALITY = 78
-# Garment plates (-hq, -4k): fabric texture and the ball buttons smear at 78.
+# Garment plates (-hq, -4k, -gan): fabric texture and the ball buttons smear at 78.
 PLATE_QUALITY = 88
 SKIP = {"og.jpg"}  # Social card: crawlers want the original JPEG at a fixed size.
 
@@ -70,7 +70,7 @@ def build(check: bool) -> int:
                 img = im if tw == w else im.resize((tw, th), Image.LANCZOS)
                 if not is_png and img.mode != "RGB":
                     img = img.convert("RGB")
-                img.save(out, "WEBP", quality=PLATE_QUALITY if src.stem.endswith(("-hq", "-4k")) else WEBP_QUALITY, method=6)
+                img.save(out, "WEBP", quality=PLATE_QUALITY if src.stem.endswith(("-hq", "-4k", "-gan")) else WEBP_QUALITY, method=6)
 
             if is_png:
                 for tw in [x for x in PNG_FALLBACK_WIDTHS if x < w]:

@@ -29,7 +29,7 @@ export function CollectionPage() {
   return (
     <>
       <Hero
-        image="/images/jubbah-sand-4k.jpg"
+        image="/images/jubbah-sand-gan.jpg"
         imageAlt="Urban Emirati in cream, a modest column."
         objectPosition="center 8%"
         kicker="The line"
@@ -104,7 +104,7 @@ export function CollectionPage() {
               colour: 'Black',
             },
             {
-              src: '/images/jubbah-sand-4k.jpg',
+              src: '/images/jubbah-sand-gan.jpg',
               alt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
               objectPosition: 'center 8%',
               kicker: 'Cream',

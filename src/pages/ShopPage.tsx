@@ -30,7 +30,7 @@ export function ShopPage() {
   return (
     <>
       <Hero
-        image="/images/jubbah-sand-4k.jpg"
+        image="/images/jubbah-sand-gan.jpg"
         imageAlt="Urban Emirati in cream: collarless round neck, hem to the ankle."
         objectPosition="center 4%"
         kicker="The outer garment"
