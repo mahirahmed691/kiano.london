@@ -98,7 +98,7 @@ export const instagramPlates: readonly InstagramPlate[] = [
     id: 'jubbah-sand',
     kind: 'carousel',
     name: 'Urban Emirati in Cream',
-    src: '/images/jubbah-sand-4k.jpg',
+    src: '/images/jubbah-sand-gan.jpg',
     children: [
       {
         src: '/images/cloth-giza.jpg',

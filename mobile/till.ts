@@ -204,7 +204,7 @@ function tillMark() {
             var id = lines && lines[0] && lines[0].productId;
             var stills = {
               'jubbah-black': '/images/jubbah-black-4k.jpg',
-              'jubbah-sand': '/images/jubbah-sand-4k.jpg',
+              'jubbah-sand': '/images/jubbah-sand-gan.jpg',
               'jubbah-charcoal': '/images/jubbah-charcoal-4k.jpg',
             };
             if (id && stills[id]) {

@@ -117,7 +117,7 @@ export const products: Product[] = [
     mill: 'Cotton viscose mix',
     price: '£79',
     pricePence: 7900,
-    image: '/images/jubbah-sand-4k.jpg',
+    image: '/images/jubbah-sand-gan.jpg',
     imageAlt: 'Urban Emirati in cream, worn at full length in a sunlit plaster room.',
     objectPosition: 'center 8%',
     featured: true,
@@ -133,7 +133,7 @@ export const products: Product[] = [
     leadTime,
     gallery: [
       {
-        src: '/images/jubbah-sand-4k.jpg',
+        src: '/images/jubbah-sand-gan.jpg',
         alt: 'Urban Emirati in cream, worn at full length in a sunlit plaster room.',
         objectPosition: 'center 8%',
       },
