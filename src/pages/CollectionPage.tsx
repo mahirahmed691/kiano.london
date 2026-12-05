@@ -29,7 +29,7 @@ export function CollectionPage() {
   return (
     <>
       <Hero
-        image="/images/jubbah-sand-hq.jpg"
+        image="/images/jubbah-sand-4k.jpg"
         imageAlt="Urban Emirati in cream, a modest column."
         objectPosition="center 8%"
         kicker="The line"
@@ -97,14 +97,14 @@ export function CollectionPage() {
           className="mt-24 md:mt-32"
           plates={[
             {
-              src: '/images/jubbah-black-02-hq.jpg',
+              src: '/images/jubbah-black-02-4k.jpg',
               alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
               kicker: 'Black',
               name: 'Urban Emirati',
               colour: 'Black',
             },
             {
-              src: '/images/jubbah-sand-hq.jpg',
+              src: '/images/jubbah-sand-4k.jpg',
               alt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
               objectPosition: 'center 8%',
               kicker: 'Cream',

@@ -27,14 +27,14 @@ type Props = HouseNav & {
 
 const shopLooks = [
   {
-    src: '/images/jubbah-black-02-hq.jpg',
+    src: '/images/jubbah-black-02-4k.jpg',
     alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
     kicker: 'Black',
     name: 'Urban Emirati',
     colour: 'Black' as const,
   },
   {
-    src: '/images/jubbah-charcoal-cloth-hq.jpg',
+    src: '/images/jubbah-charcoal-cloth-4k.jpg',
     alt: 'Cotton viscose mix for the garment, still in the piece.',
     objectPosition: 'center 40%',
     kicker: 'The cloth',
@@ -52,14 +52,14 @@ const shopLooks = [
 
 const collectionLooks = [
   {
-    src: '/images/jubbah-black-02-hq.jpg',
+    src: '/images/jubbah-black-02-4k.jpg',
     alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
     kicker: 'Black',
     name: 'Urban Emirati',
     colour: 'Black' as const,
   },
   {
-    src: '/images/jubbah-sand-hq.jpg',
+    src: '/images/jubbah-sand-4k.jpg',
     alt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
     objectPosition: 'center 8%',
     kicker: 'Cream',
@@ -101,7 +101,7 @@ export function LineRoom({
       onOverlay={onOverlay}
     >
       <HouseStill
-        src="/images/jubbah-sand-hq.jpg"
+        src="/images/jubbah-sand-4k.jpg"
         alt="Urban Emirati in cream: collarless round neck, hem to the ankle."
         objectPosition={collection ? 'center 8%' : 'center 18%'}
         kicker={collection ? 'The line' : 'The outer garment'}

@@ -60,10 +60,10 @@ export const instagramPlates: readonly InstagramPlate[] = [
     id: 'jubbah-black',
     kind: 'carousel',
     name: 'Urban Emirati in Black',
-    src: '/images/jubbah-black-hq.jpg',
+    src: '/images/jubbah-black-4k.jpg',
     children: [
       {
-        src: '/images/jubbah-black-02-hq.jpg',
+        src: '/images/jubbah-black-02-4k.jpg',
         alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
         objectPosition: 'center 12%',
       },
@@ -98,7 +98,7 @@ export const instagramPlates: readonly InstagramPlate[] = [
     id: 'jubbah-sand',
     kind: 'carousel',
     name: 'Urban Emirati in Cream',
-    src: '/images/jubbah-sand-hq.jpg',
+    src: '/images/jubbah-sand-4k.jpg',
     children: [
       {
         src: '/images/cloth-giza.jpg',

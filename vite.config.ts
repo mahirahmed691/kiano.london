@@ -307,7 +307,9 @@ export default defineConfig(({ mode }) => {
           globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2}'],
           // Responsive variants are fetched on demand and kept by the 'kiano-cloth' runtime cache below;
           // precaching all ~170 of them would make every install download the full set.
-          globIgnores: ['**/images/competitors/**', '**/images/opt/**'],
+          // Garment sources (jubbah-*.jpg, up to 2560 px) are only originals for the opt/ variants and
+          // share cards; precaching them would push MBs to every install and trip Workbox's 2 MB limit.
+          globIgnores: ['**/images/competitors/**', '**/images/opt/**', '**/images/jubbah-*.jpg'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
