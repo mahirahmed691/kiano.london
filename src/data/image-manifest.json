@@ -199,6 +199,23 @@
     ],
     "width": 2560
   },
+  "/images/jubbah-black-hq.jpg": {
+    "avif": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "height": 1536,
+    "png": [],
+    "webp": [
+      240,
+      480,
+      768,
+      1024
+    ],
+    "width": 1024
+  },
   "/images/jubbah-black.jpg": {
     "avif": [
       240,
