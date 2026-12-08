@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 
 const root = join(import.meta.dirname, '..')
-const manifest: Record<string, { width: number; height: number; webp: number[]; png: number[] }> =
+const manifest: Record<string, { width: number; height: number; avif: number[]; webp: number[]; png: number[] }> =
   JSON.parse(readFileSync(join(root, 'src/data/image-manifest.json'), 'utf8'))
 
 const stem = (src: string) => src.slice(src.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '')
@@ -19,6 +19,10 @@ test('every variant the manifest promises is on disk', () => {
     assert.ok(entry.width > 0 && entry.height > 0, `no intrinsic size: ${src}`)
     for (const w of entry.webp) {
       assert.ok(existsSync(join(root, `public/images/opt/${stem(src)}-${w}.webp`)), `${src} @ ${w}w webp`)
+    }
+    assert.deepEqual(entry.avif, entry.webp, `${src}: avif and webp widths differ`)
+    for (const w of entry.avif) {
+      assert.ok(existsSync(join(root, `public/images/opt/${stem(src)}-${w}.avif`)), `${src} @ ${w}w avif`)
     }
     for (const w of entry.png) {
       assert.ok(existsSync(join(root, `public/images/opt/${stem(src)}-${w}.png`)), `${src} @ ${w}w png`)

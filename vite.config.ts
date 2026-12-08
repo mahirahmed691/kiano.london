@@ -343,7 +343,7 @@ export default defineConfig(({ mode }) => {
               handler: 'NetworkOnly',
             },
             {
-              urlPattern: /\.(?:png|gif|jpg|jpeg|webp|svg)(?:\?.*)?$/i,
+              urlPattern: /\.(?:png|gif|jpg|jpeg|webp|avif|svg)(?:\?.*)?$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'kiano-cloth',
