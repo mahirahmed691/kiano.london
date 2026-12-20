@@ -187,6 +187,9 @@ export function ProductPage() {
               .map((src) => (src.startsWith('http') ? src : `${SITE_URL}${src}`)),
             description: product.description,
             color: product.colour,
+            alternateName: [`Men's jubbah in ${product.colour}`, `Jubbah for men in ${product.colour}`],
+            category: "Apparel & Accessories > Clothing > Men's Jubbah",
+            audience: { '@type': 'PeopleAudience', suggestedGender: 'male', suggestedMinAge: 16 },
             material: product.composition,
             brand: { '@type': 'Brand', name: site.fullName },
             offers: {

@@ -78,6 +78,10 @@ function productSchema(product: Product) {
     image: [...new Set([product.image, ...product.gallery.map((g) => g.src)])].map(abs),
     description: product.description,
     color: product.colour,
+    // Hidden search vocabulary: what the piece is called by the people looking for it.
+    alternateName: [`Men's jubbah in ${product.colour}`, `Jubbah for men in ${product.colour}`],
+    category: "Apparel & Accessories > Clothing > Men's Jubbah",
+    audience: { '@type': 'PeopleAudience', suggestedGender: 'male', suggestedMinAge: 16 },
     material: product.composition,
     brand: { '@type': 'Brand', name: site.fullName },
     offers: offer(product),
@@ -94,6 +98,8 @@ export function schemaFor(path: string, builtAt: string) {
     url: SITE_URL,
     email: site.email,
     logo: abs('/images/kiano-lockup-mark.png'),
+    description: "London menswear house: men's jubbahs and modest menswear, handmade in the UAE, sent from Manchester.",
+    knowsAbout: ["Men's jubbah", 'Thobe', 'Modest menswear', 'Eid clothing for men'],
     address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'GB' },
   }
   const graph: object[] = [
