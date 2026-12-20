@@ -45,6 +45,7 @@ const aliases: Record<string, { to: string; params?: Record<string, string> }> =
   'stills-week': { to: 'subscribe', params: { section: 'week' } },
   unsubscribe: { to: 'subscribe', params: { section: 'unsubscribe' } },
   'client-error': { to: 'notices', params: { section: 'client-error' } },
+  'merchant-feed': { to: 'inventory', params: { section: 'feed' } },
 }
 
 export default async (request: Request): Promise<Response> => {
