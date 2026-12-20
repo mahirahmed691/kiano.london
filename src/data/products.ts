@@ -76,7 +76,7 @@ export const products: Product[] = [
     price: '£79',
     pricePence: 7900,
     image: '/images/jubbah-black-4k.jpg',
-    imageAlt: 'Urban Emirati in black, worn at full length.',
+    imageAlt: "Urban Emirati men's jubbah in black, worn at full length.",
     objectPosition: 'center 12%',
     featured: true,
     description:
@@ -92,16 +92,16 @@ export const products: Product[] = [
     gallery: [
       {
         src: '/images/jubbah-black-4k.jpg',
-        alt: 'Urban Emirati in black, worn at full length.',
+        alt: "Urban Emirati men's jubbah in black, worn at full length.",
         objectPosition: 'center 12%',
       },
       {
         src: '/images/jubbah-black-02-4k.jpg',
-        alt: 'Urban Emirati in black from behind: a clean column, hem to the ankle.',
+        alt: "Urban Emirati men's jubbah in black from behind: a clean column, hem to the ankle.",
       },
       {
         src: '/images/concealed-pocket.jpg',
-        alt: 'The interior of the garment, the woven label set by hand.',
+        alt: 'Inside the men\'s jubbah: the woven label set by hand.',
         objectPosition: 'center 62%',
       },
     ],
@@ -119,7 +119,7 @@ export const products: Product[] = [
     price: '£79',
     pricePence: 7900,
     image: '/images/jubbah-sand-gan.jpg',
-    imageAlt: 'Urban Emirati in cream, worn at full length in a sunlit plaster room.',
+    imageAlt: "Urban Emirati men's jubbah in cream, worn at full length in a sunlit plaster room.",
     objectPosition: 'center 8%',
     featured: true,
     description:
@@ -135,12 +135,12 @@ export const products: Product[] = [
     gallery: [
       {
         src: '/images/jubbah-sand-gan.jpg',
-        alt: 'Urban Emirati in cream, worn at full length in a sunlit plaster room.',
+        alt: "Urban Emirati men's jubbah in cream, worn at full length in a sunlit plaster room.",
         objectPosition: 'center 8%',
       },
       {
         src: '/images/cloth-giza.jpg',
-        alt: 'Cotton viscose mix in the piece, lightweight.',
+        alt: 'Cream cotton viscose jubbah cloth, lightweight.',
       },
     ],
   },
@@ -157,7 +157,7 @@ export const products: Product[] = [
     price: '£79',
     pricePence: 7900,
     image: '/images/jubbah-charcoal-4k.jpg',
-    imageAlt: 'Urban Emirati in stone grey, worn at full length.',
+    imageAlt: "Urban Emirati men's jubbah in stone grey, worn at full length.",
     objectPosition: 'center 10%',
     featured: true,
     description:
@@ -173,16 +173,16 @@ export const products: Product[] = [
     gallery: [
       {
         src: '/images/jubbah-charcoal-4k.jpg',
-        alt: 'Urban Emirati in stone grey, worn at full length.',
+        alt: "Urban Emirati men's jubbah in stone grey, worn at full length.",
         objectPosition: 'center 10%',
       },
       {
         src: '/images/jubbah-charcoal-02-4k.jpg',
-        alt: 'Urban Emirati in stone grey walking: ankle hem, a hand in the side pocket.',
+        alt: "Urban Emirati men's jubbah in stone grey walking: ankle hem, a hand in the side pocket.",
       },
       {
         src: '/images/jubbah-charcoal-cloth-4k.jpg',
-        alt: 'Cotton viscose mix in the piece, before it is cut.',
+        alt: 'Stone grey cotton viscose jubbah cloth, before it is cut.',
       },
     ],
   },
