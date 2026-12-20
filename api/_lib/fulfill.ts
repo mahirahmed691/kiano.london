@@ -264,7 +264,7 @@ export async function fulfillPaidSession(session: Stripe.Checkout.Session) {
   }
 
   // The house hears too: the in-app notice above is easy to miss, and the promise is
-  // 10 working days from now. Sent once per order (this code only runs on first claim).
+  // 2 working days from now. Sent once per order (this code only runs on first claim).
   try {
     const address = shipping
       ? [

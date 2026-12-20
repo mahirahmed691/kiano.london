@@ -78,7 +78,7 @@ export function HomePage() {
             <Reveal delay={120} className="lg:col-span-6 lg:col-start-7 lg:pt-14">
               <Lead>
                 One garment, made properly. Cut and sewn by hand in the UAE in small runs,
-                made to order and sent from the UK within two weeks.
+                now in stock and sent from Manchester within 2 working days.
               </Lead>
               <Body className="mt-8">
                 A collarless round neck, a ball-button front, side-seam pockets, a hem to the
@@ -136,7 +136,7 @@ export function HomePage() {
             <Display className="mt-4 text-4xl md:text-5xl">Handmade in the UAE</Display>
             <Body className="mt-6">
               Every Urban Emirati is cut and sewn by hand in our workshop in the UAE, in small runs
-              and set sizes. Each piece is made to order and sent within 10 working days.
+              and set sizes. Each piece is in stock and sent within 2 working days.
             </Body>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <Button to="/craftsmanship">How it is made</Button>

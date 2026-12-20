@@ -26,7 +26,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/shop': {
     title: 'Shop the Urban Emirati — Kiano London',
-    description: 'Shop the Urban Emirati in stone grey, cream and black. Sizes 52 to 60, made to order.',
+    description: 'Shop the Urban Emirati jubbah in stone grey, cream and black. Sizes 52 to 60, in stock now.',
     path: '/shop',
     image: '/images/jubbah-sand-gan.jpg',
     imageAlt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
@@ -114,7 +114,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/delivery': {
     title: 'Delivery: UK, Europe, Gulf and US — Kiano London',
-    description: 'Tracked delivery from £3.95 in the UK, £12 Europe, £15 Gulf, £25 US. Sent in 10 working days.',
+    description: 'Tracked delivery from £3.95 in the UK, £12 Europe, £15 Gulf, £25 US. Sent in 2 working days.',
     path: '/delivery',
   },
   '/letters/confirmed': {
@@ -163,14 +163,14 @@ const pages: Record<string, PageMeta> = {
   },
   '/checkout': {
     title: 'Checkout — Kiano London',
-    description: 'Checkout. Made to order, sent within 10 working days. Tracked delivery from £3.95.',
+    description: 'Checkout. In stock, sent within 2 working days. Tracked delivery from £3.95.',
     path: '/checkout',
     image: '/images/cutting-room.jpg',
     imageAlt: 'Paper, shears, and cloth: the work of a thobe.',
   },
   '/order/confirmed': {
     title: 'The cut is reserved — Kiano London',
-    description: 'Your order is confirmed. Made for you and sent within 10 working days.',
+    description: 'Your order is confirmed. Sent from Manchester within 2 working days.',
     path: '/order/confirmed',
     image: '/images/cutting-room.jpg',
     imageAlt: 'Paper, shears, and cloth: the work of a thobe.',

@@ -9,8 +9,8 @@ export const eidDates = [
   { name: 'Eid al-Adha', date: '2027-05-16' },
 ] as const
 
-/** Made to order: payment to leaving the UK is up to 10 working days, two calendar weeks. */
-export const makeDays = 14
+/** In stock: payment to leaving Manchester is up to 2 working days; 4 calendar days covers a weekend. */
+export const makeDays = 4
 const marginDays = 2
 /** Courier days once it leaves the atelier. */
 const shipDays = { uk: 3, abroad: 8 } as const

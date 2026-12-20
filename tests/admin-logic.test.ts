@@ -17,21 +17,21 @@ import { trackingLinkFor } from '../src/lib/tracking.ts'
 
 const at = (iso: string) => new Date(iso)
 
-test('due date: 10 working days from payment, weekends skipped', () => {
-  // Mon 30 Nov 2026 -> Tue 1..Fri 4 (4), Mon 7..Fri 11 (9), Mon 14 (10)
-  assert.equal(dueDay(at('2026-11-30T10:00:00Z')), '2026-12-14')
+test('due date: 2 working days from payment, weekends skipped', () => {
+  // Mon 30 Nov 2026 -> Tue 1 (1), Wed 2 (2)
+  assert.equal(dueDay(at('2026-11-30T10:00:00Z')), '2026-12-02')
   // Paid on a Saturday counts from the next working day
-  assert.equal(dueDay(at('2026-12-05T10:00:00Z')), '2026-12-18')
+  assert.equal(dueDay(at('2026-12-05T10:00:00Z')), '2026-12-08')
 })
 
-test('due date: Christmas and New Year bank holidays are skipped', () => {
-  // Fri 18 Dec: 21-24 (4), 25 & 28 holidays, 29-31 (7), 1 Jan holiday, 4-6 Jan (10)
-  assert.equal(dueDay(at('2026-12-18T15:00:00Z')), '2027-01-06')
+test('due date: Christmas bank holidays are skipped', () => {
+  // Thu 24 Dec: 25 & 28 holidays, Tue 29 (1), Wed 30 (2)
+  assert.equal(dueDay(at('2026-12-24T15:00:00Z')), '2026-12-30')
 })
 
 test('due date: Easter is skipped', () => {
-  // Mon 22 Mar 2027: 23-25 (3), Good Friday 26 & Easter Monday 29, 30 Mar - 7 Apr (10)
-  assert.equal(dueDay(at('2027-03-22T09:00:00Z')), '2027-04-07')
+  // Thu 25 Mar 2027: Good Friday 26 & Easter Monday 29, Tue 30 (1), Wed 31 (2)
+  assert.equal(dueDay(at('2027-03-25T09:00:00Z')), '2027-03-31')
 })
 
 test('payment time is read in London, including summer time', () => {

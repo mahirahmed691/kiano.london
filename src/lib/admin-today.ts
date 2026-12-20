@@ -1,10 +1,10 @@
 import type { WorkStage } from './work.js'
 
 /**
- * The delivery promise: made to order, sent within 10 working days of payment.
+ * The delivery promise: in stock in Manchester, sent within 2 working days of payment.
  * Keep in step with the customer copy (src/data/products.ts leadTime, terms.ts).
  */
-export const promiseWorkingDays = 10
+export const promiseWorkingDays = 2
 
 /**
  * England & Wales bank holidays (gov.uk). Extend each year; an unlisted holiday only

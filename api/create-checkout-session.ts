@@ -130,7 +130,7 @@ async function createSession(request: Request) {
           name,
           description: product.proof
             ? 'One pound to open the live till. Not a garment.'
-            : `${product.colour}. ${product.cloth}. Made to order, sent within 10 working days.`,
+            : `${product.colour}. ${product.cloth}. In stock, sent within 2 working days.`,
           metadata: {
             product_id: product.id,
             size: String(size),
@@ -198,7 +198,7 @@ async function createSession(request: Request) {
       integration_identifier: 'kiano_bag_xhwpqelm',
       custom_text: {
         submit: {
-          message: 'Made to order. Sent from the UK within 10 working days, with tracking.',
+          message: 'In stock. Sent from Manchester within 2 working days, with tracking.',
         },
         shipping_address: {
           message: 'Confirm where the finished piece should be sent.',

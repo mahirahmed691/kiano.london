@@ -142,7 +142,7 @@ export function VisitRoom({ open, openWeb, roomHeight, bottomInset, onOverlay }:
         <View style={styles.gap} />
         <HouseSizeGuide compact />
         <View style={styles.gap} />
-        <Body>Prices include VAT. Each piece is made to order. A visit is not required.</Body>
+        <Body>Prices include VAT. Each piece is in stock. A visit is not required.</Body>
       </View>
     </RoomScroll>
   )

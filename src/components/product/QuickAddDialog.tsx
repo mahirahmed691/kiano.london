@@ -200,7 +200,7 @@ export function QuickAddDialog() {
                     <SizeGuide className="pb-2" compact chosen={size} onChoose={chooseSize} />
                   ) : null}
                   <p className="border-t border-rule pt-4 text-[13px] font-light leading-relaxed text-stone">
-                    Delivery from £3.95. Made to order, sent within 10 working days. {packingNote}
+                    Delivery from £3.95. In stock, sent within 2 working days. {packingNote}
                   </p>
                   <TextLink to={productPath(current)}>The piece</TextLink>
                 </div>

@@ -18,9 +18,9 @@ export const workCopy: Record<
     label: 'Ordered',
     line: 'Order received.',
     memberTitle: 'Order confirmed',
-    memberBody: 'We have your order. It is made for you and sent within 10 working days.',
+    memberBody: 'We have your order. It is sent from Manchester within 2 working days.',
   },
-  // Made to order (Nov 2026): these read as making, not restocking.
+  // Stages from the made-to-order run (Nov 2026); kept for any piece made specially.
   cloth: {
     label: 'Waiting on cloth',
     line: 'The cloth for your piece is on its way to the workshop.',

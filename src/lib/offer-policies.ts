@@ -9,8 +9,8 @@
 import { deliveryOptions, shippingCountries } from '../data/shipping.js'
 import { returnWindowDays } from '../data/policies.js'
 
-/** Made to order: "Sent within 10 working days" (data/products.ts leadTime). */
-const HANDLING_MAX_DAYS = 10
+/** In stock: "Sent within 2 working days" (data/products.ts leadTime). */
+const HANDLING_MAX_DAYS = 2
 
 /** "2–3 working days once sent" → [2, 3]; "next working day once sent" → [1, 1]. */
 export function transitDays(days: string): [number, number] {
@@ -48,7 +48,7 @@ export function shippingDetails() {
       shippingDestination: countries.map((addressCountry) => ({ '@type': 'DefinedRegion', addressCountry })),
       deliveryTime: {
         '@type': 'ShippingDeliveryTime',
-        handlingTime: dayRange(1, HANDLING_MAX_DAYS),
+        handlingTime: dayRange(0, HANDLING_MAX_DAYS),
         transitTime: dayRange(min, max),
       },
     }
