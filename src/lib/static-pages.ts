@@ -62,7 +62,7 @@ function offer(product: Product) {
     priceCurrency: 'GBP',
     price: (product.pricePence / 100).toFixed(2),
     // Live stock is checked in the app; the static copy states the standing terms.
-    availability: 'https://schema.org/MadeToOrder',
+    availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@type': 'Organization', name: site.fullName },
     ...offerPolicies(),

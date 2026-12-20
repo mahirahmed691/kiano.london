@@ -10,7 +10,7 @@ export const trustPoints = [
   { title: 'Tracked delivery', detail: 'From £3.95 in the UK. Shown before you pay.' },
   { title: '14-day returns', detail: 'Free return postage within the UK.' },
   { title: 'Secure checkout', detail: 'Card payments are handled by Stripe.' },
-  { title: 'Made to order', detail: 'Made for you, sent within 10 working days (about two weeks).' },
+  { title: 'In stock', detail: 'Sent from Manchester within 2 working days.' },
   { title: 'Handmade', detail: 'Cut and sewn by hand in the UAE.' },
 ] as const
 
@@ -59,6 +59,6 @@ export const deliveryPolicy = [
   },
   {
     title: 'Dispatch',
-    body: 'Each piece is made to order and sent from the UK within 10 working days of your order, about two weeks. We email you tracking when it is sent.',
+    body: 'Each piece is in stock in Manchester and sent within 2 working days of your order. We email you tracking when it is sent.',
   },
 ] as const

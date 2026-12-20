@@ -197,7 +197,7 @@ export function CheckoutPage() {
             <Body className="mt-6">
               {proofOnly
                 ? 'One pound. Not a garment. No delivery is charged. Refund the charge from Stripe once the reservation is written.'
-                : `${count} ${count === 1 ? 'piece' : 'pieces'}, made to order and sent from the UK within 10 working days. Delivery is added below. ${packingNote}`}
+                : `${count} ${count === 1 ? 'piece' : 'pieces'}, in stock and sent from Manchester within 2 working days. Delivery is added below. ${packingNote}`}
             </Body>
             {clerkEnabled ? (
               <CheckoutMember

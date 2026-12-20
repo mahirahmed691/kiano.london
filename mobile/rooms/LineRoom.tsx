@@ -121,7 +121,7 @@ export function LineRoom({
         </Body>
         <View style={styles.meta}>
           <Text style={styles.count}>{countLabel}</Text>
-          <Text style={styles.note}>Sizes 52–60. Three colourways. Made to order.</Text>
+          <Text style={styles.note}>Sizes 52–60. Three colourways. In stock now.</Text>
         </View>
         <View style={styles.filters}>
           {(['All', ...colours] as Filter[]).map((option) => (

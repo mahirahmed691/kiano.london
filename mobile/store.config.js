@@ -4,7 +4,7 @@ const phone = process.env.APP_STORE_REVIEW_PHONE?.trim() || '+44 7784 452854'
 const description = [
   'Kiano London is a London house of Urban Emirati garments.',
   '',
-  'Urban Emirati in stone grey, cream and black. Cotton viscose mix, light GSM. Sizes 52 to 60, from the house block. Made to order.',
+  'Urban Emirati in stone grey, cream and black. Cotton viscose mix, light GSM. Sizes 52 to 60, from the house block. In stock.',
   '',
   'Discipline, craftsmanship, and purpose woven into every garment. Hand-finished by artisans, made to be worn with intent.',
   '',

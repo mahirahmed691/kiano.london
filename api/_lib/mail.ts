@@ -400,7 +400,7 @@ export function orderAlertText(input: OrderAlert) {
     input.address.length ? `Deliver to:\n${input.address.join('\n')}` : 'No delivery address.',
     input.note ? `\nNote from the customer: ${input.note}` : '',
     '',
-    `Send by ${input.sendBy} (10 working days).`,
+    `Send by ${input.sendBy} (2 working days).`,
     `Open in the admin: ${input.ordersUrl}`,
   ]
     .filter((line, index, all) => !(line === '' && all[index - 1] === ''))
@@ -423,7 +423,7 @@ export function orderAlertHtml(input: OrderAlert) {
     : ''
   return letterFrame(
     `New order · ${escapeHtml(input.total)}`,
-    `<p style="margin:0;">${customer}</p><ul style="margin:16px 0 0;padding:0;list-style:none;">${list}</ul><p style="margin:16px 0 0;">${address}</p>${note}<p style="margin:16px 0 0;"><strong>Send by ${escapeHtml(input.sendBy)}</strong> (10 working days).</p><p style="margin:16px 0 0;"><a href="${escapeHtml(input.ordersUrl)}" style="color:#1B1714;">Open in the admin</a></p>`,
+    `<p style="margin:0;">${customer}</p><ul style="margin:16px 0 0;padding:0;list-style:none;">${list}</ul><p style="margin:16px 0 0;">${address}</p>${note}<p style="margin:16px 0 0;"><strong>Send by ${escapeHtml(input.sendBy)}</strong> (2 working days).</p><p style="margin:16px 0 0;"><a href="${escapeHtml(input.ordersUrl)}" style="color:#1B1714;">Open in the admin</a></p>`,
     'Sent to the house when an order is paid.',
   )
 }
@@ -448,7 +448,7 @@ export function reservationLetterHtml(input: {
     .join('')
   return letterFrame(
     'Order confirmed.',
-    `<p style="margin:0;">${open}</p><ul style="margin:16px 0 0;padding:0;list-style:none;">${list}</ul><p style="margin:16px 0 0;">Reference ${reference}.</p><p style="margin:16px 0 0;">Your order is made for you and sent from the UK within 10 working days. We will email you tracking when it leaves.</p><p style="margin:16px 0 0;"><a href="${invoiceUrl}" style="color:#1B1714;">Invoice</a> · <a href="${cardUrl}" style="color:#1B1714;">Gift card</a> · <a href="${accountUrl}" style="color:#1B1714;">Account</a></p>`,
+    `<p style="margin:0;">${open}</p><ul style="margin:16px 0 0;padding:0;list-style:none;">${list}</ul><p style="margin:16px 0 0;">Reference ${reference}.</p><p style="margin:16px 0 0;">Your order is sent from Manchester within 2 working days. We will email you tracking when it leaves.</p><p style="margin:16px 0 0;"><a href="${invoiceUrl}" style="color:#1B1714;">Invoice</a> · <a href="${cardUrl}" style="color:#1B1714;">Gift card</a> · <a href="${accountUrl}" style="color:#1B1714;">Account</a></p>`,
     `Questions: ${site.email}.`,
   )
 }
@@ -466,7 +466,7 @@ export function reservationLetterText(input: {
     input.name.trim() ? `${input.name.trim()}, thank you for your order.` : 'Thank you for your order.',
     cuts.map((line) => `${line}.`).join('\n'),
     `Reference ${input.reference}.`,
-    'Your order is made for you and sent from the UK within 10 working days. We will email you tracking when it leaves.',
+    'Your order is sent from Manchester within 2 working days. We will email you tracking when it leaves.',
     `Invoice: ${input.invoiceUrl}`,
     `Gift card: ${input.cardUrl}`,
     `Account: ${input.accountUrl}`,

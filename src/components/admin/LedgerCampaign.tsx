@@ -159,7 +159,7 @@ export function LedgerCampaign() {
               className={field}
               value={draft.subject}
               maxLength={140}
-              placeholder="Order by 18 February for Eid"
+              placeholder="Order by 28 February for Eid"
               onChange={(event) => set('subject', event.target.value)}
             />
           </div>
@@ -172,7 +172,7 @@ export function LedgerCampaign() {
               className={field}
               value={draft.preheader ?? ''}
               maxLength={150}
-              placeholder="Made to order, ready before Eid."
+              placeholder="In stock, ready before Eid."
               onChange={(event) => set('preheader', event.target.value)}
             />
           </div>

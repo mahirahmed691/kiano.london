@@ -19,7 +19,8 @@ export const clothSwatch: Record<ProductColour, string> = {
 
 export const clothThread = '#F2EBDC'
 
-export const leadTime = 'Made to order. Sent within 10 working days.'
+/** Stock landed in Manchester (Dec 2026). Keep in step with admin-today promiseWorkingDays. */
+export const leadTime = 'In stock in Manchester. Sent within 2 working days.'
 
 export function swatchOf(colour: ProductColour) {
   return clothSwatch[colour]

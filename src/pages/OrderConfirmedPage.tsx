@@ -199,7 +199,7 @@ export function OrderConfirmedPage() {
               Thank you, your order is confirmed.
             </Display>
             <Body className="mt-8">
-              We have your payment. Your order is made for you and sent from the UK within 10 working days, and
+              We have your payment. Your order is sent from Manchester within 2 working days, and
               we will email you tracking when it leaves. Your account shows each step.{' '}
               {packingNote}
             </Body>

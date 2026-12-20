@@ -194,10 +194,10 @@ export function ProductPage() {
               url: `${SITE_URL}${productPath(product)}`,
               priceCurrency: 'GBP',
               price: (product.pricePence / 100).toFixed(2),
-              // Made to order while the run has places in any size; otherwise out of stock until the next run.
+              // In stock while any size has pieces left; otherwise out of stock until the next run.
               availability:
                 stock && Object.values(stock).some((quantity) => quantity > 0)
-                  ? 'https://schema.org/MadeToOrder'
+                  ? 'https://schema.org/InStock'
                   : 'https://schema.org/OutOfStock',
               itemCondition: 'https://schema.org/NewCondition',
               ...offerPolicies(),
