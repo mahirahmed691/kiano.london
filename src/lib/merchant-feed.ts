@@ -34,7 +34,7 @@ function items(product: Product, stock: Record<string, number>) {
       tag('id', `${product.id}-${size}`),
       tag('item_group_id', product.id),
       // Shopping titles are matched against searches: say what it is, then colour and size.
-      tag('title', `${site.fullName} ${product.name} Men's Jubbah, ${product.colour}, Size ${size}`),
+      tag('title', `${site.fullName} ${product.name} Men's Thobe (Jubbah), ${product.colour}, Size ${size}`),
       tag('description', `${product.description} ${product.leadTime}`),
       tag('link', abs(productPath(product))),
       tag('image_link', images[0]!),
