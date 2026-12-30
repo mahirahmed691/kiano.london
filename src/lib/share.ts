@@ -17,25 +17,25 @@ const defaultAlt = 'Kiano London. Urban Emirati garments.'
 
 const pages: Record<string, PageMeta> = {
   '/': {
-    // Search titles carry the words people search (jubbah, men's); the page copy stays the house's own.
-    title: "Kiano London | Men's Jubbahs, Modest Menswear UK",
+    // Search titles carry the words people search (thobe, jubbah, men's); the page copy stays the house's own.
+    title: "Kiano London | Men's Thobes & Jubbahs, Modest Menswear UK",
     description:
-      "Men's jubbahs, thobe-style, handmade in the UAE and sent from Manchester. Sizes 52–60.",
+      "Men's thobes and jubbahs, handmade in the UAE and sent from Manchester. Sizes 52–60.",
     path: '/',
     image: '/images/jubbah-black-4k.jpg',
     imageAlt: 'Urban Emirati in black, worn at full length.',
   },
   '/shop': {
-    title: "Shop Men's Jubbahs: the Urban Emirati — Kiano London",
-    description: "Shop the Urban Emirati men's jubbah, thobe-style, in stone grey, cream and black. Sizes 52–60.",
+    title: "Shop Men's Thobes & Jubbahs: Urban Emirati | Kiano London",
+    description: "Shop the Urban Emirati men's thobe in stone grey, cream and black. Sizes 52 to 60, in stock now.",
     path: '/shop',
     image: '/images/jubbah-sand-gan.jpg',
     imageAlt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
   },
   '/collection': {
-    title: "Men's Jubbah Collection: Urban Emirati — Kiano London",
+    title: "Men's Thobe Collection: Urban Emirati — Kiano London",
     description:
-      "The Urban Emirati men's jubbah, thobe-style, in stone grey, cream and black. Light cotton viscose.",
+      "The Urban Emirati men's thobe in stone grey, cream and black, light cotton viscose. Sizes 52–60.",
     path: '/collection',
     image: '/images/jubbah-sand-gan.jpg',
     imageAlt: 'Urban Emirati in cream, a modest column.',
@@ -65,7 +65,7 @@ const pages: Record<string, PageMeta> = {
     imageAlt: 'Urban Emirati in black, worn at full length.',
   },
   '/craftsmanship': {
-    title: 'Handmade Jubbahs: Craftsmanship in the UAE — Kiano London',
+    title: 'Handmade Thobes: Craftsmanship in the UAE — Kiano London',
     description:
       'Cloth, pattern, stitch and finish: how the Urban Emirati is built, by hand in the UAE.',
     path: '/craftsmanship',
@@ -109,8 +109,8 @@ const pages: Record<string, PageMeta> = {
     path: '/returns',
   },
   '/size-guide': {
-    title: "Men's Jubbah Size Guide: 52 to 60 — Kiano London",
-    description: "Men's jubbah sizing, thobe-style fit, for every size 52 to 60: chest, length and shoulder.",
+    title: "Men's Thobe & Jubbah Size Guide: 52–60 | Kiano London",
+    description: "Men's thobe measurements for every Kiano London size, 52 to 60: chest, length and shoulder.",
     path: '/size-guide',
   },
   '/delivery': {
@@ -215,8 +215,8 @@ export function getShareMeta(pathname: string): PageMeta {
     const product = getProduct(productHit[2])
     if (product) {
       return {
-        title: `${product.name} Men's Jubbah in ${product.colour} | Kiano London`,
-        description: `Thobe-style men's jubbah in ${product.colour.toLowerCase()}, ${product.cloth.toLowerCase()}. Sizes 52–60. £79.`,
+        title: `${product.name} Men's Thobe in ${product.colour} | Kiano London`,
+        description: `Men's thobe in ${product.colour.toLowerCase()}, ${product.cloth.toLowerCase()}. Sizes 52–60, in stock. £79.`,
         path: productPath(product),
         image: product.image,
         imageAlt: product.imageAlt,

@@ -79,7 +79,7 @@ function productSchema(product: Product) {
     description: product.description,
     color: product.colour,
     // Hidden search vocabulary: what the piece is called by the people looking for it.
-    alternateName: [`Men's jubbah in ${product.colour}`, `Jubbah for men in ${product.colour}`, `Thobe-style jubbah in ${product.colour}`, `Jubba in ${product.colour}`],
+    alternateName: [`Men's thobe in ${product.colour}`, `Men's jubbah in ${product.colour}`, `Jubba in ${product.colour}`, `Kandura in ${product.colour}`],
     category: "Apparel & Accessories > Clothing > Men's Jubbah",
     audience: { '@type': 'PeopleAudience', suggestedGender: 'male', suggestedMinAge: 16 },
     material: product.composition,
