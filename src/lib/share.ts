@@ -20,14 +20,14 @@ const pages: Record<string, PageMeta> = {
     // Search titles carry the words people search (jubbah, men's); the page copy stays the house's own.
     title: "Kiano London | Men's Jubbahs, Modest Menswear UK",
     description:
-      "Men's jubbahs handmade in the UAE, sent from Manchester. Black, cream, stone grey. Sizes 52–60.",
+      "Men's jubbahs, thobe-style, handmade in the UAE and sent from Manchester. Sizes 52–60.",
     path: '/',
     image: '/images/jubbah-black-4k.jpg',
     imageAlt: 'Urban Emirati in black, worn at full length.',
   },
   '/shop': {
     title: "Shop Men's Jubbahs: the Urban Emirati — Kiano London",
-    description: 'Shop the Urban Emirati jubbah in stone grey, cream and black. Sizes 52 to 60, in stock now.',
+    description: "Shop the Urban Emirati men's jubbah, thobe-style, in stone grey, cream and black. Sizes 52–60.",
     path: '/shop',
     image: '/images/jubbah-sand-gan.jpg',
     imageAlt: 'Urban Emirati in cream: collarless round neck, hem to the ankle.',
@@ -35,7 +35,7 @@ const pages: Record<string, PageMeta> = {
   '/collection': {
     title: "Men's Jubbah Collection: Urban Emirati — Kiano London",
     description:
-      "The Urban Emirati men's jubbah in stone grey, cream and black, light cotton viscose. Sizes 52–60.",
+      "The Urban Emirati men's jubbah, thobe-style, in stone grey, cream and black. Light cotton viscose.",
     path: '/collection',
     image: '/images/jubbah-sand-gan.jpg',
     imageAlt: 'Urban Emirati in cream, a modest column.',
@@ -110,7 +110,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/size-guide': {
     title: "Men's Jubbah Size Guide: 52 to 60 — Kiano London",
-    description: "Men's jubbah measurements for every Kiano London size, 52 to 60: chest, length and shoulder.",
+    description: "Men's jubbah sizing, thobe-style fit, for every size 52 to 60: chest, length and shoulder.",
     path: '/size-guide',
   },
   '/delivery': {
@@ -216,7 +216,7 @@ export function getShareMeta(pathname: string): PageMeta {
     if (product) {
       return {
         title: `${product.name} Men's Jubbah in ${product.colour} | Kiano London`,
-        description: `Men's jubbah in ${product.colour.toLowerCase()}, ${product.cloth.toLowerCase()}. Sizes 52–60, in stock. £79.`,
+        description: `Thobe-style men's jubbah in ${product.colour.toLowerCase()}, ${product.cloth.toLowerCase()}. Sizes 52–60. £79.`,
         path: productPath(product),
         image: product.image,
         imageAlt: product.imageAlt,
