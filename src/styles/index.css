@@ -179,6 +179,31 @@ select {
   transform: none;
 }
 
+/* Swipe rows on phones: cards off to the right can't be "seen" by the reveal
+   observer until they are swiped in, so they used to fade up late, mid-swipe.
+   The row appears as a whole; each card is already there when it slides in.
+   Momentum scrolling stays inside the row, and the page doesn't bounce sideways. */
+@media (max-width: 639px) {
+  .swipe-row {
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .swipe-row > .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* The hover image only ever shows with a mouse: don't load, decode or layer it on touch screens. */
+@media (hover: none) {
+  .img-zoom .img-swap {
+    display: none;
+  }
+}
+
 .rule-draw {
   transform: scaleX(0);
   transform-origin: left;
