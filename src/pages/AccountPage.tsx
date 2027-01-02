@@ -264,7 +264,7 @@ function SignedInAccount({ onClosed }: { onClosed: () => void }) {
 
       <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
         <nav aria-label="Account" className="lg:col-span-3">
-          <ul className="flex gap-x-6 gap-y-3 overflow-x-auto max-lg:-mx-6 max-lg:px-6 max-lg:pb-2 lg:sticky lg:top-32 lg:flex-col">
+          <ul className="max-lg:relative flex gap-x-6 gap-y-3 overflow-x-auto max-lg:-mx-6 max-lg:px-6 max-lg:pb-2 lg:sticky lg:top-32 lg:flex-col">
             {shown.map((section) => (
               <li key={section.id} className="shrink-0">
                 <a

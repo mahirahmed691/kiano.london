@@ -25,6 +25,14 @@
   }
 }
 
+/* Nothing may widen the page sideways on a phone: a stray absolute
+   element (sr-only labels, drifting stills) otherwise lets the whole page
+   pan left and right. clip, not hidden, so position: sticky keeps working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-offset);
