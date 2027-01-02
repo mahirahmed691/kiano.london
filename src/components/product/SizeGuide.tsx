@@ -250,7 +250,7 @@ export function SizeGuide({ className, compact = false, chosen, onChoose }: Prop
         })}
       </fieldset>
 
-      <div className="mt-10 overflow-x-auto">
+      <div className="relative mt-10 overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">House size chart for the Emirati thobe, sizes 52 to 60</caption>
           <thead>
