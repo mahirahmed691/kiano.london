@@ -100,7 +100,7 @@ export function Footer() {
         <Rule className="my-14 bg-bronze/30" />
 
         <nav aria-label="Help and policies" className="mb-10">
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-[13px] font-light text-ivory/80">
+          <ul className="flex flex-wrap gap-x-8 gap-y-1 text-[13px] font-light text-ivory/80">
             {[
               { to: '/delivery', label: 'Delivery' },
               { to: '/returns', label: 'Returns' },
@@ -111,13 +111,13 @@ export function Footer() {
               { to: '/contact', label: 'Contact' },
             ].map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="transition-colors duration-500 hover:text-bronze">
+                <Link to={item.to} className="inline-block py-2 transition-colors duration-500 hover:text-bronze">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <a href={`mailto:${site.email}`} className="transition-colors duration-500 hover:text-bronze">
+              <a href={`mailto:${site.email}`} className="inline-block py-2 transition-colors duration-500 hover:text-bronze">
                 {site.email}
               </a>
             </li>

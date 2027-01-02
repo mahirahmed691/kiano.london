@@ -103,7 +103,7 @@ export function Header() {
               </span>
               <button
                 type="button"
-                className="text-[10px] uppercase tracking-[0.28em] transition-opacity hover:opacity-70 max-sm:-my-3 max-sm:py-3"
+                className="text-[10px] uppercase tracking-[0.28em] transition-opacity hover:opacity-70 max-sm:-my-3 max-sm:py-3 max-sm:-mx-2 max-sm:px-2"
                 aria-label={count ? `Open bag, ${count} pieces` : 'Open bag'}
                 onClick={() => setOpen(true)}
               >

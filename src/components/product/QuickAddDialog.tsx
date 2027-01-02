@@ -117,7 +117,7 @@ export function QuickAddDialog() {
                 {variants.length > 1 ? (
                   <div className="mt-8">
                     <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Colour</p>
-                    <div className="mt-4 flex items-center gap-3">
+                    <div className="mt-4 flex items-center gap-4">
                       {variants.map((variant) => (
                         <button
                           key={variant.id}
@@ -125,7 +125,7 @@ export function QuickAddDialog() {
                           aria-label={variant.colour}
                           aria-current={variant.id === current.id ? 'true' : undefined}
                           className={cn(
-                            'block h-7 w-7 border transition-shadow',
+                            'block h-7 w-7 border transition-shadow relative before:absolute before:-inset-2 before:content-[""]',
                             variant.id === current.id
                               ? 'border-ink ring-1 ring-ink ring-offset-2 ring-offset-ivory'
                               : 'border-rule hover:border-ink',

@@ -263,7 +263,7 @@ export function ProductPage() {
                 {variants.length > 1 ? (
                   <div className="mb-8">
                     <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Colour</p>
-                    <div className="mt-4 flex items-center gap-3">
+                    <div className="mt-4 flex items-center gap-4">
                       {variants.map((variant) => (
                         <Link
                           key={variant.id}
@@ -272,7 +272,7 @@ export function ProductPage() {
                           aria-current={variant.id === product.id ? 'true' : undefined}
                           className={cn(
                             // No opacity on the others: at 70% the black swatch read as grey.
-                            'block h-7 w-7 border transition-shadow',
+                            'block h-7 w-7 border transition-shadow relative before:absolute before:-inset-2 before:content-[""]',
                             variant.id === product.id
                               ? 'border-ink ring-1 ring-ink ring-offset-2 ring-offset-ivory'
                               : 'border-rule hover:border-ink',
@@ -289,7 +289,7 @@ export function ProductPage() {
                   {product.proof ? null : (
                     <button
                       type="button"
-                      className="text-[11px] uppercase tracking-[0.22em] underline underline-offset-4 transition-opacity hover:opacity-70"
+                      className="relative text-[11px] uppercase tracking-[0.22em] underline underline-offset-4 transition-opacity hover:opacity-70 before:absolute before:-inset-x-2 before:-inset-y-3 before:content-['']"
                       aria-expanded={finding}
                       onClick={() => setFinding((value) => !value)}
                     >
